@@ -357,22 +357,26 @@ function NumberLine({
           </div>
         )}
 
-        {/* the line, one segment per number up to `max` */}
+        {/* the line, one segment per number up to `max`, labeled every 3 */}
         <div className="absolute left-0 right-0" style={{ top: barH * totalRows + 12, height: 4, background: "#475569", borderRadius: 2 }} />
         {Array.from({ length: max + 1 }).map((_, i) => {
           const isAns = i === answer;
+          const isStep = i % 3 === 0;
+          const showLabel = isStep || isAns;
           return (
             <div key={i} className="absolute flex flex-col items-center" style={{ left: pct(i), top: barH * totalRows + 6, transform: "translateX(-50%)" }}>
-              <div style={{ width: i % 5 === 0 ? 3 : 2, height: i % 5 === 0 ? 16 : 10, background: "#475569" }} />
-              <span
-                className="font-black leading-none mt-1"
-                style={{
-                  fontSize: isAns ? 14 : 10,
-                  color: isAns ? (solved ? "#16a34a" : "#8b5cf6") : "#64748b",
-                }}
-              >
-                {isAns && !solved ? "?" : i}
-              </span>
+              <div style={{ width: isStep ? 3 : 2, height: isStep ? 16 : 10, background: "#475569" }} />
+              {showLabel && (
+                <span
+                  className="font-black leading-none mt-1"
+                  style={{
+                    fontSize: isAns ? 14 : 10,
+                    color: isAns ? (solved ? "#16a34a" : "#8b5cf6") : "#64748b",
+                  }}
+                >
+                  {isAns && !solved ? "?" : i}
+                </span>
+              )}
             </div>
           );
         })}
