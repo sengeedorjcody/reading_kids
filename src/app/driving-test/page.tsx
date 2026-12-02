@@ -7,6 +7,7 @@ import { ITEMS, QUESTIONS, itemLabel, type DrivingQuestion } from "@/data/drivin
 import { HAZARD } from "@/data/driving/hazard";
 import { useLangPrefs } from "@/hooks/useLangPrefs";
 import QuitDialog, { useBackGuard } from "@/components/QuitDialog";
+import { LoaderOverlay } from "@/components/NavigationLoader";
 
 const MOCK_SIZE = 50;
 const PASS_RATE = 0.9;
@@ -76,7 +77,15 @@ export default function DrivingTestPage() {
   const [elapsed, setElapsed] = useState(0);
   const startedAt = useRef(0);
   const [quitOpen, setQuitOpen] = useState(false);
+  const [startingTest, setStartingTest] = useState(false);
+  const startTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { speak, stop } = useSpeech();
+
+  useEffect(() => {
+    return () => {
+      if (startTimerRef.current) clearTimeout(startTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     setWrongIds(loadWrong());
@@ -102,14 +111,35 @@ export default function DrivingTestPage() {
   }, []);
 
   function start(m: Mode, qs: DrivingQuestion[]) {
-    if (qs.length === 0) return;
-    setMode(m);
-    setQuestions(qs);
-    setIdx(0);
-    setAnswers({});
-    setElapsed(0);
-    startedAt.current = Date.now();
-    setScreen("quiz");
+    if (qs.length === 0 || startingTest) return;
+    setStartingTest(true);
+    const firstImg = qs[0]?.image;
+    let done = false;
+    const enter = () => {
+      if (done) return;
+      done = true;
+      if (startTimerRef.current) {
+        clearTimeout(startTimerRef.current);
+        startTimerRef.current = null;
+      }
+      setMode(m);
+      setQuestions(qs);
+      setIdx(0);
+      setAnswers({});
+      setElapsed(0);
+      startedAt.current = Date.now();
+      setStartingTest(false);
+      setScreen("quiz");
+    };
+    if (firstImg && typeof window !== "undefined") {
+      const img = new window.Image();
+      img.onload = enter;
+      img.onerror = enter;
+      img.src = firstImg;
+      startTimerRef.current = setTimeout(enter, 450);
+    } else {
+      startTimerRef.current = setTimeout(enter, 220);
+    }
   }
 
   function startMock() {
@@ -199,6 +229,7 @@ export default function DrivingTestPage() {
   if (screen === "menu") {
     return (
       <div className="min-h-screen px-4 py-6 max-w-xl mx-auto text-white">
+        {startingTest && <LoaderOverlay message="Шалгалт бэлдэж байна..." />}
         <Link href="/" className="text-white/60 text-sm font-bold">← Буцах</Link>
         <h1 className="text-2xl font-black mt-3">🚗 運転免許 学科試験</h1>
         <p className="text-white/60 text-sm font-bold mb-5">
@@ -291,6 +322,7 @@ export default function DrivingTestPage() {
     const wrong = questions.filter((x) => answers[x.id] !== x.answer);
     return (
       <div className="min-h-screen px-4 py-6 max-w-xl mx-auto text-white">
+        {startingTest && <LoaderOverlay message="Шалгалт бэлдэж байна..." />}
         <div className="text-center mb-5">
           <div className="text-5xl mb-2">{passed ? "🎉" : "💪"}</div>
           <div className="text-4xl font-black">{correct} / {total}</div>

@@ -4,6 +4,7 @@ import "./globals.css";
 import { DevInspector } from "@/components/DevInspector";
 import BottomNav from "@/components/BottomNav";
 import AuthSessionProvider from "@/components/AuthSessionProvider";
+import NavigationLoader from "@/components/NavigationLoader";
 
 const notoSansJP = Noto_Sans_JP({
   subsets: ["latin"],
@@ -61,6 +62,7 @@ export default function RootLayout({
       >
         <AuthSessionProvider>
           <DevInspector>
+            <NavigationLoader />
             <main className="min-h-screen">{children}</main>
 
             <BottomNav />

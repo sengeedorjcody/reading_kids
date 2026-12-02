@@ -7,6 +7,7 @@ import { hazardImageUrl } from "@/data/drivingTest";
 import { HAZARD, type HazardQuestion } from "@/data/driving/hazard";
 import { useLangPrefs } from "@/hooks/useLangPrefs";
 import QuitDialog, { useBackGuard } from "@/components/QuitDialog";
+import { LoaderOverlay } from "@/components/NavigationLoader";
 
 type Screen = "intro" | "quiz" | "result";
 // A question's three picks: undefined = not answered yet.
@@ -39,6 +40,14 @@ export default function HazardPage() {
   const { speak, stop } = useSpeech();
   const topRef = useRef<HTMLDivElement>(null);
   const [quitOpen, setQuitOpen] = useState(false);
+  const [startingTest, setStartingTest] = useState(false);
+  const startTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (startTimerRef.current) clearTimeout(startTimerRef.current);
+    };
+  }, []);
 
   useBackGuard(screen === "quiz", () => setQuitOpen(true));
   useEffect(() => {
@@ -51,13 +60,34 @@ export default function HazardPage() {
   }, [idx, screen]);
 
   function start(list: HazardQuestion[]) {
-    if (list.length === 0) return;
-    setQuestions(list);
-    setIdx(0);
-    setPicks([undefined, undefined, undefined]);
-    setChecked(false);
-    setResults({});
-    setScreen("quiz");
+    if (list.length === 0 || startingTest) return;
+    setStartingTest(true);
+    const firstImg = hazardImageUrl(list[0].no);
+    let done = false;
+    const enter = () => {
+      if (done) return;
+      done = true;
+      if (startTimerRef.current) {
+        clearTimeout(startTimerRef.current);
+        startTimerRef.current = null;
+      }
+      setQuestions(list);
+      setIdx(0);
+      setPicks([undefined, undefined, undefined]);
+      setChecked(false);
+      setResults({});
+      setStartingTest(false);
+      setScreen("quiz");
+    };
+    if (firstImg && typeof window !== "undefined") {
+      const img = new window.Image();
+      img.onload = enter;
+      img.onerror = enter;
+      img.src = firstImg;
+      startTimerRef.current = setTimeout(enter, 450);
+    } else {
+      startTimerRef.current = setTimeout(enter, 220);
+    }
   }
 
   function pick(i: number, value: boolean) {
@@ -98,6 +128,7 @@ export default function HazardPage() {
   if (screen === "intro") {
     return (
       <div className="min-h-screen px-4 py-6 max-w-xl mx-auto text-white">
+        {startingTest && <LoaderOverlay message="Шалгалт бэлдэж байна..." />}
         <Link href="/driving-test" className="text-white/60 text-sm font-bold">← Буцах</Link>
         <h1 className="text-2xl font-black mt-3">⚠️ 危険予測問題</h1>
         <p className="text-white/60 text-sm font-bold mb-5">Аюул таамаглах асуулт · Hazard prediction</p>
@@ -136,6 +167,7 @@ export default function HazardPage() {
     const wrong = questions.filter((x) => !allRight(x, results[x.no]));
     return (
       <div className="min-h-screen px-4 py-6 max-w-xl mx-auto text-white">
+        {startingTest && <LoaderOverlay message="Шалгалт бэлдэж байна..." />}
         <div className="text-center mb-5">
           <div className="text-5xl mb-2">{correct === total ? "🎉" : "💪"}</div>
           <div className="text-4xl font-black">{correct} / {total}</div>
