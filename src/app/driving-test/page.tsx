@@ -71,7 +71,7 @@ export default function DrivingTestPage() {
   const [questions, setQuestions] = useState<DrivingQuestion[]>([]);
   const [idx, setIdx] = useState(0);
   const [answers, setAnswers] = useState<Record<string, boolean>>({});
-  const { showJa, setShowJa, showMn, setShowMn, showEn, setShowEn } = useLangPrefs();
+  const { showJa, setShowJa, showRomaji, setShowRomaji, showMn, setShowMn, showEn, setShowEn } = useLangPrefs();
   const [wrongIds, setWrongIds] = useState<string[]>([]);
   const [elapsed, setElapsed] = useState(0);
   const startedAt = useRef(0);
@@ -325,6 +325,7 @@ export default function DrivingTestPage() {
                     {itemLabel(w.item)} · {w.no}問
                   </div>
                   <p className="font-bold leading-relaxed">{w.ja}</p>
+                  {showRomaji && w.romaji && <p className="text-sm text-sky-700 mt-1 leading-relaxed">{w.romaji}</p>}
                   <p className="font-mn text-sm text-slate-500 mt-1">{w.mn}</p>
                   <p className="text-sm text-slate-400 mt-1">{w.en}</p>
                   <p className="font-mn mt-2 text-sm font-black">
@@ -336,6 +337,7 @@ export default function DrivingTestPage() {
                   {w.explainJa && (
                     <p className="mt-2 text-sm bg-amber-50 rounded-xl p-3">
                       {w.explainJa}
+                      {showRomaji && w.explainRomaji && <span className="block text-sky-700 mt-1">{w.explainRomaji}</span>}
                       {w.explainMn && <span className="font-mn block text-slate-500 mt-1">{w.explainMn}</span>}
                       {w.explainEn && <span className="block text-slate-400 mt-1">{w.explainEn}</span>}
                     </p>
@@ -388,19 +390,25 @@ export default function DrivingTestPage() {
         <div className="flex gap-1">
           <button
             onClick={() => setShowJa((v) => !v)}
-            className={`text-xs font-black px-3 py-1 rounded-full ${showJa ? "bg-white text-slate-800" : "bg-white/10 text-white/70"}`}
+            className={`text-xs font-black px-2.5 py-1 rounded-full ${showJa ? "bg-white text-slate-800" : "bg-white/10 text-white/70"}`}
           >
             JP
           </button>
           <button
+            onClick={() => setShowRomaji((v) => !v)}
+            className={`text-xs font-black px-2.5 py-1 rounded-full ${showRomaji ? "bg-white text-slate-800" : "bg-white/10 text-white/70"}`}
+          >
+            Romaji
+          </button>
+          <button
             onClick={() => setShowMn((v) => !v)}
-            className={`text-xs font-black px-3 py-1 rounded-full ${showMn ? "bg-white text-slate-800" : "bg-white/10 text-white/70"}`}
+            className={`text-xs font-black px-2.5 py-1 rounded-full ${showMn ? "bg-white text-slate-800" : "bg-white/10 text-white/70"}`}
           >
             MN
           </button>
           <button
             onClick={() => setShowEn((v) => !v)}
-            className={`text-xs font-black px-3 py-1 rounded-full ${showEn ? "bg-white text-slate-800" : "bg-white/10 text-white/70"}`}
+            className={`text-xs font-black px-2.5 py-1 rounded-full ${showEn ? "bg-white text-slate-800" : "bg-white/10 text-white/70"}`}
           >
             EN
           </button>
@@ -457,6 +465,7 @@ export default function DrivingTestPage() {
           />
         )}
         {showJa && <p className="text-lg font-bold leading-relaxed">{q.ja}</p>}
+        {showRomaji && q.romaji && <p className="text-sm text-sky-700 mt-2 leading-relaxed font-medium">{q.romaji}</p>}
         {showMn && <p className="font-mn text-sm text-slate-500 mt-3 leading-relaxed">{q.mn}</p>}
         {showEn && <p className="text-sm text-slate-400 mt-2 leading-relaxed">{q.en}</p>}
       </div>
@@ -493,6 +502,7 @@ export default function DrivingTestPage() {
           {q.explainJa ? (
             <p className="text-sm leading-relaxed">
               {showJa && q.explainJa}
+              {showRomaji && q.explainRomaji && <span className="block text-sky-200 mt-1">{q.explainRomaji}</span>}
               {showMn && q.explainMn && <span className="font-mn block text-white/60 mt-1">{q.explainMn}</span>}
               {showEn && q.explainEn && <span className="block text-white/50 mt-1">{q.explainEn}</span>}
             </p>

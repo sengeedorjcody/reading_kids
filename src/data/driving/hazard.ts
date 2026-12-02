@@ -1,7 +1,9 @@
-export interface HazardStatement { ja: string; mn: string; en: string; answer: boolean }
-export interface HazardQuestion { no: number; ja: string; mn: string; en: string; statements: [HazardStatement, HazardStatement, HazardStatement]; explainJa?: string; explainMn?: string; explainEn?: string }
+import { toRomaji } from "./romaji";
 
-export const HAZARD: HazardQuestion[] = [
+export interface HazardStatement { ja: string; romaji?: string; mn: string; en: string; answer: boolean }
+export interface HazardQuestion { no: number; ja: string; romaji?: string; mn: string; en: string; statements: [HazardStatement, HazardStatement, HazardStatement]; explainJa?: string; explainRomaji?: string; explainMn?: string; explainEn?: string }
+
+const RAW_HAZARD: HazardQuestion[] = [
   {
     no: 1,
     ja: "30km/hで進行しています。どのようなことに注意して運転しますか。",
@@ -293,3 +295,13 @@ export const HAZARD: HazardQuestion[] = [
     explainEn: "1, 2 & 3. When children are commuting to or from school in groups, even if they are on the sidewalk, they may become absorbed in conversation, fail to notice approaching vehicles, or horse around and suddenly dart into the roadway. When passing by groups of children, either stop or drive at a crawl and choose a road position that maintains a safe distance from them.",
   },
 ];
+
+export const HAZARD: HazardQuestion[] = RAW_HAZARD.map((q) => ({
+  ...q,
+  romaji: toRomaji(q.ja),
+  explainRomaji: toRomaji(q.explainJa),
+  statements: q.statements.map((s) => ({
+    ...s,
+    romaji: toRomaji(s.ja),
+  })) as [HazardStatement, HazardStatement, HazardStatement],
+}));

@@ -3,6 +3,8 @@
 // To add more questions: append to QUESTIONS (and a new entry to ITEMS if
 // it's a new 項目). `answer: true` = ○, `false` = ×.
 
+import { toRomaji } from "./driving/romaji";
+
 export interface DrivingItem {
   id: number; // stage 1 → 1..17, stage 2 → 100 + n (the book restarts numbering per stage)
   stage: 1 | 2;
@@ -17,12 +19,14 @@ export interface DrivingQuestion {
   item: number;
   no: number;
   ja: string;
+  romaji?: string;
   mn: string;
   en: string;
   /** Illustration URL (only set when NEXT_PUBLIC_DRIVING_IMAGE_BASE is configured). */
   image?: string;
   answer: boolean;
   explainJa?: string;
+  explainRomaji?: string;
   explainMn?: string;
   explainEn?: string;
 }
@@ -132,11 +136,13 @@ function build(item: number, rows: Row[], notes: Note[], en: string[], enNotes: 
       item,
       no,
       ja,
+      romaji: toRomaji(ja),
       mn,
       en: en[i],
       image: imageUrl(item, no),
       answer,
       explainJa: ni >= 0 ? notes[ni][1] : undefined,
+      explainRomaji: ni >= 0 ? toRomaji(notes[ni][1]) : undefined,
       explainMn: ni >= 0 ? notes[ni][2] : undefined,
       explainEn: ni >= 0 ? enNotes[ni] : undefined,
     };

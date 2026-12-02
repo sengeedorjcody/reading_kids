@@ -34,7 +34,7 @@ export default function HazardPage() {
   const [picks, setPicks] = useState<Picks>([undefined, undefined, undefined]);
   const [checked, setChecked] = useState(false);
   const [results, setResults] = useState<Record<number, Picks>>({});
-  const { showJa, setShowJa, showMn, setShowMn, showEn, setShowEn } = useLangPrefs();
+  const { showJa, setShowJa, showRomaji, setShowRomaji, showMn, setShowMn, showEn, setShowEn } = useLangPrefs();
   const [imgFailed, setImgFailed] = useState(false);
   const { speak, stop } = useSpeech();
   const topRef = useRef<HTMLDivElement>(null);
@@ -150,6 +150,7 @@ export default function HazardPage() {
                 <div key={w.no} className="rounded-2xl bg-white text-slate-800 p-4">
                   <div className="text-xs font-black text-slate-400 mb-1">{w.no}問</div>
                   <p className="font-bold leading-relaxed">{w.ja}</p>
+                  {showRomaji && w.romaji && <p className="text-sm text-sky-700 mt-1 leading-relaxed">{w.romaji}</p>}
                   <p className="font-mn text-sm text-slate-500 mt-1">{w.mn}</p>
                 </div>
               ))}
@@ -211,11 +212,11 @@ export default function HazardPage() {
         </button>
         <span className="text-white/60 text-sm font-black">{idx + 1} / {questions.length}</span>
         <div className="flex gap-1">
-          {([["JP", showJa, setShowJa], ["MN", showMn, setShowMn], ["EN", showEn, setShowEn]] as const).map(([label, on, set]) => (
+          {([["JP", showJa, setShowJa], ["Romaji", showRomaji, setShowRomaji], ["MN", showMn, setShowMn], ["EN", showEn, setShowEn]] as const).map(([label, on, set]) => (
             <button
               key={label}
               onClick={() => set((v) => !v)}
-              className={`text-xs font-black px-3 py-1 rounded-full ${on ? "bg-white text-slate-800" : "bg-white/10 text-white/70"}`}
+              className={`text-xs font-black px-2.5 py-1 rounded-full ${on ? "bg-white text-slate-800" : "bg-white/10 text-white/70"}`}
             >
               {label}
             </button>
@@ -267,6 +268,7 @@ export default function HazardPage() {
           />
         )}
         {showJa && <p className="text-lg font-bold leading-relaxed">{q.ja}</p>}
+        {showRomaji && q.romaji && <p className="text-sm text-sky-700 mt-2 leading-relaxed font-medium">{q.romaji}</p>}
         {showMn && <p className="font-mn text-sm text-slate-500 mt-2 leading-relaxed">{q.mn}</p>}
         {showEn && <p className="text-sm text-slate-400 mt-1 leading-relaxed">{q.en}</p>}
       </div>
@@ -285,6 +287,7 @@ export default function HazardPage() {
                 <span className="font-black text-lg leading-snug">{MARKS[i]}</span>
                 <div className="flex-1 text-sm leading-relaxed">
                   {showJa && <p className="font-bold">{s.ja}</p>}
+                  {showRomaji && s.romaji && <p className="text-sky-200 mt-1">{s.romaji}</p>}
                   {showMn && <p className="font-mn text-white/70 mt-1">{s.mn}</p>}
                   {showEn && <p className="text-white/50 mt-1">{s.en}</p>}
                 </div>
@@ -324,6 +327,7 @@ export default function HazardPage() {
           {q.explainJa ? (
             <p className="text-sm leading-relaxed">
               {showJa && q.explainJa}
+              {showRomaji && q.explainRomaji && <span className="block text-sky-200 mt-1">{q.explainRomaji}</span>}
               {showMn && q.explainMn && <span className="font-mn block text-white/60 mt-1">{q.explainMn}</span>}
               {showEn && q.explainEn && <span className="block text-white/50 mt-1">{q.explainEn}</span>}
             </p>
