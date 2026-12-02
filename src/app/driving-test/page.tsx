@@ -8,6 +8,7 @@ import { HAZARD } from "@/data/driving/hazard";
 import { useLangPrefs } from "@/hooks/useLangPrefs";
 import QuitDialog, { useBackGuard } from "@/components/QuitDialog";
 import { LoaderOverlay } from "@/components/NavigationLoader";
+import QuestionImage from "@/components/QuestionImage";
 
 const MOCK_SIZE = 50;
 const PASS_RATE = 0.9;
@@ -485,17 +486,7 @@ export default function DrivingTestPage() {
             🔊
           </button>
         </div>
-        {q.image && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={q.image}
-            alt=""
-            className="w-full rounded-2xl mb-3 bg-slate-100"
-            onError={(e) => {
-              e.currentTarget.style.display = "none";
-            }}
-          />
-        )}
+        {q.image && <QuestionImage src={q.image} />}
         {showJa && <p className="text-lg font-bold leading-relaxed">{q.ja}</p>}
         {showRomaji && q.romaji && <p className="text-sm text-sky-700 mt-2 leading-relaxed font-medium">{q.romaji}</p>}
         {showMn && <p className="font-mn text-sm text-slate-500 mt-3 leading-relaxed">{q.mn}</p>}

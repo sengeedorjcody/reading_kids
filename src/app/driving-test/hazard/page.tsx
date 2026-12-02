@@ -8,6 +8,7 @@ import { HAZARD, type HazardQuestion } from "@/data/driving/hazard";
 import { useLangPrefs } from "@/hooks/useLangPrefs";
 import QuitDialog, { useBackGuard } from "@/components/QuitDialog";
 import { LoaderOverlay } from "@/components/NavigationLoader";
+import QuestionImage from "@/components/QuestionImage";
 
 type Screen = "intro" | "quiz" | "result";
 // A question's three picks: undefined = not answered yet.
@@ -36,7 +37,6 @@ export default function HazardPage() {
   const [checked, setChecked] = useState(false);
   const [results, setResults] = useState<Record<number, Picks>>({});
   const { showJa, setShowJa, showRomaji, setShowRomaji, showMn, setShowMn, showEn, setShowEn } = useLangPrefs();
-  const [imgFailed, setImgFailed] = useState(false);
   const { speak, stop } = useSpeech();
   const topRef = useRef<HTMLDivElement>(null);
   const [quitOpen, setQuitOpen] = useState(false);
@@ -55,7 +55,6 @@ export default function HazardPage() {
   }, [screen]);
 
   useEffect(() => {
-    setImgFailed(false);
     topRef.current?.scrollIntoView({ block: "start" });
   }, [idx, screen]);
 
@@ -290,15 +289,7 @@ export default function HazardPage() {
             🔊
           </button>
         </div>
-        {img && !imgFailed && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={img}
-            alt=""
-            className="w-full rounded-2xl mb-3 bg-slate-100"
-            onError={() => setImgFailed(true)}
-          />
-        )}
+        {img && <QuestionImage src={img} />}
         {showJa && <p className="text-lg font-bold leading-relaxed">{q.ja}</p>}
         {showRomaji && q.romaji && <p className="text-sm text-sky-700 mt-2 leading-relaxed font-medium">{q.romaji}</p>}
         {showMn && <p className="font-mn text-sm text-slate-500 mt-2 leading-relaxed">{q.mn}</p>}
