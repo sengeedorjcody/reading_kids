@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "next lint",
     "seed:admin": "node --env-file=.env.local scripts/seed-admin.mjs",
-    "seed:weekly-words": "node --env-file=.env scripts/seed-weekly-words.mjs"
+    "seed:weekly-words": "node --env-file=.env scripts/seed-weekly-words.mjs",
+    "gen:dict-prompts": "node --env-file=.env.local scripts/generate-dictionary-prompts.mjs",
+    "upload:dict-images": "node --env-file=.env.local scripts/upload-dictionary-images.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.111.0",

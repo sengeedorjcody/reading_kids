@@ -51,6 +51,9 @@ godot-games/*/.godot/
 # generated illustrations for the driving test (hosted on S3)
 /geminiImages/
 
+# downloaded dictionary illustrations before S3 upload
+/dictionaryDownloads/
+
 # local secrets (AWS keys etc.)
 /.env
 .env*

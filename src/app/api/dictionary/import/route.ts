@@ -100,12 +100,9 @@ export async function POST(req: NextRequest) {
 
   for (const entry of valid) {
     try {
-      // Match existing words by hiragana first; fall back to japanese_word if no hiragana provided
-      const lookupQuery = entry.hiragana
-        ? { hiragana: entry.hiragana }
-        : { japanese_word: entry.japanese_word };
-
-      const existing = await DictionaryWord.exists(lookupQuery);
+      // Match existing words by japanese_word (unique key) so kanji homophones
+      // like 日/火 (ひ) or 木/気 (き) are not falsely skipped as duplicates.
+      const existing = await DictionaryWord.exists({ japanese_word: entry.japanese_word });
       if (existing) {
         skipped++;
         continue;
