@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { IBellaReading } from "@/types";
 import DictionaryPanel from "@/components/reading/DictionaryPanel";
@@ -17,6 +17,21 @@ type Mode = "read" | "quiz";
 type TextSize = "sm" | "md" | "lg";
 
 const OPTION_LABELS = ["A", "B", "C", "D", "E", "F"];
+const WORD_GAP_MS = 300;
+const COMMA_GAP_MS = 420;
+const SENTENCE_GAP_MS = 580;
+const READ_RATE = 0.72;
+
+function getJapaneseVoice(): SpeechSynthesisVoice | undefined {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+    return undefined;
+  }
+  const voices = window.speechSynthesis.getVoices();
+  return (
+    voices.find((v) => v.lang === "ja-JP") ??
+    voices.find((v) => v.lang.startsWith("ja"))
+  );
+}
 
 export default function BellaReadingReader({ reading }: BellaReadingReaderProps) {
   const { selectedSurface, clearSelection } = useReadingStore();
@@ -24,7 +39,12 @@ export default function BellaReadingReader({ reading }: BellaReadingReaderProps)
 
   const [mode, setMode] = useState<Mode>("read");
   const [textSize, setTextSize] = useState<TextSize>("md");
-  const [isReadingAll, setIsReadingAll] = useState(false);
+  const [readingScope, setReadingScope] = useState<"all" | number | null>(null);
+  const [activeWord, setActiveWord] = useState<{ sIdx: number; wIdx: number } | null>(null);
+
+  const runIdRef = useRef(0);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const wordRefs = useRef<Record<string, HTMLSpanElement | null>>({});
 
   // Quiz state
   const [qIndex, setQIndex] = useState(0);
@@ -34,28 +54,138 @@ export default function BellaReadingReader({ reading }: BellaReadingReaderProps)
   const questions = reading.questions ?? [];
   const hasQuestions = questions.length > 0;
 
+  const stopReadingAloud = useCallback(() => {
+    runIdRef.current += 1;
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    stop();
+    setReadingScope(null);
+    setActiveWord(null);
+  }, [stop]);
+
   useEffect(() => {
     clearSelection();
     return () => {
       clearSelection();
-      stop();
+      stopReadingAloud();
     };
-  }, [clearSelection, stop]);
+  }, [clearSelection, stopReadingAloud]);
+
+  // Smoothly keep highlighted word in view while reading aloud
+  useEffect(() => {
+    if (!activeWord) return;
+    const el = wordRefs.current[`${activeWord.sIdx}-${activeWord.wIdx}`];
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }, [activeWord]);
+
+  const speakWordQueue = useCallback(
+    (
+      queue: Array<{ sIdx: number; wIdx: number; text: string; pauseAfterMs: number }>,
+      scope: "all" | number
+    ) => {
+      stopReadingAloud();
+      if (queue.length === 0) return;
+      if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+
+      const myRunId = runIdRef.current;
+      setReadingScope(scope);
+
+      const ss = window.speechSynthesis;
+      if (ss.paused) ss.resume();
+
+      const step = (idx: number) => {
+        if (runIdRef.current !== myRunId) return;
+        if (idx >= queue.length) {
+          setReadingScope(null);
+          setActiveWord(null);
+          return;
+        }
+
+        const item = queue[idx];
+        setActiveWord({ sIdx: item.sIdx, wIdx: item.wIdx });
+
+        const utterance = new SpeechSynthesisUtterance(item.text);
+        utterance.lang = "ja-JP";
+        utterance.rate = READ_RATE;
+        utterance.pitch = 1.05;
+        const voice = getJapaneseVoice();
+        if (voice) utterance.voice = voice;
+
+        let settled = false;
+        const advance = () => {
+          if (settled || runIdRef.current !== myRunId) return;
+          settled = true;
+          timerRef.current = setTimeout(() => step(idx + 1), item.pauseAfterMs);
+        };
+
+        utterance.onend = advance;
+        utterance.onerror = advance;
+
+        ss.cancel();
+        ss.speak(utterance);
+      };
+
+      step(0);
+    },
+    [stopReadingAloud]
+  );
+
+  const buildQueueForSentences = useCallback(
+    (sentenceIndices: number[]) => {
+      const queue: Array<{ sIdx: number; wIdx: number; text: string; pauseAfterMs: number }> = [];
+      for (const sIdx of sentenceIndices) {
+        const sentence = reading.sentences[sIdx];
+        if (!sentence) continue;
+        const words = sentence.words ?? [];
+        if (words.length === 0) {
+          queue.push({ sIdx, wIdx: -1, text: sentence.text, pauseAfterMs: SENTENCE_GAP_MS });
+          continue;
+        }
+        words.forEach((word, wIdx) => {
+          if (isPunctuationToken(word.surface)) return;
+          const nextTok = words[wIdx + 1]?.surface ?? "";
+          let pauseAfterMs = WORD_GAP_MS;
+          if (/[。！？!?]/.test(nextTok) || wIdx === words.length - 1) {
+            pauseAfterMs = SENTENCE_GAP_MS;
+          } else if (/[、,]/.test(nextTok)) {
+            pauseAfterMs = COMMA_GAP_MS;
+          }
+          queue.push({
+            sIdx,
+            wIdx,
+            text: word.reading || word.surface,
+            pauseAfterMs,
+          });
+        });
+      }
+      return queue;
+    },
+    [reading.sentences]
+  );
 
   const handleReadAll = () => {
-    if (isReadingAll) {
-      stop();
-      setIsReadingAll(false);
+    if (readingScope === "all") {
+      stopReadingAloud();
       return;
     }
-    const fullText = reading.sentences.map((s) => s.text).join("。");
-    speak(fullText || reading.rawText);
-    setIsReadingAll(true);
+    const allIndices = reading.sentences.map((_, i) => i);
+    speakWordQueue(buildQueueForSentences(allIndices), "all");
+  };
+
+  const handleReadLine = (sIdx: number) => {
+    if (readingScope === sIdx) {
+      stopReadingAloud();
+      return;
+    }
+    speakWordQueue(buildQueueForSentences([sIdx]), sIdx);
   };
 
   const handleStartQuiz = () => {
-    stop();
-    setIsReadingAll(false);
+    stopReadingAloud();
     clearSelection();
     setMode("quiz");
   };
@@ -189,12 +319,12 @@ export default function BellaReadingReader({ reading }: BellaReadingReaderProps)
                     type="button"
                     onClick={handleReadAll}
                     className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all active:scale-95 border ${
-                      isReadingAll
+                      readingScope === "all"
                         ? "bg-rose-500 text-white border-rose-600"
                         : "bg-[#f5ecd4] hover:bg-[#ead5a8] text-[#6b4423] border-[#d4b87a]/60"
                     }`}
                   >
-                    {isReadingAll ? "⏹ とめる" : "🔊 ぜんぶ よむ"}
+                    {readingScope === "all" ? "⏹ とめる" : "🔊 ぜんぶ よむ"}
                   </button>
                 </div>
               </div>
@@ -213,18 +343,26 @@ export default function BellaReadingReader({ reading }: BellaReadingReaderProps)
                 )}
 
                 <div className={`space-y-2.5 ${sizeClass}`}>
-                  {reading.sentences.map((sentence, sIdx) => (
+                  {reading.sentences.map((sentence, sIdx) => {
+                    const isLineReading = readingScope === sIdx || (readingScope === "all" && activeWord?.sIdx === sIdx);
+                    return (
                     <div
                       key={sentence._id || sIdx}
-                      className="group flex items-start gap-2 rounded-xl px-2 py-1 hover:bg-[#f5ecd4]/50 transition-colors"
+                      className={`group flex items-start gap-2 rounded-xl px-2 py-1 transition-colors ${
+                        isLineReading ? "bg-pink-50/70" : "hover:bg-[#f5ecd4]/50"
+                      }`}
                     >
                       <button
                         type="button"
-                        onClick={() => speak(sentence.text)}
-                        title="Listen to this line"
-                        className="mt-2 shrink-0 w-7 h-7 rounded-full bg-[#f5ecd4] hover:bg-[#c8783c] hover:text-white text-[#a07840] text-xs flex items-center justify-center transition-colors opacity-70 group-hover:opacity-100"
+                        onClick={() => handleReadLine(sIdx)}
+                        title={readingScope === sIdx ? "Stop" : "Listen to this line"}
+                        className={`mt-2 shrink-0 w-7 h-7 rounded-full text-xs flex items-center justify-center transition-colors ${
+                          readingScope === sIdx
+                            ? "bg-rose-500 text-white opacity-100"
+                            : "bg-[#f5ecd4] hover:bg-[#c8783c] hover:text-white text-[#a07840] opacity-70 group-hover:opacity-100"
+                        }`}
                       >
-                        🔊
+                        {readingScope === sIdx ? "⏹" : "🔊"}
                       </button>
                       <div className="flex flex-wrap items-end leading-relaxed">
                         {sentence.words && sentence.words.length > 0 ? (
@@ -237,10 +375,22 @@ export default function BellaReadingReader({ reading }: BellaReadingReaderProps)
                                 {word.surface}
                               </span>
                             ) : (
-                              <WordToken
+                              <span
                                 key={`${word.surface}-${wIdx}`}
-                                word={word}
-                              />
+                                ref={(el) => {
+                                  wordRefs.current[`${sIdx}-${wIdx}`] = el;
+                                }}
+                                className="inline-flex"
+                              >
+                                <WordToken
+                                  word={word}
+                                  isHighlighted={
+                                    activeWord?.sIdx === sIdx &&
+                                    activeWord?.wIdx === wIdx
+                                  }
+                                  onBeforeClick={stopReadingAloud}
+                                />
+                              </span>
                             )
                           )
                         ) : (
@@ -250,7 +400,8 @@ export default function BellaReadingReader({ reading }: BellaReadingReaderProps)
                         )}
                       </div>
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
 
