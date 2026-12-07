@@ -45,7 +45,7 @@ export default async function AdminDictionaryPage({
   const convList = JSON.parse(JSON.stringify(conversations)) as { _id: string; title: string }[];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 pb-28">
       <div className="flex items-center justify-between">
         <h1 className="text-3xl font-black text-gray-800">📝 Dictionary</h1>
         <div className="flex items-center gap-3">
