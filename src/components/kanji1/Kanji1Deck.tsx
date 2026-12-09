@@ -10,7 +10,7 @@ function speechText(kunyomi: string): string {
   return kunyomi.split("/")[0].replace(/・/g, "").trim();
 }
 
-type FlyDirection = "up" | "down" | "left" | "right" | null;
+type SwipeDir = "up" | "down" | "left" | "right";
 
 export default function Kanji1Deck({ levels }: { levels: KanjiLevel[] }) {
   useLockBodyScroll(true);
@@ -18,65 +18,117 @@ export default function Kanji1Deck({ levels }: { levels: KanjiLevel[] }) {
   const [levelIdx, setLevelIdx] = useState(0);
   const [cardIdx, setCardIdx] = useState(0);
   const [flipped, setFlipped] = useState(false);
-  const [drag, setDrag] = useState({ x: 0, y: 0 });
-  const [fly, setFly] = useState<FlyDirection>(null);
   const [imgLoaded, setImgLoaded] = useState(false);
-  const imgRef = useRef<HTMLImageElement>(null);
   const { speak } = useSpeech();
 
-  const pointerStart = useRef<{ x: number; y: number; active: boolean }>({
-    x: 0,
-    y: 0,
+  const cardOuterRef = useRef<HTMLDivElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
+  const loadedUrlsRef = useRef<Set<string>>(new Set());
+
+  const pointerRef = useRef({
     active: false,
+    startX: 0,
+    startY: 0,
+    dx: 0,
+    dy: 0,
+    axis: null as "x" | "y" | null,
+    startTime: 0,
   });
-  const dragRef = useRef({ x: 0, y: 0 });
   const busyRef = useRef(false);
 
   const currentLevel = levels[levelIdx];
   const currentCard = currentLevel.items[cardIdx];
 
-  // Reset image loader on card change; handle already-cached images cleanly
+  // Sync loaded state without flashing spinner for already-cached/preloaded images
   useEffect(() => {
-    if (!currentCard.imageUrl) {
+    const url = currentCard.imageUrl;
+    if (!url) {
       setImgLoaded(true);
       return;
     }
-    if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+    if (
+      loadedUrlsRef.current.has(url) ||
+      (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0)
+    ) {
+      loadedUrlsRef.current.add(url);
       setImgLoaded(true);
     } else {
       setImgLoaded(false);
     }
   }, [currentCard.imageUrl]);
 
-  // Preload next & previous card images in the current level for snappy swipes
+  // Preload all images in current level + first image of adjacent levels
   useEffect(() => {
-    const items = currentLevel.items;
-    const nextUrl = items[(cardIdx + 1) % items.length]?.imageUrl;
-    const prevUrl = items[(cardIdx - 1 + items.length) % items.length]?.imageUrl;
-    [nextUrl, prevUrl].forEach((url) => {
-      if (url) {
-        const pre = new Image();
-        pre.src = url;
-      }
-    });
-  }, [currentLevel.items, cardIdx]);
+    const urls: string[] = [];
+    for (const item of currentLevel.items) {
+      if (item.imageUrl) urls.push(item.imageUrl);
+    }
+    const nextLvl = levels[(levelIdx + 1) % levels.length];
+    const prevLvl = levels[(levelIdx - 1 + levels.length) % levels.length];
+    if (nextLvl?.items[0]?.imageUrl) urls.push(nextLvl.items[0].imageUrl);
+    if (prevLvl?.items[0]?.imageUrl) urls.push(prevLvl.items[0].imageUrl);
 
-  const animateTransition = useCallback(
-    (dir: Exclude<FlyDirection, null>, applyChange: () => void) => {
-      if (busyRef.current) return;
-      busyRef.current = true;
-      setFly(dir);
-      setTimeout(() => {
-        applyChange();
-        setFlipped(false);
-        setDrag({ x: 0, y: 0 });
-        dragRef.current = { x: 0, y: 0 };
-        setFly(null);
-        busyRef.current = false;
-      }, 210);
-    },
-    []
-  );
+    for (const url of urls) {
+      if (loadedUrlsRef.current.has(url)) continue;
+      const pre = new Image();
+      pre.onload = () => loadedUrlsRef.current.add(url);
+      pre.src = url;
+    }
+  }, [currentLevel.items, levelIdx, levels]);
+
+  const setCardStyle = (transform: string, opacity: string, transition: string) => {
+    const el = cardOuterRef.current;
+    if (!el) return;
+    el.style.transition = transition;
+    el.style.transform = transform;
+    el.style.opacity = opacity;
+  };
+
+  const animateTransition = useCallback((dir: SwipeDir, applyChange: () => void) => {
+    if (busyRef.current) return;
+    busyRef.current = true;
+
+    const exitMap: Record<SwipeDir, string> = {
+      up: "translate3d(0, -105vh, 0) scale(0.94)",
+      down: "translate3d(0, 105vh, 0) scale(0.94)",
+      left: "translate3d(-105vw, 0, 0) rotate(-8deg)",
+      right: "translate3d(105vw, 0, 0) rotate(8deg)",
+    };
+    const enterFromMap: Record<SwipeDir, string> = {
+      up: "translate3d(0, 56px, 0) scale(0.95)",
+      down: "translate3d(0, -56px, 0) scale(0.95)",
+      left: "translate3d(56px, 0, 0) scale(0.95)",
+      right: "translate3d(-56px, 0, 0) scale(0.95)",
+    };
+
+    // 1. Glide current card out smoothly
+    setCardStyle(
+      exitMap[dir],
+      "0",
+      "transform 0.19s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.16s ease-out"
+    );
+
+    setTimeout(() => {
+      // 2. Swap card state & position off-screen on opposite side (no transition)
+      setCardStyle(enterFromMap[dir], "0", "none");
+      setFlipped(false);
+      applyChange();
+
+      // 3. On next frame, glide new card smoothly into center
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setCardStyle(
+            "translate3d(0, 0, 0) scale(1)",
+            "1",
+            "transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease-out"
+          );
+          setTimeout(() => {
+            busyRef.current = false;
+          }, 240);
+        });
+      });
+    }, 185);
+  }, []);
 
   const goNextKanji = useCallback(() => {
     animateTransition("up", () => {
@@ -104,7 +156,7 @@ export default function Kanji1Deck({ levels }: { levels: KanjiLevel[] }) {
     });
   }, [animateTransition, levels.length]);
 
-  // Keyboard shortcuts for desktop convenience
+  // Keyboard shortcuts
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "ArrowUp") {
@@ -130,79 +182,95 @@ export default function Kanji1Deck({ levels }: { levels: KanjiLevel[] }) {
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (busyRef.current) return;
-    // Don't hijack button clicks (speaker, nav)
     if ((e.target as HTMLElement).closest("button, a")) return;
     e.currentTarget.setPointerCapture(e.pointerId);
-    pointerStart.current = { x: e.clientX, y: e.clientY, active: true };
-    dragRef.current = { x: 0, y: 0 };
+    pointerRef.current = {
+      active: true,
+      startX: e.clientX,
+      startY: e.clientY,
+      dx: 0,
+      dy: 0,
+      axis: null,
+      startTime: performance.now(),
+    };
+    setCardStyle("translate3d(0, 0, 0)", "1", "none");
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!pointerStart.current.active || busyRef.current) return;
-    const dx = e.clientX - pointerStart.current.x;
-    const dy = e.clientY - pointerStart.current.y;
-    // Lock visual drag along dominant axis so it feels crisp
-    if (Math.abs(dy) >= Math.abs(dx)) {
-      dragRef.current = { x: 0, y: dy };
-      setDrag({ x: 0, y: dy });
-    } else {
-      dragRef.current = { x: dx, y: 0 };
-      setDrag({ x: dx, y: 0 });
+    const p = pointerRef.current;
+    if (!p.active || busyRef.current) return;
+
+    const rawDx = e.clientX - p.startX;
+    const rawDy = e.clientY - p.startY;
+
+    // Lock drag axis after 6px of movement so diagonal jitters disappear
+    if (!p.axis && (Math.abs(rawDx) > 6 || Math.abs(rawDy) > 6)) {
+      p.axis = Math.abs(rawDy) >= Math.abs(rawDx) ? "y" : "x";
+    }
+
+    if (p.axis === "y") {
+      p.dx = 0;
+      p.dy = rawDy;
+      const scale = Math.max(0.94, 1 - Math.abs(rawDy) / 1400);
+      setCardStyle(`translate3d(0, ${rawDy}px, 0) scale(${scale})`, "1", "none");
+    } else if (p.axis === "x") {
+      p.dx = rawDx;
+      p.dy = 0;
+      const rot = rawDx * 0.03;
+      setCardStyle(`translate3d(${rawDx}px, 0, 0) rotate(${rot}deg)`, "1", "none");
     }
   };
 
   const handlePointerUp = () => {
-    if (!pointerStart.current.active) return;
-    pointerStart.current.active = false;
-    const { x: dx, y: dy } = dragRef.current;
+    const p = pointerRef.current;
+    if (!p.active) return;
+    p.active = false;
 
+    const { dx, dy, axis, startTime } = p;
+    const elapsed = Math.max(1, performance.now() - startTime);
+    const vx = Math.abs(dx) / elapsed; // px/ms
+    const vy = Math.abs(dy) / elapsed;
+
+    // Tap -> flip card
     if (Math.abs(dx) < 12 && Math.abs(dy) < 12) {
-      // Tap -> Flip card
-      setDrag({ x: 0, y: 0 });
+      setCardStyle("translate3d(0, 0, 0) scale(1)", "1", "transform 0.18s ease-out");
       setFlipped((f) => !f);
       return;
     }
 
-    if (Math.abs(dy) >= Math.abs(dx)) {
-      if (dy < -48) {
+    // Trigger swipe by distance OR quick flick velocity
+    if (axis === "y") {
+      if (dy < -42 || (dy < -20 && vy > 0.35)) {
         goNextKanji();
-      } else if (dy > 48) {
-        goPrevKanji();
-      } else {
-        setDrag({ x: 0, y: 0 });
+        return;
       }
-    } else {
-      if (dx < -55) {
+      if (dy > 42 || (dy > 20 && vy > 0.35)) {
+        goPrevKanji();
+        return;
+      }
+    } else if (axis === "x") {
+      if (dx < -48 || (dx < -24 && vx > 0.35)) {
         goNextLevel();
-      } else if (dx > 55) {
+        return;
+      }
+      if (dx > 48 || (dx > 24 && vx > 0.35)) {
         goPrevLevel();
-      } else {
-        setDrag({ x: 0, y: 0 });
+        return;
       }
     }
+
+    // Spring back to center
+    setCardStyle(
+      "translate3d(0, 0, 0) scale(1)",
+      "1",
+      "transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)"
+    );
   };
 
   const handleSpeak = (e: React.MouseEvent) => {
     e.stopPropagation();
     speak(speechText(currentCard.kunyomi));
   };
-
-  // Compute transform for drag / fly-out
-  let outerTransform = `translate3d(${drag.x}px, ${drag.y}px, 0) rotate(${drag.x * 0.03}deg)`;
-  let outerOpacity = 1;
-  if (fly === "up") {
-    outerTransform = "translate3d(0, -110vh, 0) scale(0.92)";
-    outerOpacity = 0;
-  } else if (fly === "down") {
-    outerTransform = "translate3d(0, 110vh, 0) scale(0.92)";
-    outerOpacity = 0;
-  } else if (fly === "left") {
-    outerTransform = "translate3d(-110vw, 0, 0) rotate(-10deg)";
-    outerOpacity = 0;
-  } else if (fly === "right") {
-    outerTransform = "translate3d(110vw, 0, 0) rotate(10deg)";
-    outerOpacity = 0;
-  }
 
   return (
     <div className="fixed inset-0 flex flex-col items-center justify-between px-4 py-4 select-none overflow-hidden touch-none">
@@ -272,33 +340,27 @@ export default function Kanji1Deck({ levels }: { levels: KanjiLevel[] }) {
           ))}
         </div>
 
-        {/* Draggable / Swipable 3D Flip Card (3:4 mobile portrait) */}
+        {/* Draggable / Swipable 3D Flip Card (3:4 mobile portrait, GPU-accelerated) */}
         <div
+          ref={cardOuterRef}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
-          className="h-full max-h-[72vh] aspect-[3/4] max-w-[90vw] cursor-grab active:cursor-grabbing"
-          style={{
-            perspective: "1200px",
-            transform: outerTransform,
-            opacity: outerOpacity,
-            transition: pointerStart.current.active
-              ? "none"
-              : "transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease",
-          }}
+          className="h-full max-h-[72vh] aspect-[3/4] max-w-[90vw] cursor-grab active:cursor-grabbing will-change-transform"
+          style={{ perspective: "1200px" }}
         >
           <div
-            className="relative w-full h-full"
+            className="relative w-full h-full will-change-transform"
             style={{
               transformStyle: "preserve-3d",
               transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)",
-              transition: "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
+              transition: "transform 0.42s cubic-bezier(0.22, 1, 0.36, 1)",
             }}
           >
             {/* ── FRONT: IMAGE ONLY + SPEAKER BUTTON ── */}
             <div
-              className="absolute inset-0 rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white/80 bg-white flex items-center justify-center"
+              className="absolute inset-0 rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white/80 bg-[#fdf8f0] flex items-center justify-center"
               style={{ backfaceVisibility: "hidden" }}
             >
               {currentCard.imageUrl ? (
@@ -317,13 +379,16 @@ export default function Kanji1Deck({ levels }: { levels: KanjiLevel[] }) {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     ref={imgRef}
-                    key={currentCard.imageUrl}
                     src={currentCard.imageUrl}
                     alt={currentCard.kanji}
                     draggable={false}
-                    onLoad={() => setImgLoaded(true)}
+                    decoding="async"
+                    onLoad={() => {
+                      if (currentCard.imageUrl) loadedUrlsRef.current.add(currentCard.imageUrl);
+                      setImgLoaded(true);
+                    }}
                     onError={() => setImgLoaded(true)}
-                    className={`w-full h-full object-cover pointer-events-none transition-opacity duration-200 ${
+                    className={`w-full h-full object-contain pointer-events-none transition-opacity duration-150 ${
                       imgLoaded ? "opacity-100" : "opacity-0"
                     }`}
                   />
