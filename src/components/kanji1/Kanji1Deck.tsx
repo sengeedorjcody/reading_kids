@@ -20,6 +20,8 @@ export default function Kanji1Deck({ levels }: { levels: KanjiLevel[] }) {
   const [flipped, setFlipped] = useState(false);
   const [drag, setDrag] = useState({ x: 0, y: 0 });
   const [fly, setFly] = useState<FlyDirection>(null);
+  const [imgLoaded, setImgLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
   const { speak } = useSpeech();
 
   const pointerStart = useRef<{ x: number; y: number; active: boolean }>({
@@ -32,6 +34,32 @@ export default function Kanji1Deck({ levels }: { levels: KanjiLevel[] }) {
 
   const currentLevel = levels[levelIdx];
   const currentCard = currentLevel.items[cardIdx];
+
+  // Reset image loader on card change; handle already-cached images cleanly
+  useEffect(() => {
+    if (!currentCard.imageUrl) {
+      setImgLoaded(true);
+      return;
+    }
+    if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+      setImgLoaded(true);
+    } else {
+      setImgLoaded(false);
+    }
+  }, [currentCard.imageUrl]);
+
+  // Preload next & previous card images in the current level for snappy swipes
+  useEffect(() => {
+    const items = currentLevel.items;
+    const nextUrl = items[(cardIdx + 1) % items.length]?.imageUrl;
+    const prevUrl = items[(cardIdx - 1 + items.length) % items.length]?.imageUrl;
+    [nextUrl, prevUrl].forEach((url) => {
+      if (url) {
+        const pre = new Image();
+        pre.src = url;
+      }
+    });
+  }, [currentLevel.items, cardIdx]);
 
   const animateTransition = useCallback(
     (dir: Exclude<FlyDirection, null>, applyChange: () => void) => {
@@ -274,13 +302,32 @@ export default function Kanji1Deck({ levels }: { levels: KanjiLevel[] }) {
               style={{ backfaceVisibility: "hidden" }}
             >
               {currentCard.imageUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={currentCard.imageUrl}
-                  alt={currentCard.kanji}
-                  draggable={false}
-                  className="w-full h-full object-cover pointer-events-none"
-                />
+                <>
+                  {!imgLoaded && (
+                    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-orange-50 via-amber-50 to-rose-50 animate-pulse">
+                      <div className="w-12 h-12 rounded-full border-4 border-orange-200 border-t-orange-500 animate-spin" />
+                      <span
+                        className="text-3xl font-black text-orange-300"
+                        style={{ fontFamily: "var(--font-noto-serif-jp), serif" }}
+                      >
+                        {currentCard.kanji}
+                      </span>
+                    </div>
+                  )}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    ref={imgRef}
+                    key={currentCard.imageUrl}
+                    src={currentCard.imageUrl}
+                    alt={currentCard.kanji}
+                    draggable={false}
+                    onLoad={() => setImgLoaded(true)}
+                    onError={() => setImgLoaded(true)}
+                    className={`w-full h-full object-cover pointer-events-none transition-opacity duration-200 ${
+                      imgLoaded ? "opacity-100" : "opacity-0"
+                    }`}
+                  />
+                </>
               ) : (
                 <div
                   className={`w-full h-full bg-gradient-to-br ${currentLevel.gradient} flex flex-col items-center justify-center p-6 text-white`}
