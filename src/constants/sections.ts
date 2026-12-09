@@ -18,6 +18,7 @@ export const SECTION_CATALOG: SectionMeta[] = [
   { href: "/driving-test", icon: "🚗", label: "Driving Test", color: "#0ea5e9", bg: "from-sky-500 to-blue-600" },
   { href: "/flashcards", icon: "🃏", label: "Flashcards",  color: "#ec4899", bg: "from-pink-400 to-rose-500" },
   { href: "/alphabet",   icon: "あ", label: "Alphabet",    color: "#f97316", bg: "from-orange-400 to-amber-500" },
+  { href: "/kanji",      icon: "漢", label: "Kanji",       keywords: ["kanji", "ханз", "канжи", "漢字", "level"], color: "#ef4444", bg: "from-red-500 to-orange-500" },
   { href: "/writing",    icon: "✍️", label: "Writing",     color: "#8b5cf6", bg: "from-violet-400 to-purple-500" },
   { href: "/games",      icon: "🎮", label: "Games",       color: "#14b8a6", bg: "from-teal-400 to-green-500" },
   { href: "/japanese-club", icon: "🎌", label: "Japanese Club", color: "#f43f5e", bg: "from-rose-500 to-pink-600" },

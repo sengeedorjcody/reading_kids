@@ -50,7 +50,7 @@ function getFlagValue(flag) {
 const dryRun = args.includes("--dry-run");
 const deleteAfter = args.includes("--delete");
 const force = args.includes("--force");
-const dirPath = resolve(getFlagValue("--dir") || join(rootDir, "dictionaryDownloads"));
+const dirPath = resolve(getFlagValue("--dir") || join(rootDir, "geminiImages"));
 const batchPath = getFlagValue("--batch") ? resolve(getFlagValue("--batch")) : null;
 const skipRaw = getFlagValue("--skip") || "";
 const skippedCards = new Set(

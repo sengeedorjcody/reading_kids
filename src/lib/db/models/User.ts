@@ -8,6 +8,7 @@ export interface IUserDoc extends Document {
   isAdmin: boolean;
   savedWords: mongoose.Types.ObjectId[];
   completedWeeklyWords: number[];
+  completedKanjiLevels: number[];
   lastExamPromptDate?: string;
   createdAt: Date;
   updatedAt: Date;
@@ -22,6 +23,7 @@ const UserSchema = new Schema<IUserDoc>(
     isAdmin: { type: Boolean, default: false },
     savedWords: [{ type: Schema.Types.ObjectId, ref: "DictionaryWord", default: [] }],
     completedWeeklyWords: [{ type: Number, default: [] }],
+    completedKanjiLevels: [{ type: Number, default: [] }],
     lastExamPromptDate: { type: String },
   },
   { timestamps: true }

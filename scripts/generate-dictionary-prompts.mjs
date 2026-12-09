@@ -38,7 +38,7 @@ const batchSize = Math.max(1, parseInt(getFlag("--batch-size", "20"), 10) || 20)
 const limitArg = getFlag("--limit", "");
 const maxWords = limitArg ? Math.max(1, parseInt(limitArg, 10)) : Infinity;
 const projectName = getFlag("--project", "Reading Kids Dictionary");
-const downloadDir = getFlag("--download-dir", join(rootDir, "dictionaryDownloads"));
+const downloadDir = getFlag("--download-dir", join(rootDir, "geminiImages"));
 const outDir = resolve(getFlag("--out", join(rootDir, "prompts")));
 
 const { MONGODB_URI } = process.env;
@@ -176,10 +176,12 @@ function buildBatchText(words, batchNumber) {
       `- I authorise you to download the approved generated images of these cards. Chrome saves them automatically to`,
       `  ${downloadDir}`,
       `  (already configured, without a save dialog). Do not change any browser settings and do not move the files.`,
+      `- ALWAYS save/rename each downloaded image with the card's exact DOWNLOAD NAME (e.g. dict-<wordId>) whenever`,
+      `  Flow lets you set or rename the media title / filename before downloading, so our upload script can match`,
+      `  every image to the exact dictionary word automatically.`,
       `- Download exactly ONE file per card, immediately after it passes, before starting the next card. Never`,
-      `  download a rejected attempt or anything else. The download ORDER is what names the files, so keep it`,
-      `  strictly the same as the card order.`,
-      `- If Flow lets you rename the media title before downloading, set it to the card's DOWNLOAD NAME.`,
+      `  download a rejected attempt or anything else. Keep the download ORDER strictly identical to DOWNLOAD ORDER`,
+      `  as a backup in case Flow ignores custom filenames.`,
       `- Choose the highest download size that costs no extra credits.`,
       ``,
       `STOP AND ASK ME if a paywall, quota or credit-purchase dialog appears, if a download does not start, or if`,
