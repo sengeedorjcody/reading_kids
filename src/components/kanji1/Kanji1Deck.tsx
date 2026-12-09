@@ -272,13 +272,13 @@ export default function Kanji1Deck({ levels }: { levels: KanjiLevel[] }) {
           ))}
         </div>
 
-        {/* Draggable / Swipable 3D Flip Card */}
+        {/* Draggable / Swipable 3D Flip Card (3:4 mobile portrait) */}
         <div
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
-          className="w-full max-w-[380px] aspect-square cursor-grab active:cursor-grabbing"
+          className="h-full max-h-[72vh] aspect-[3/4] max-w-[90vw] cursor-grab active:cursor-grabbing"
           style={{
             perspective: "1200px",
             transform: outerTransform,

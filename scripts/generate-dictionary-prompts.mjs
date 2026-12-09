@@ -48,7 +48,7 @@ if (!MONGODB_URI) {
 }
 
 const STYLE_SUFFIX =
-  "Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 1:1 square composition, high resolution.";
+  "Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.";
 
 const NEGATIVE_PROMPT =
   "no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.";
@@ -159,7 +159,7 @@ function buildBatchText(words, batchNumber) {
       `SETUP (once)`,
       `1. Open my Flow project "${projectName}" (create it only if it does not exist). Do not delete or rename`,
       `   any existing project or media.`,
-      `2. Choose image generation, model "Nano Banana Pro", aspect ratio 1:1, 1 output per prompt.`,
+      `2. Choose image generation, model "Nano Banana Pro", aspect ratio 3:4, 1 output per prompt.`,
       `3. No reference images are needed for these cards.`,
       ``,
       `FOR EVERY CARD`,
