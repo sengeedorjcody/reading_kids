@@ -91,7 +91,7 @@ const CONTENT_TYPES = {
   ".webp": "image/webp",
 };
 
-const OBJECT_ID_RE = /\b(?:dict-)?([0-9a-fA-F]{24})\b/;
+const OBJECT_ID_RE = /(?:^|[^0-9a-fA-F])(?:dict-)?([0-9a-fA-F]{24})(?=[^0-9a-fA-F]|$)/;
 
 function listImages(dir) {
   return readdirSync(dir)
