@@ -255,6 +255,16 @@ export default function DrivingTestPage() {
           <div className="font-mn text-white/90 text-sm font-bold">Зурагтай аюул таамаглах асуулт · {HAZARD.length} асуулт</div>
         </Link>
 
+        <Link
+          href="/driving-test/practical"
+          className="block w-full text-left rounded-3xl p-5 mb-3 bg-gradient-to-r from-emerald-500 to-teal-600 active:scale-[0.98] transition-transform"
+        >
+          <div className="font-black text-lg">🚘 Дром · Практик шалгалт</div>
+          <div className="font-mn text-white/90 text-sm font-bold">
+            技能確認 — 止まれ, толгой эргүүлж шалгах, S-муруй, кранк, шалгагчийн үгс
+          </div>
+        </Link>
+
         <button
           onClick={startWrong}
           disabled={wrongIds.length === 0}

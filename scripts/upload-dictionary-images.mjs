@@ -95,7 +95,12 @@ const OBJECT_ID_RE = /\b(?:dict-)?([0-9a-fA-F]{24})\b/;
 
 function listImages(dir) {
   return readdirSync(dir)
-    .filter((f) => IMAGE_EXTS.has(extname(f).toLowerCase()) && !f.startsWith("."))
+    .filter(
+      (f) =>
+        IMAGE_EXTS.has(extname(f).toLowerCase()) &&
+        !f.startsWith(".") &&
+        !/^\d+-\d+\.(jpe?g|png|webp)$/i.test(f) // ignore driving-test images if sharing geminiImages/
+    )
     .map((f) => {
       const fullPath = join(dir, f);
       const st = statSync(fullPath);
