@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSpeech } from "@/hooks/useSpeech";
-import { ITEMS, QUESTIONS, itemLabel, type DrivingQuestion } from "@/data/drivingTest";
+import { ITEMS, QUESTIONS, isNewItem, itemLabel, type DrivingQuestion } from "@/data/drivingTest";
 import { HAZARD } from "@/data/driving/hazard";
 import { useLangPrefs } from "@/hooks/useLangPrefs";
 import QuitDialog, { useBackGuard } from "@/components/QuitDialog";
@@ -20,6 +20,7 @@ type Screen = "menu" | "quiz" | "result";
 // Circle shown next to a topic. Specials and mock sets have no 項目 number (num 0).
 function itemBadge(it: { id: number; num: number }): string {
   if (it.num > 0) return String(it.num);
+  if (isNewItem(it.id)) return String(it.id % 100);
   if (it.id >= 400) return `本${it.id % 100}`;
   if (it.id >= 300) return `仮${it.id % 100}`;
   if (it.id === 203) return "🏍";
@@ -285,18 +286,26 @@ export default function DrivingTestPage() {
 
         <h2 className="font-mn font-black text-white/80 mb-2">Сэдвээр бодох</h2>
         <p className="font-mn text-white/50 text-xs font-bold mb-3">
-          <span className="text-amber-400">●</span> Чухал · <span className="text-white">●</span> Хэрэгтэй · <span className="text-slate-500">●</span> Бага хамааралтай
+          <span className="text-green-500">●</span> Шинэ · <span className="text-amber-400">●</span> Чухал · <span className="text-white">●</span> Хэрэгтэй · <span className="text-slate-500">●</span> Бага хамааралтай
         </p>
-        {([1, 2] as const).map((stage) => {
-          const items = ITEMS.filter((it) => it.stage === stage && itemCounts.has(it.id));
+        {(["new", 1, 2] as const).map((group) => {
+          const items = ITEMS.filter(
+            (it) => itemCounts.has(it.id) && (group === "new" ? isNewItem(it.id) : it.stage === group && !isNewItem(it.id))
+          );
           if (items.length === 0) return null;
           return (
-            <div key={stage} className="mb-4">
+            <div key={group} className="mb-4">
               <h3 className="font-mn text-white/50 text-xs font-black mb-1.5">
-                第{stage}段階 · {stage}-р шат · Stage {stage}
-                <span className="font-bold text-white/30">
-                  {stage === 1 ? " — суурь мэдлэг, Basics" : " — гүнзгийрүүлсэн мэдлэг, Advanced"}
-                </span>
+                {group === "new" ? (
+                  <span className="text-green-400">Шинээр нэмэгдсэн тест</span>
+                ) : (
+                  <>
+                    第{group}段階 · {group}-р шат · Stage {group}
+                    <span className="font-bold text-white/30">
+                      {group === 1 ? " — суурь мэдлэг, Basics" : " — гүнзгийрүүлсэн мэдлэг, Advanced"}
+                    </span>
+                  </>
+                )}
               </h3>
               <div className="grid gap-2">
                 {items.map((it) => (
@@ -308,12 +317,19 @@ export default function DrivingTestPage() {
                     }`}
                   >
                     <span className={`w-9 h-9 rounded-full font-black flex items-center justify-center shrink-0 ${
-                      { 1: "bg-amber-400 text-slate-900", 2: "bg-white text-slate-800", 3: "bg-slate-500 text-white/80" }[itemPriority(it.id)]
+                      isNewItem(it.id)
+                        ? "bg-green-500 text-white"
+                        : { 1: "bg-amber-400 text-slate-900", 2: "bg-white text-slate-800", 3: "bg-slate-500 text-white/80" }[itemPriority(it.id)]
                     }`}>
                       {itemBadge(it)}
                     </span>
                     <span className="flex-1">
-                      <span className="block font-black">{it.ja}</span>
+                      <span className="block font-black">
+                        {it.ja}
+                        {isNewItem(it.id) && (
+                          <span className="font-mn ml-2 align-middle rounded-full bg-green-500 px-2 py-0.5 text-[10px] text-white">Шинэ</span>
+                        )}
+                      </span>
                       <span className="font-mn block text-white/60 text-xs font-bold">{it.mn}</span>
                       <span className="block text-white/40 text-xs font-bold">{it.en}</span>
                     </span>

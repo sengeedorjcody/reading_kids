@@ -31,6 +31,9 @@ export interface DrivingQuestion {
   explainEn?: string;
 }
 
+/** Sets added from the extra PDFs (ids 501+), listed apart from the book's own. */
+export const isNewItem = (id: number) => id >= 500;
+
 export const ITEMS: DrivingItem[] = [
   { id: 1, stage: 1, num: 1, ja: "運転者の心得", mn: "Жолоочийн сэтгэлгээ, ёс зүй", en: "Driver's attitude and manners" },
   { id: 2, stage: 1, num: 2, ja: "信号に従うこと", mn: "Гэрлэн дохио, дохиог дагах", en: "Obeying signals" },
@@ -68,6 +71,21 @@ export const ITEMS: DrivingItem[] = [
   { id: 401, stage: 2, num: 0, ja: "本免学科試験練習問題 1", mn: "Үндсэн жолооны үнэмлэхийн онолын шалгалтын дасгал 1", en: "Full licence practice test 1" },
   { id: 402, stage: 2, num: 0, ja: "本免学科試験練習問題 2", mn: "Үндсэн жолооны үнэмлэхийн онолын шалгалтын дасгал 2", en: "Full licence practice test 2" },
   { id: 403, stage: 2, num: 0, ja: "本免学科試験練習問題 3", mn: "Үндсэн жолооны үнэмлэхийн онолын шалгалтын дасгал 3", en: "Full licence practice test 3" },
+  { id: 501, stage: 1, num: 0, ja: "追加テスト：レッスン演習", mn: "Нэмэлт тест: хичээлийн дасгал", en: "Extra: lesson exercise" },
+  { id: 502, stage: 1, num: 0, ja: "追加テスト：仮免練習 1", mn: "Нэмэлт тест: түр үнэмлэхийн дасгал 1", en: "Extra: provisional practice 1" },
+  { id: 503, stage: 1, num: 0, ja: "追加テスト：仮免練習 2", mn: "Нэмэлт тест: түр үнэмлэхийн дасгал 2", en: "Extra: provisional practice 2" },
+  { id: 504, stage: 1, num: 0, ja: "追加テスト：仮免練習 3", mn: "Нэмэлт тест: түр үнэмлэхийн дасгал 3", en: "Extra: provisional practice 3" },
+  { id: 505, stage: 1, num: 0, ja: "追加テスト：仮免練習 4", mn: "Нэмэлт тест: түр үнэмлэхийн дасгал 4", en: "Extra: provisional practice 4" },
+  { id: 506, stage: 1, num: 0, ja: "追加テスト：仮免練習 5", mn: "Нэмэлт тест: түр үнэмлэхийн дасгал 5", en: "Extra: provisional practice 5" },
+  { id: 507, stage: 1, num: 0, ja: "追加テスト：仮免模試 1", mn: "Нэмэлт тест: түр үнэмлэхийн загвар шалгалт 1", en: "Extra: learner's permit test 1" },
+  { id: 508, stage: 1, num: 0, ja: "追加テスト：仮免模試 2", mn: "Нэмэлт тест: түр үнэмлэхийн загвар шалгалт 2", en: "Extra: learner's permit test 2" },
+  { id: 509, stage: 1, num: 0, ja: "追加テスト：仮免模試 3", mn: "Нэмэлт тест: түр үнэмлэхийн загвар шалгалт 3", en: "Extra: learner's permit test 3" },
+  { id: 510, stage: 1, num: 0, ja: "追加テスト：仮免模試 4", mn: "Нэмэлт тест: түр үнэмлэхийн загвар шалгалт 4", en: "Extra: learner's permit test 4" },
+  { id: 511, stage: 1, num: 0, ja: "追加テスト：仮免模試 5", mn: "Нэмэлт тест: түр үнэмлэхийн загвар шалгалт 5", en: "Extra: learner's permit test 5" },
+  { id: 512, stage: 2, num: 0, ja: "追加テスト：本免模試 1", mn: "Нэмэлт тест: үндсэн үнэмлэхийн загвар шалгалт 1", en: "Extra: driver's licence test 1" },
+  { id: 513, stage: 2, num: 0, ja: "追加テスト：本免模試 2", mn: "Нэмэлт тест: үндсэн үнэмлэхийн загвар шалгалт 2", en: "Extra: driver's licence test 2" },
+  { id: 514, stage: 2, num: 0, ja: "追加テスト：本免模試 3", mn: "Нэмэлт тест: үндсэн үнэмлэхийн загвар шалгалт 3", en: "Extra: driver's licence test 3" },
+  { id: 515, stage: 2, num: 0, ja: "追加テスト：本免模試 4", mn: "Нэмэлт тест: үндсэн үнэмлэхийн загвар шалгалт 4", en: "Extra: driver's licence test 4" },
 ];
 
 // Illustrations live in S3 under `driving-test/<item>-<no>.jpeg`. Set
@@ -355,6 +373,21 @@ import * as item303 from "./driving/item303";
 import * as item401 from "./driving/item401";
 import * as item402 from "./driving/item402";
 import * as item403 from "./driving/item403";
+import * as item501 from "./driving/item501";
+import * as item502 from "./driving/item502";
+import * as item503 from "./driving/item503";
+import * as item504 from "./driving/item504";
+import * as item505 from "./driving/item505";
+import * as item506 from "./driving/item506";
+import * as item507 from "./driving/item507";
+import * as item508 from "./driving/item508";
+import * as item509 from "./driving/item509";
+import * as item510 from "./driving/item510";
+import * as item511 from "./driving/item511";
+import * as item512 from "./driving/item512";
+import * as item513 from "./driving/item513";
+import * as item514 from "./driving/item514";
+import * as item515 from "./driving/item515";
 
 export function itemLabel(id: number): string {
   const it = ITEMS.find((x) => x.id === id);
@@ -400,4 +433,19 @@ export const QUESTIONS: DrivingQuestion[] = [
   ...build(401, item401.ROWS, item401.NOTES, item401.EN, item401.NOTES_EN, item401.FIGURE_NOS),
   ...build(402, item402.ROWS, item402.NOTES, item402.EN, item402.NOTES_EN, item402.FIGURE_NOS),
   ...build(403, item403.ROWS, item403.NOTES, item403.EN, item403.NOTES_EN, item403.FIGURE_NOS),
+  ...build(501, item501.ROWS, item501.NOTES, item501.EN, item501.NOTES_EN, item501.FIGURE_NOS),
+  ...build(502, item502.ROWS, item502.NOTES, item502.EN, item502.NOTES_EN, item502.FIGURE_NOS),
+  ...build(503, item503.ROWS, item503.NOTES, item503.EN, item503.NOTES_EN, item503.FIGURE_NOS),
+  ...build(504, item504.ROWS, item504.NOTES, item504.EN, item504.NOTES_EN, item504.FIGURE_NOS),
+  ...build(505, item505.ROWS, item505.NOTES, item505.EN, item505.NOTES_EN, item505.FIGURE_NOS),
+  ...build(506, item506.ROWS, item506.NOTES, item506.EN, item506.NOTES_EN, item506.FIGURE_NOS),
+  ...build(507, item507.ROWS, item507.NOTES, item507.EN, item507.NOTES_EN, item507.FIGURE_NOS),
+  ...build(508, item508.ROWS, item508.NOTES, item508.EN, item508.NOTES_EN, item508.FIGURE_NOS),
+  ...build(509, item509.ROWS, item509.NOTES, item509.EN, item509.NOTES_EN, item509.FIGURE_NOS),
+  ...build(510, item510.ROWS, item510.NOTES, item510.EN, item510.NOTES_EN, item510.FIGURE_NOS),
+  ...build(511, item511.ROWS, item511.NOTES, item511.EN, item511.NOTES_EN, item511.FIGURE_NOS),
+  ...build(512, item512.ROWS, item512.NOTES, item512.EN, item512.NOTES_EN, item512.FIGURE_NOS),
+  ...build(513, item513.ROWS, item513.NOTES, item513.EN, item513.NOTES_EN, item513.FIGURE_NOS),
+  ...build(514, item514.ROWS, item514.NOTES, item514.EN, item514.NOTES_EN, item514.FIGURE_NOS),
+  ...build(515, item515.ROWS, item515.NOTES, item515.EN, item515.NOTES_EN, item515.FIGURE_NOS),
 ];
