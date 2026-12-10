@@ -1,24 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans_JP, Noto_Serif_JP } from "next/font/google";
 import "./globals.css";
 import { DevInspector } from "@/components/DevInspector";
 import BottomNav from "@/components/BottomNav";
 import AuthSessionProvider from "@/components/AuthSessionProvider";
 import NavigationLoader from "@/components/NavigationLoader";
-
-const notoSansJP = Noto_Sans_JP({
-  subsets: ["latin"],
-  weight: ["400", "500", "700", "900"],
-  variable: "--font-noto-jp",
-  display: "swap",
-});
-
-const notoSerifJP = Noto_Serif_JP({
-  subsets: ["latin"],
-  weight: ["400", "700", "900"],
-  variable: "--font-noto-serif-jp",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "Japanese",
@@ -48,10 +33,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="ja"
-      className={`${notoSansJP.variable} ${notoSerifJP.variable}`}
-    >
+    <html lang="ja">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;700;900&display=swap"
+        />
+      </head>
       <body
         className="min-h-screen"
         style={{
