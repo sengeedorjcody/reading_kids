@@ -15,6 +15,42 @@ const SPEED_PRESETS = [
 
 type PlayMode = "idle" | "single" | "page" | "book";
 
+type PauseType = "word" | "comma" | "sentence";
+
+interface SpokenChunk {
+  text: string;
+  pauseType: PauseType;
+}
+
+function splitIntoSpokenChunks(text: string): SpokenChunk[] {
+  const normalized = text.replace(/([、。！？!?])(?=\S)/g, "$1 ");
+  const parts = normalized.split(/[\s　]+/).filter(Boolean);
+  return parts.map((part) => {
+    let pauseType: PauseType = "word";
+    if (/[。！？!?]$/.test(part)) {
+      pauseType = "sentence";
+    } else if (/[、,]$/.test(part)) {
+      pauseType = "comma";
+    }
+    return { text: part, pauseType };
+  });
+}
+
+function getChunkGapMs(pauseType: PauseType, speed: number): number {
+  const slowness = Math.max(0, 1 - speed);
+  if (slowness <= 0) return 0;
+  if (pauseType === "sentence") return Math.round(slowness * 2100);
+  if (pauseType === "comma") return Math.round(slowness * 1600);
+  return Math.round(slowness * 1200);
+}
+
+function getEffectiveVoiceRate(speed: number): number {
+  if (speed >= 1) return speed;
+  // Keep voice articulation clear while letting inter-word pauses handle slow pacing
+  const slowness = 1 - speed;
+  return Math.max(0.72, Math.round((1 - slowness * 0.45) * 100) / 100);
+}
+
 function pickJapaneseVoice(): SpeechSynthesisVoice | undefined {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return undefined;
   const voices = window.speechSynthesis.getVoices();
@@ -110,9 +146,10 @@ export default function LibraryBookReader({ book }: { book: LibraryBook }) {
     };
   }, []);
 
-  const speakUtterance = useCallback(
+  const speakSingleUtterance = useCallback(
     (
       text: string,
+      rate: number,
       sessionId: number,
       onDone: () => void
     ) => {
@@ -128,7 +165,7 @@ export default function LibraryBookReader({ book }: { book: LibraryBook }) {
 
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = book.language;
-        utter.rate = speedRef.current;
+        utter.rate = rate;
         utter.pitch = 1.05;
         const voice = pickJapaneseVoice();
         if (voice) utter.voice = voice;
@@ -159,6 +196,61 @@ export default function LibraryBookReader({ book }: { book: LibraryBook }) {
       }
     },
     [book.language]
+  );
+
+  // Speak a block; at slower speeds (< 1.0x), split into words/phrases with speed-scaled gaps
+  const speakUtterance = useCallback(
+    (
+      text: string,
+      sessionId: number,
+      onDone: () => void
+    ) => {
+      if (speedRef.current >= 1) {
+        speakSingleUtterance(text, speedRef.current, sessionId, onDone);
+        return;
+      }
+
+      const chunks = splitIntoSpokenChunks(text);
+      if (chunks.length <= 1) {
+        speakSingleUtterance(
+          text,
+          getEffectiveVoiceRate(speedRef.current),
+          sessionId,
+          onDone
+        );
+        return;
+      }
+
+      const speakChunkAt = (idx: number) => {
+        if (playSessionRef.current !== sessionId) return;
+        const chunk = chunks[idx];
+        if (!chunk) {
+          onDone();
+          return;
+        }
+
+        const currentSpeed = speedRef.current;
+        const rate = getEffectiveVoiceRate(currentSpeed);
+        speakSingleUtterance(chunk.text, rate, sessionId, () => {
+          if (playSessionRef.current !== sessionId) return;
+          if (idx + 1 >= chunks.length) {
+            onDone();
+            return;
+          }
+          const gapMs = getChunkGapMs(chunk.pauseType, speedRef.current);
+          if (gapMs > 0) {
+            timerRef.current = setTimeout(() => {
+              speakChunkAt(idx + 1);
+            }, gapMs);
+          } else {
+            speakChunkAt(idx + 1);
+          }
+        });
+      };
+
+      speakChunkAt(0);
+    },
+    [speakSingleUtterance]
   );
 
   // Tap a single text block (from image hotspot or bottom chip)
@@ -223,9 +315,10 @@ export default function LibraryBookReader({ book }: { book: LibraryBook }) {
 
         setActiveBlockId(block.id);
         speakUtterance(block.spokenText, sessionId, () => {
+          const nextBlockDelay = Math.round(420 / Math.min(1, speedRef.current));
           timerRef.current = setTimeout(() => {
             playStep(pIdx, bIdx + 1);
-          }, 420);
+          }, nextBlockDelay);
         });
       };
 
