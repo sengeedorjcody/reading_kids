@@ -34,6 +34,7 @@ export const SECTION_CATALOG: SectionMeta[] = [
   // Row 3 — topics
   { href: "/directions", icon: "🧭", label: "Directions",  color: "#3b82f6", bg: "from-blue-400 to-indigo-500" },
   { href: "/youtube", iconSrc: "/youtube-icon.svg", label: "YouTube", color: "#ef4444", bg: "from-red-500 to-rose-600" },
+  { href: "/karaoke",    icon: "🎤", label: "Karaoke",     keywords: ["karaoke", "караоке", "дуу", "song", "music", "うた", "カラオケ", "mirai"], color: "#ec4899", bg: "from-pink-500 to-purple-600" },
   { href: "/family",     icon: "👨‍👩‍👧", label: "Family",    color: "#f43f5e", bg: "from-rose-400 to-pink-500" },
   { href: "/clock",      icon: "🕐", label: "Clock",       color: "#6366f1", bg: "from-indigo-400 to-violet-500" },
   { href: "/math",       icon: "🧮", label: "Math",        color: "#14b8a6", bg: "from-teal-400 to-cyan-500" },
