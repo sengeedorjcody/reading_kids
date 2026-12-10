@@ -19,7 +19,8 @@ function pickJapaneseVoice(): SpeechSynthesisVoice | undefined {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return undefined;
   const voices = window.speechSynthesis.getVoices();
   return (
-    voices.find((v) => v.lang === "ja-JP" && /kyoko|o-ren|haruka|nanami|google/i.test(v.name)) ??
+    voices.find((v) => v.lang === "ja-JP" && v.localService) ??
+    voices.find((v) => v.lang.startsWith("ja") && v.localService) ??
     voices.find((v) => v.lang === "ja-JP") ??
     voices.find((v) => v.lang.startsWith("ja"))
   );
@@ -37,6 +38,7 @@ export default function LibraryBookReader({ book }: { book: LibraryBook }) {
   const speedRef = useRef<number>(0.85);
   const playSessionRef = useRef<number>(0);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
   const touchStartXRef = useRef<number | null>(null);
 
   const currentPage = book.pages[pageIndex];
@@ -76,17 +78,24 @@ export default function LibraryBookReader({ book }: { book: LibraryBook }) {
     }
   }, []);
 
-  const stopReading = useCallback(() => {
+  const stopReading = useCallback((): boolean => {
     playSessionRef.current += 1;
     if (timerRef.current) {
       clearTimeout(timerRef.current);
       timerRef.current = null;
     }
+    utteranceRef.current = null;
+    let wasBusy = false;
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
+      const ss = window.speechSynthesis;
+      if (ss.speaking || ss.pending) {
+        wasBusy = true;
+        ss.cancel();
+      }
     }
     setActiveBlockId(null);
     setPlayMode("idle");
+    return wasBusy;
   }, []);
 
   // Cleanup on unmount
@@ -94,6 +103,7 @@ export default function LibraryBookReader({ book }: { book: LibraryBook }) {
     return () => {
       playSessionRef.current += 1;
       if (timerRef.current) clearTimeout(timerRef.current);
+      utteranceRef.current = null;
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
@@ -111,27 +121,42 @@ export default function LibraryBookReader({ book }: { book: LibraryBook }) {
         return;
       }
       const ss = window.speechSynthesis;
-      if (ss.paused) ss.resume();
-      ss.cancel();
 
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = book.language;
-      utter.rate = speedRef.current;
-      utter.pitch = 1.05;
-      const voice = pickJapaneseVoice();
-      if (voice) utter.voice = voice;
-
-      let finished = false;
-      const finish = () => {
-        if (finished) return;
-        finished = true;
+      const startSpeaking = () => {
         if (playSessionRef.current !== sessionId) return;
-        onDone();
+        if (ss.paused) ss.resume();
+
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = book.language;
+        utter.rate = speedRef.current;
+        utter.pitch = 1.05;
+        const voice = pickJapaneseVoice();
+        if (voice) utter.voice = voice;
+
+        // Hold a strong reference so Chrome doesn't GC the utterance mid-speech
+        utteranceRef.current = utter;
+
+        let finished = false;
+        const finish = () => {
+          if (finished) return;
+          finished = true;
+          if (utteranceRef.current === utter) {
+            utteranceRef.current = null;
+          }
+          if (playSessionRef.current !== sessionId) return;
+          onDone();
+        };
+
+        utter.onend = finish;
+        utter.onerror = finish;
+        ss.speak(utter);
       };
 
-      utter.onend = finish;
-      utter.onerror = finish;
-      ss.speak(utter);
+      if (ss.getVoices().length === 0) {
+        ss.addEventListener("voiceschanged", startSpeaking, { once: true });
+      } else {
+        startSpeaking();
+      }
     },
     [book.language]
   );
@@ -139,15 +164,23 @@ export default function LibraryBookReader({ book }: { book: LibraryBook }) {
   // Tap a single text block (from image hotspot or bottom chip)
   const speakBlock = useCallback(
     (block: LibraryTextBlock) => {
-      stopReading();
+      const wasBusy = stopReading();
       const sessionId = playSessionRef.current;
       setPlayMode("single");
       setActiveBlockId(block.id);
 
-      speakUtterance(block.spokenText, sessionId, () => {
-        setActiveBlockId(null);
-        setPlayMode("idle");
-      });
+      const run = () => {
+        speakUtterance(block.spokenText, sessionId, () => {
+          setActiveBlockId(null);
+          setPlayMode("idle");
+        });
+      };
+
+      if (wasBusy) {
+        timerRef.current = setTimeout(run, 60);
+      } else {
+        run();
+      }
     },
     [speakUtterance, stopReading]
   );
@@ -155,7 +188,7 @@ export default function LibraryBookReader({ book }: { book: LibraryBook }) {
   // Read all blocks on a specific page, optionally continuing through the whole book
   const readFromPage = useCallback(
     (startPageIdx: number, mode: "page" | "book") => {
-      stopReading();
+      const wasBusy = stopReading();
       const sessionId = playSessionRef.current;
       setPlayMode(mode);
 
@@ -176,9 +209,11 @@ export default function LibraryBookReader({ book }: { book: LibraryBook }) {
         if (!block) {
           if (mode === "book" && pIdx + 1 < book.pages.length) {
             setActiveBlockId(null);
+            // Give the reader a moment to enjoy wordless illustration spreads
+            const pauseMs = page.blocks.length === 0 ? 2200 : 850;
             timerRef.current = setTimeout(() => {
               playStep(pIdx + 1, 0);
-            }, 850);
+            }, pauseMs);
           } else {
             setActiveBlockId(null);
             setPlayMode("idle");
@@ -194,7 +229,11 @@ export default function LibraryBookReader({ book }: { book: LibraryBook }) {
         });
       };
 
-      playStep(startPageIdx, 0);
+      if (wasBusy) {
+        timerRef.current = setTimeout(() => playStep(startPageIdx, 0), 60);
+      } else {
+        playStep(startPageIdx, 0);
+      }
     },
     [book.pages, speakUtterance, stopReading]
   );
@@ -395,7 +434,7 @@ export default function LibraryBookReader({ book }: { book: LibraryBook }) {
             className={`relative rounded-xl md:rounded-2xl overflow-hidden bg-white shadow-[0_20px_60px_rgba(0,0,0,0.65)] ring-1 ring-white/20 ${
               currentPage.isSpread
                 ? "w-full max-w-4xl"
-                : "w-full max-w-md"
+                : "w-full max-w-xl"
             }`}
           >
             {/* Original book page / spread image */}
@@ -492,41 +531,51 @@ export default function LibraryBookReader({ book }: { book: LibraryBook }) {
       <footer className="bg-slate-950/80 backdrop-blur-md border-t border-white/10 px-3 py-3 md:px-6 md:py-4">
         <div className="max-w-4xl mx-auto space-y-3">
           {/* Clickable text blocks for current spread */}
-          <div className="flex flex-wrap items-stretch justify-center gap-2">
-            {currentPage.blocks.map((block) => {
-              const isActive = activeBlockId === block.id;
-              return (
-                <button
-                  key={block.id}
-                  type="button"
-                  onClick={() => speakBlock(block)}
-                  className={`flex-1 min-w-[150px] max-w-xs text-left px-3.5 py-2.5 rounded-2xl border transition-all active:scale-[0.98] ${
-                    isActive
-                      ? "bg-amber-400/25 border-amber-400 text-white shadow-[0_0_20px_rgba(251,191,36,0.35)]"
-                      : "bg-white/8 hover:bg-white/15 border-white/15 text-white/95"
-                  }`}
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <p className="text-sm md:text-base font-bold leading-snug whitespace-pre-line">
-                      {block.text}
-                    </p>
-                    <span
-                      className={`text-base shrink-0 ${
-                        isActive ? "animate-pulse" : "opacity-60"
-                      }`}
-                    >
-                      🔊
-                    </span>
-                  </div>
-                  {showMn && (
-                    <p className="mt-1 text-[11px] md:text-xs text-emerald-300/90 font-medium leading-tight">
-                      {block.mn}
-                    </p>
-                  )}
-                </button>
-              );
-            })}
-          </div>
+          {currentPage.blocks.length === 0 ? (
+            <div className="text-center py-2 text-xs md:text-sm text-white/65 font-semibold">
+              ✨ Зургийн хуудас — энэ хуудсанд текст байхгүй
+            </div>
+          ) : (
+            <div className="flex flex-wrap items-stretch justify-center gap-2">
+              {currentPage.blocks.map((block) => {
+                const isActive = activeBlockId === block.id;
+                const widthClass =
+                  currentPage.blocks.length === 1
+                    ? "max-w-2xl"
+                    : "max-w-lg";
+                return (
+                  <button
+                    key={block.id}
+                    type="button"
+                    onClick={() => speakBlock(block)}
+                    className={`flex-1 min-w-[200px] ${widthClass} max-h-44 overflow-y-auto text-left px-3.5 py-2.5 rounded-2xl border transition-all active:scale-[0.98] ${
+                      isActive
+                        ? "bg-amber-400/25 border-amber-400 text-white shadow-[0_0_20px_rgba(251,191,36,0.35)]"
+                        : "bg-white/8 hover:bg-white/15 border-white/15 text-white/95"
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="text-sm md:text-base font-bold leading-snug whitespace-pre-line">
+                        {block.text}
+                      </p>
+                      <span
+                        className={`text-base shrink-0 ${
+                          isActive ? "animate-pulse" : "opacity-60"
+                        }`}
+                      >
+                        🔊
+                      </span>
+                    </div>
+                    {showMn && (
+                      <p className="mt-1 text-[11px] md:text-xs text-emerald-300/90 font-medium leading-tight">
+                        {block.mn}
+                      </p>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
           {/* Playback + Speed Quick Controls */}
           <div className="flex flex-wrap items-center justify-center gap-2">
@@ -544,7 +593,8 @@ export default function LibraryBookReader({ book }: { book: LibraryBook }) {
                 <button
                   type="button"
                   onClick={() => readFromPage(pageIndex, "page")}
-                  className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white text-sm font-black shadow-lg shadow-sky-500/25 active:scale-95 transition"
+                  disabled={currentPage.blocks.length === 0}
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-sky-500 hover:bg-sky-400 disabled:opacity-35 disabled:cursor-not-allowed text-white text-sm font-black shadow-lg shadow-sky-500/25 active:scale-95 transition"
                 >
                   <span>▶️</span>
                   <span>Энэ хуудсыг унших</span>
