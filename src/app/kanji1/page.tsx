@@ -3,7 +3,7 @@ export const dynamic = "force-dynamic";
 import { connectDB } from "@/lib/db/mongoose";
 import DictionaryWord from "@/lib/db/models/DictionaryWord";
 import { KANJI_LEVELS, KanjiLevel } from "@/constants/kanjiLevels";
-import Kanji1Deck from "@/components/kanji1/Kanji1Deck";
+import Kanji1Experience from "@/components/kanji1/Kanji1Experience";
 
 async function loadEnrichedLevels(): Promise<KanjiLevel[]> {
   try {
@@ -37,5 +37,5 @@ async function loadEnrichedLevels(): Promise<KanjiLevel[]> {
 
 export default async function Kanji1Page() {
   const levels = await loadEnrichedLevels();
-  return <Kanji1Deck levels={levels} />;
+  return <Kanji1Experience levels={levels} />;
 }

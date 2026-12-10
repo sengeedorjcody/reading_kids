@@ -1,0 +1,636 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { KanjiItem, KanjiLevel } from "@/constants/kanjiLevels";
+import { useSpeech } from "@/hooks/useSpeech";
+
+const STORAGE_KEY = "reading_kids_kanji1_progress_v1";
+
+interface Kanji1Progress {
+  currentLevel: number; // 1..10
+  completedLevels: number[];
+}
+
+function loadProgress(): Kanji1Progress {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { currentLevel: 1, completedLevels: [] };
+    const parsed = JSON.parse(raw);
+    return {
+      currentLevel:
+        typeof parsed.currentLevel === "number" && parsed.currentLevel >= 1
+          ? parsed.currentLevel
+          : 1,
+      completedLevels: Array.isArray(parsed.completedLevels) ? parsed.completedLevels : [],
+    };
+  } catch {
+    return { currentLevel: 1, completedLevels: [] };
+  }
+}
+
+function saveProgress(p: Kanji1Progress) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(p));
+  } catch {}
+}
+
+function speechText(kunyomi: string): string {
+  return kunyomi.split("/")[0].replace(/・/g, "").trim();
+}
+
+// ── 1. CANDY CRUSH-STYLE WINDING LEVEL MAP ────────────────────────────────────
+// Coordinates in a 360 x 1160 virtual canvas, Level 1 at bottom -> Level 10 at top
+const MAP_W = 360;
+const MAP_H = 1160;
+const NODE_POSITIONS: Array<{ x: number; y: number; color: string; ring: string }> = [
+  { x: 180, y: 1065, color: "from-orange-400 to-rose-500", ring: "border-orange-200" },   // L1
+  { x: 270, y: 955,  color: "from-amber-400 to-orange-500", ring: "border-amber-200" },   // L2
+  { x: 120, y: 850,  color: "from-emerald-400 to-teal-500", ring: "border-emerald-200" }, // L3
+  { x: 255, y: 745,  color: "from-green-400 to-emerald-600", ring: "border-green-200" },  // L4
+  { x: 105, y: 635,  color: "from-sky-400 to-blue-500", ring: "border-sky-200" },         // L5
+  { x: 265, y: 525,  color: "from-pink-400 to-rose-500", ring: "border-pink-200" },       // L6
+  { x: 115, y: 415,  color: "from-violet-400 to-purple-600", ring: "border-violet-200" }, // L7
+  { x: 260, y: 305,  color: "from-indigo-400 to-blue-600", ring: "border-indigo-200" },   // L8
+  { x: 120, y: 195,  color: "from-fuchsia-400 to-pink-600", ring: "border-fuchsia-200" }, // L9
+  { x: 195, y: 85,   color: "from-red-500 to-amber-500", ring: "border-yellow-200" },     // L10
+];
+
+function buildSmoothPath(pts: Array<{ x: number; y: number }>): string {
+  if (pts.length === 0) return "";
+  let d = `M ${pts[0].x} ${pts[0].y}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i];
+    const p1 = pts[i + 1];
+    const midY = (p0.y + p1.y) / 2;
+    d += ` C ${p0.x} ${midY}, ${p1.x} ${midY}, ${p1.x} ${p1.y}`;
+  }
+  return d;
+}
+
+const WINDING_PATH_D = buildSmoothPath(NODE_POSITIONS);
+
+function Kanji1SagaMap({
+  levels,
+  progress,
+  onSelectLevel,
+}: {
+  levels: KanjiLevel[];
+  progress: Kanji1Progress;
+  onSelectLevel: (levelNum: number) => void;
+}) {
+  const currentNodeRef = useRef<HTMLButtonElement>(null);
+
+  // Smoothly scroll the map so the user's current level is visible on open
+  useEffect(() => {
+    const t = setTimeout(() => {
+      currentNodeRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 100);
+    return () => clearTimeout(t);
+  }, []);
+
+  const completedSet = new Set(progress.completedLevels);
+
+  return (
+    <div className="min-h-[100dvh] w-full bg-gradient-to-b from-sky-300 via-emerald-300 to-lime-400 relative overflow-x-hidden pb-24">
+      {/* Sticky Candy-style Top HUD */}
+      <div className="sticky top-0 z-30 px-4 pt-3 pb-2 bg-gradient-to-b from-sky-400/95 via-sky-400/80 to-transparent backdrop-blur-sm">
+        <div className="max-w-md mx-auto flex items-center justify-between gap-2">
+          <Link
+            href="/"
+            className="w-11 h-11 rounded-2xl bg-white/90 hover:bg-white shadow-md border-2 border-white flex items-center justify-center text-gray-800 text-xl font-black active:scale-95 transition-transform"
+            aria-label="Home"
+          >
+            ←
+          </Link>
+
+          <div className="flex items-center gap-2 bg-white/95 border-2 border-amber-200 rounded-full px-4 py-1.5 shadow-md">
+            <span className="text-lg">⭐</span>
+            <span className="text-sm font-black text-gray-800">
+              {completedSet.size} / {levels.length}
+            </span>
+            <span className="text-xs font-bold text-amber-600">Levels</span>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onSelectLevel(progress.currentLevel)}
+            className="px-4 py-2 rounded-2xl bg-gradient-to-b from-orange-400 to-rose-500 text-white font-black text-xs shadow-[0_4px_0_#be123c] active:translate-y-0.5 transition-transform border border-orange-200"
+          >
+            ▶ L{progress.currentLevel}
+          </button>
+        </div>
+      </div>
+
+      {/* Scenic Winding Map Container */}
+      <div className="relative max-w-md mx-auto px-2 pt-2">
+        {/* Decorative floating clouds & nature props */}
+        <div className="pointer-events-none select-none absolute inset-0 overflow-hidden">
+          <div className="absolute top-6 left-6 text-5xl opacity-80">☁️</div>
+          <div className="absolute top-20 right-4 text-4xl opacity-75">☁️</div>
+          <div className="absolute top-44 left-4 text-3xl opacity-80">🌈</div>
+          <div className="absolute top-[330px] right-6 text-4xl opacity-80">🏔️</div>
+          <div className="absolute top-[480px] left-5 text-4xl opacity-80">🌸</div>
+          <div className="absolute top-[610px] right-5 text-4xl opacity-85">🌲</div>
+          <div className="absolute top-[780px] left-6 text-4xl opacity-85">🌻</div>
+          <div className="absolute top-[910px] right-6 text-4xl opacity-85">🏡</div>
+          <div className="absolute bottom-10 left-8 text-4xl opacity-85">🌳</div>
+        </div>
+
+        {/* SVG Path + Interactive Level Nodes */}
+        <div
+          className="relative w-full mx-auto"
+          style={{ aspectRatio: `${MAP_W} / ${MAP_H}` }}
+        >
+          <svg
+            viewBox={`0 0 ${MAP_W} ${MAP_H}`}
+            className="absolute inset-0 w-full h-full pointer-events-none"
+            preserveAspectRatio="none"
+          >
+            {/* Outer path shadow */}
+            <path
+              d={WINDING_PATH_D}
+              fill="none"
+              stroke="rgba(15, 23, 42, 0.16)"
+              strokeWidth="26"
+              strokeLinecap="round"
+              transform="translate(0, 6)"
+            />
+            {/* Cream candy road base */}
+            <path
+              d={WINDING_PATH_D}
+              fill="none"
+              stroke="#fef9c3"
+              strokeWidth="24"
+              strokeLinecap="round"
+            />
+            {/* Dashed green/mint candy stripes */}
+            <path
+              d={WINDING_PATH_D}
+              fill="none"
+              stroke="#ffffff"
+              strokeWidth="14"
+              strokeDasharray="12 14"
+              strokeLinecap="round"
+            />
+          </svg>
+
+          {levels.map((lvl, idx) => {
+            const pos = NODE_POSITIONS[idx] || NODE_POSITIONS[0];
+            const isCurrent = progress.currentLevel === lvl.level;
+            const isDone = completedSet.has(lvl.level);
+
+            return (
+              <div
+                key={lvl.level}
+                className="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center z-10"
+                style={{
+                  left: `${(pos.x / MAP_W) * 100}%`,
+                  top: `${(pos.y / MAP_H) * 100}%`,
+                }}
+              >
+                {/* Bouncing player marker on Current Level */}
+                {isCurrent && (
+                  <div className="mb-1 flex flex-col items-center animate-bounce">
+                    <span className="px-2.5 py-0.5 rounded-full bg-yellow-300 text-amber-950 text-[10px] font-black shadow border border-white">
+                      🐻 ЭНД БАЙНА
+                    </span>
+                  </div>
+                )}
+
+                {/* Glossy 3D Level Button */}
+                <button
+                  ref={isCurrent ? currentNodeRef : undefined}
+                  type="button"
+                  onClick={() => onSelectLevel(lvl.level)}
+                  className={`relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-b ${pos.color} border-4 ${
+                    isCurrent ? "border-yellow-200 ring-4 ring-yellow-300/80 scale-110" : pos.ring
+                  } shadow-[0_7px_0_rgba(0,0,0,0.25)] hover:scale-110 active:translate-y-1 transition-all flex flex-col items-center justify-center text-white`}
+                >
+                  {/* Gloss highlight */}
+                  <span className="pointer-events-none absolute top-1.5 left-3 right-3 h-3 rounded-full bg-white/35" />
+                  <span className="text-lg sm:text-xl leading-none">{lvl.icon}</span>
+                  <span className="text-lg sm:text-xl font-black leading-none drop-shadow">
+                    {lvl.level}
+                  </span>
+                </button>
+
+                {/* Stars row */}
+                <div className="flex items-center gap-0.5 mt-1 text-xs drop-shadow">
+                  <span className={isDone ? "opacity-100" : "opacity-30 grayscale"}>⭐</span>
+                  <span className={isDone ? "opacity-100 -mt-1 text-sm" : "opacity-30 grayscale -mt-1 text-sm"}>
+                    ⭐
+                  </span>
+                  <span className={isDone ? "opacity-100" : "opacity-30 grayscale"}>⭐</span>
+                </div>
+
+                {/* Title Pill */}
+                <div className="mt-0.5 px-2.5 py-0.5 rounded-full bg-white/90 shadow-sm border border-white text-[11px] font-black text-gray-800 whitespace-nowrap">
+                  {lvl.titleMongolian}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── 2. SINGLE REELS SLIDE CARD (TAP TO FLIP + SPEAKER) ────────────────────────
+function ReelsKanjiSlide({
+  item,
+  level,
+  index,
+  total,
+  speak,
+}: {
+  item: KanjiItem;
+  level: KanjiLevel;
+  index: number;
+  total: number;
+  speak: (t: string) => void;
+}) {
+  const [flipped, setFlipped] = useState(false);
+  const [imgLoaded, setImgLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    if (!item.imageUrl) {
+      setImgLoaded(true);
+      return;
+    }
+    if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+      setImgLoaded(true);
+    }
+  }, [item.imageUrl]);
+
+  const handleSpeak = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    speak(speechText(item.kunyomi));
+  };
+
+  return (
+    <section className="h-[100dvh] w-full snap-start snap-always flex flex-col items-center justify-center px-4 pt-16 pb-8 relative shrink-0">
+      {/* 3:4 Flip Card */}
+      <div
+        onClick={() => setFlipped((f) => !f)}
+        className="w-full max-w-[400px] max-h-[76dvh] aspect-[3/4] cursor-pointer select-none"
+        style={{ perspective: "1200px" }}
+      >
+        <div
+          className="relative w-full h-full will-change-transform"
+          style={{
+            transformStyle: "preserve-3d",
+            transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)",
+            transition: "transform 0.42s cubic-bezier(0.22, 1, 0.36, 1)",
+          }}
+        >
+          {/* FRONT: IMAGE ONLY + SPEAKER */}
+          <div
+            className="absolute inset-0 rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white/85 bg-[#fdf8f0] flex items-center justify-center"
+            style={{ backfaceVisibility: "hidden" }}
+          >
+            {item.imageUrl ? (
+              <>
+                {!imgLoaded && (
+                  <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-orange-50 via-amber-50 to-rose-50 animate-pulse">
+                    <div className="w-12 h-12 rounded-full border-4 border-orange-200 border-t-orange-500 animate-spin" />
+                    <span
+                      className="text-3xl font-black text-orange-300"
+                      style={{ fontFamily: "var(--font-noto-serif-jp), serif" }}
+                    >
+                      {item.kanji}
+                    </span>
+                  </div>
+                )}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  ref={imgRef}
+                  src={item.imageUrl}
+                  alt={item.kanji}
+                  draggable={false}
+                  decoding="async"
+                  onLoad={() => setImgLoaded(true)}
+                  onError={() => setImgLoaded(true)}
+                  className={`w-full h-full object-contain pointer-events-none transition-opacity duration-200 ${
+                    imgLoaded ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+              </>
+            ) : (
+              <div
+                className={`w-full h-full bg-gradient-to-br ${level.gradient} flex flex-col items-center justify-center p-6 text-white`}
+              >
+                <div className="text-6xl mb-3 drop-shadow">{item.emoji}</div>
+                <div
+                  className="text-[110px] font-black leading-none drop-shadow-lg"
+                  style={{ fontFamily: "var(--font-noto-serif-jp), serif" }}
+                >
+                  {item.kanji}
+                </div>
+              </div>
+            )}
+
+            {/* Speaker Button */}
+            <button
+              type="button"
+              onClick={handleSpeak}
+              aria-label="Play pronunciation"
+              className="absolute bottom-4 right-4 w-14 h-14 rounded-full bg-white/95 hover:bg-white text-gray-900 shadow-xl border-2 border-orange-200 flex items-center justify-center text-2xl active:scale-90 transition-transform z-10"
+            >
+              🔊
+            </button>
+          </div>
+
+          {/* BACK: HIRAGANA + ROMAJI + ENGLISH */}
+          <div
+            className="absolute inset-0 rounded-[2rem] overflow-hidden shadow-2xl border-4 border-orange-300/85 bg-gradient-to-br from-white via-orange-50 to-rose-50 p-6 flex flex-col items-center justify-between text-center"
+            style={{
+              backfaceVisibility: "hidden",
+              transform: "rotateY(180deg)",
+            }}
+          >
+            <div className="w-full flex items-center justify-between">
+              <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-600 text-xs font-black">
+                Level {level.level} · {item.strokes} かく
+              </span>
+              <button
+                type="button"
+                onClick={handleSpeak}
+                aria-label="Play pronunciation"
+                className="w-11 h-11 rounded-full bg-orange-500 hover:bg-orange-600 text-white shadow-md flex items-center justify-center text-xl active:scale-90 transition-transform"
+              >
+                🔊
+              </button>
+            </div>
+
+            <div className="space-y-3 my-auto">
+              <div
+                className="text-7xl font-black text-gray-900 leading-none"
+                style={{ fontFamily: "var(--font-noto-serif-jp), serif" }}
+              >
+                {item.kanji}
+              </div>
+
+              <div className="pt-1">
+                <div className="text-[10px] font-black uppercase tracking-widest text-pink-400">
+                  Hiragana
+                </div>
+                <div className="text-3xl font-black text-pink-600 leading-tight">
+                  {item.kunyomi}
+                </div>
+                <div className="text-xs font-bold text-sky-600 mt-0.5">おん: {item.onyomi}</div>
+              </div>
+
+              <div>
+                <div className="text-[10px] font-black uppercase tracking-widest text-gray-400">
+                  Romaji
+                </div>
+                <div className="text-xl font-black font-mono text-gray-700">{item.romaji}</div>
+              </div>
+
+              <div className="bg-white/90 rounded-2xl px-5 py-2.5 border border-orange-100 shadow-sm">
+                <div className="text-[10px] font-black uppercase tracking-widest text-orange-400">
+                  English
+                </div>
+                <div className="text-2xl font-black text-gray-900">{item.english}</div>
+                <div className="text-xs font-bold text-gray-400 mt-0.5">{item.mongolian}</div>
+              </div>
+            </div>
+
+            <div className="text-[11px] font-bold text-gray-400">👆 Tap to flip back</div>
+          </div>
+        </div>
+      </div>
+
+      {/* Subtle swipe hint on bottom */}
+      <div className="mt-3 text-xs font-bold text-white/50">
+        {index + 1} / {total} · 👆 Дарж эргүүлэх · ↑ Дээш гүйлгэх
+      </div>
+    </section>
+  );
+}
+
+// ── 3. TIKTOK / REELS VERTICAL SNAP FEED FOR A LEVEL ──────────────────────────
+function Kanji1ReelsFeed({
+  levels,
+  levelIndex,
+  onBackToMap,
+  onChangeLevel,
+  onCompleteLevel,
+}: {
+  levels: KanjiLevel[];
+  levelIndex: number;
+  onBackToMap: () => void;
+  onChangeLevel: (nextLevelNum: number) => void;
+  onCompleteLevel: (levelNum: number) => void;
+}) {
+  const { speak } = useSpeech();
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const level = levels[levelIndex];
+  const nextLevel = levelIndex + 1 < levels.length ? levels[levelIndex + 1] : null;
+  const prevLevel = levelIndex > 0 ? levels[levelIndex - 1] : null;
+
+  // Reset scroll to top when switching levels
+  useEffect(() => {
+    setActiveSlide(0);
+    scrollerRef.current?.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+  }, [levelIndex]);
+
+  // Track which snap slide is visible; mark level completed when reaching the last card or end slide
+  const handleScroll = useCallback(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const h = el.clientHeight || 1;
+    const idx = Math.round(el.scrollTop / h);
+    setActiveSlide(idx);
+    if (idx >= level.items.length - 1) {
+      onCompleteLevel(level.level);
+    }
+  }, [level.items.length, level.level, onCompleteLevel]);
+
+  return (
+    <div className="fixed inset-0 bg-[#0d1226] overflow-hidden">
+      {/* Floating Top HUD */}
+      <div className="fixed top-0 left-0 right-0 z-30 px-4 pt-3 pb-2 bg-gradient-to-b from-[#0d1226]/90 to-transparent pointer-events-none">
+        <div className="max-w-md mx-auto flex items-center justify-between gap-2 pointer-events-auto">
+          <button
+            type="button"
+            onClick={onBackToMap}
+            className="px-3.5 h-10 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-95 flex items-center gap-1.5 text-white text-xs font-black backdrop-blur-md transition-all"
+          >
+            <span>🗺️</span>
+            <span>Map</span>
+          </button>
+
+          <div className="flex items-center gap-2 bg-white/15 border border-white/15 rounded-2xl px-3 py-1.5 backdrop-blur-md">
+            <button
+              type="button"
+              disabled={!prevLevel}
+              onClick={() => prevLevel && onChangeLevel(prevLevel.level)}
+              className="text-white/80 hover:text-white disabled:opacity-25 font-black px-1 text-base"
+              aria-label="Previous level"
+            >
+              ‹
+            </button>
+            <div className="text-center">
+              <div className="text-[11px] font-black text-orange-300 leading-none">
+                LEVEL {level.level} / {levels.length}
+              </div>
+              <div className="text-[11px] font-bold text-white/80 mt-0.5 leading-none">
+                {level.icon} {level.titleMongolian}
+              </div>
+            </div>
+            <button
+              type="button"
+              disabled={!nextLevel}
+              onClick={() => nextLevel && onChangeLevel(nextLevel.level)}
+              className="text-white/80 hover:text-white disabled:opacity-25 font-black px-1 text-base"
+              aria-label="Next level"
+            >
+              ›
+            </button>
+          </div>
+
+          <div className="w-12 h-10 rounded-2xl bg-white/15 border border-white/15 flex items-center justify-center text-xs font-black text-white backdrop-blur-md">
+            {Math.min(activeSlide + 1, level.items.length)}/{level.items.length}
+          </div>
+        </div>
+      </div>
+
+      {/* Right-edge vertical progress dots */}
+      <div className="fixed right-2.5 top-1/2 -translate-y-1/2 z-30 flex flex-col gap-1.5">
+        {level.items.map((item, i) => (
+          <button
+            key={item.kanji}
+            type="button"
+            onClick={() => {
+              const el = scrollerRef.current;
+              if (el) el.scrollTo({ top: i * el.clientHeight, behavior: "smooth" });
+            }}
+            aria-label={`Kanji ${i + 1}`}
+            className={`rounded-full transition-all ${
+              i === activeSlide
+                ? "w-2 h-6 bg-orange-400 shadow"
+                : "w-2 h-2 bg-white/30 hover:bg-white/60"
+            }`}
+          />
+        ))}
+      </div>
+
+      {/* True TikTok / Reels Vertical Snap Scroll Container */}
+      <div
+        ref={scrollerRef}
+        onScroll={handleScroll}
+        className="h-[100dvh] w-full overflow-y-scroll snap-y snap-mandatory scroll-smooth"
+        style={{ WebkitOverflowScrolling: "touch" }}
+      >
+        {level.items.map((item, i) => (
+          <ReelsKanjiSlide
+            key={`${level.level}-${item.kanji}`}
+            item={item}
+            level={level}
+            index={i}
+            total={level.items.length}
+            speak={speak}
+          />
+        ))}
+
+        {/* End-of-Level Celebration Slide */}
+        <section className="h-[100dvh] w-full snap-start snap-always flex flex-col items-center justify-center px-6 text-center shrink-0">
+          <div className="max-w-sm w-full rounded-[2rem] bg-white/10 border border-white/15 p-8 space-y-5 shadow-2xl backdrop-blur-md">
+            <div className="text-7xl">🏆</div>
+            <div className="text-2xl">⭐⭐⭐</div>
+            <h2 className="text-3xl font-black text-white">Level {level.level} Дууслаа!</h2>
+            <p className="text-white/70 text-sm font-bold">
+              {level.titleMongolian} — 8 ханз бүгдийг үзлээ!
+            </p>
+            <div className="flex flex-col gap-3 pt-2">
+              {nextLevel && (
+                <button
+                  type="button"
+                  onClick={() => onChangeLevel(nextLevel.level)}
+                  className="w-full py-4 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 text-white font-black text-base shadow-lg active:scale-95 transition-transform"
+                >
+                  Level {nextLevel.level} эхлэх →
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={onBackToMap}
+                className="w-full py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm active:scale-95 transition-transform"
+              >
+                🗺️ Level газрын зураг руу буцах
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}
+
+// ── ROOT COMPONENT ────────────────────────────────────────────────────────────
+export default function Kanji1Experience({ levels }: { levels: KanjiLevel[] }) {
+  const [progress, setProgress] = useState<Kanji1Progress>({
+    currentLevel: 1,
+    completedLevels: [],
+  });
+  const [view, setView] = useState<"map" | "reels">("map");
+  const [activeLevelNum, setActiveLevelNum] = useState(1);
+
+  useEffect(() => {
+    const saved = loadProgress();
+    setProgress(saved);
+    setActiveLevelNum(saved.currentLevel);
+  }, []);
+
+  const handleSelectLevel = useCallback((levelNum: number) => {
+    setActiveLevelNum(levelNum);
+    setProgress((prev) => {
+      const next = { ...prev, currentLevel: levelNum };
+      saveProgress(next);
+      return next;
+    });
+    setView("reels");
+  }, []);
+
+  const handleCompleteLevel = useCallback((levelNum: number) => {
+    setProgress((prev) => {
+      if (prev.completedLevels.includes(levelNum)) return prev;
+      const next: Kanji1Progress = {
+        ...prev,
+        completedLevels: [...prev.completedLevels, levelNum],
+      };
+      saveProgress(next);
+      return next;
+    });
+  }, []);
+
+  if (view === "map") {
+    return (
+      <Kanji1SagaMap
+        levels={levels}
+        progress={progress}
+        onSelectLevel={handleSelectLevel}
+      />
+    );
+  }
+
+  const levelIndex = Math.max(
+    0,
+    levels.findIndex((l) => l.level === activeLevelNum)
+  );
+
+  return (
+    <Kanji1ReelsFeed
+      levels={levels}
+      levelIndex={levelIndex}
+      onBackToMap={() => setView("map")}
+      onChangeLevel={handleSelectLevel}
+      onCompleteLevel={handleCompleteLevel}
+    />
+  );
+}
