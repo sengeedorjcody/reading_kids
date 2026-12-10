@@ -1,4 +1,4 @@
-BATCH KANJI-L7-10 of my dictionary image generation queue (Kanji Levels 7–10 remaining missing images: 30 cards).
+BATCH KANJI-L8-10 of my dictionary image generation queue (Kanji Levels 8–10 remaining missing images: 21 cards).
 
 You are operating Google Flow (flow.google.com) in my browser to generate colorful 2D children's
 picture-book cartoon IMAGES for my kids Japanese dictionary and download them. Work through the
@@ -36,115 +36,34 @@ the interface differs so much that you would have to guess.
 WHEN THE BATCH IS FINISHED (every card is OK or FAILED), or if you have to stop early, tell me straight away.
 Report a table: card | DOWNLOAD NAME | downloaded file name (if visible) | OK / FAILED / NOT DONE.
 
-BATCH KANJI-L7-10 DONE
-downloaded: <number of files actually downloaded> of 30
+BATCH KANJI-L8-10 DONE
+downloaded: <number of files actually downloaded> of 21
 failed or not done: <card ids separated by commas, or none>
 
-DOWNLOAD ORDER (30 files)
-1. card 01 -> dict-6b16ab7b300db8f14e3c7946 (本 — book)
-2. card 02 -> dict-6b16ab7c300db8f14e3c794f (名 — name)
-3. card 03 -> dict-6aaa0a95652527b6e0349835 (音 — sound)
-4. card 04 -> dict-6b16ab7c300db8f14e3c7953 (力 — power)
-5. card 05 -> dict-6a504874c7c5f330b430f54b (円 — yen)
-6. card 06 -> dict-6b16ab7c300db8f14e3c7957 (年 — year)
-7. card 07 -> dict-6b16ab7d300db8f14e3c795a (夕 — evening)
-8. card 08 -> dict-6b16ab7d300db8f14e3c795d (町 — town)
-9. card 09 -> dict-6b16ab7d300db8f14e3c7960 (村 — village)
-10. card 10 -> dict-6b16ab7e300db8f14e3c7963 (学 — study)
-11. card 11 -> dict-6b16ab7e300db8f14e3c7966 (校 — school)
-12. card 12 -> dict-6a50733b4d144c0d3ae0aa7d (先 — ahead; later)
-13. card 13 -> dict-6b16ab7f300db8f14e3c796a (生 — life)
-14. card 14 -> dict-6b16ab7f300db8f14e3c796d (見 — to see)
-15. card 15 -> dict-6b16ab7f300db8f14e3c7970 (立 — to stand)
-16. card 16 -> dict-6b16ab7f300db8f14e3c7973 (休 — to rest)
-17. card 17 -> dict-6b16ab80300db8f14e3c7976 (入 — to enter)
-18. card 18 -> dict-6b16ab80300db8f14e3c7979 (出 — to exit)
-19. card 19 -> dict-6b16ab80300db8f14e3c797c (大 — big)
-20. card 20 -> dict-6b16ab81300db8f14e3c797f (小 — small)
-21. card 21 -> dict-6a60002c1e66967cd424db32 (中 — inside)
-22. card 22 -> dict-6a504a38bbb3568859323cec (上 — above; on; top)
-23. card 23 -> dict-6b16ab81300db8f14e3c7984 (下 — down)
-24. card 24 -> dict-6b16ab82300db8f14e3c7987 (左 — left)
-25. card 25 -> dict-6b16ab82300db8f14e3c798a (右 — right)
-26. card 26 -> dict-6b16ab82300db8f14e3c798d (早 — early)
-27. card 27 -> dict-6b16ab83300db8f14e3c7990 (正 — correct)
-28. card 28 -> dict-6b16ab83300db8f14e3c7993 (赤 — red)
-29. card 29 -> dict-6b16ab83300db8f14e3c7996 (青 — blue)
-30. card 30 -> dict-6b16ab84300db8f14e3c7999 (白 — white)
+DOWNLOAD ORDER (21 files)
+1. card 01 -> dict-6b16ab7e300db8f14e3c7963 (学 — study)
+2. card 02 -> dict-6b16ab7e300db8f14e3c7966 (校 — school)
+3. card 03 -> dict-6a50733b4d144c0d3ae0aa7d (先 — ahead; later)
+4. card 04 -> dict-6b16ab7f300db8f14e3c796a (生 — life)
+5. card 05 -> dict-6b16ab7f300db8f14e3c796d (見 — to see)
+6. card 06 -> dict-6b16ab7f300db8f14e3c7970 (立 — to stand)
+7. card 07 -> dict-6b16ab7f300db8f14e3c7973 (休 — to rest)
+8. card 08 -> dict-6b16ab80300db8f14e3c7976 (入 — to enter)
+9. card 09 -> dict-6b16ab80300db8f14e3c7979 (出 — to exit)
+10. card 10 -> dict-6b16ab80300db8f14e3c797c (大 — big)
+11. card 11 -> dict-6b16ab81300db8f14e3c797f (小 — small)
+12. card 12 -> dict-6a60002c1e66967cd424db32 (中 — inside)
+13. card 13 -> dict-6a504a38bbb3568859323cec (上 — above; on; top)
+14. card 14 -> dict-6b16ab81300db8f14e3c7984 (下 — down)
+15. card 15 -> dict-6b16ab82300db8f14e3c7987 (左 — left)
+16. card 16 -> dict-6b16ab82300db8f14e3c798a (右 — right)
+17. card 17 -> dict-6b16ab82300db8f14e3c798d (早 — early)
+18. card 18 -> dict-6b16ab83300db8f14e3c7990 (正 — correct)
+19. card 19 -> dict-6b16ab83300db8f14e3c7993 (赤 — red)
+20. card 20 -> dict-6b16ab83300db8f14e3c7996 (青 — blue)
+21. card 21 -> dict-6b16ab84300db8f14e3c7999 (白 — white)
 
-=== CARD 1/30 · id 01 (6b16ab7b300db8f14e3c7946) ===
-DOWNLOAD NAME: dict-6b16ab7b300db8f14e3c7946
-WORD: 本 (ほん) — book / Ном
-REFERENCES: none
-PROMPT:
-A funny storybook scene featuring a big storybook BOOK: a cozy baby panda wearing round glasses sitting atop a giant open picture book while tiny magical butterflies and stars pop right out of the pages. In the top-left corner, clearly display the big bold Japanese kanji character "本" inside a cute warm cream circular scalloped storybook badge with clean dark-brown brush strokes (exact single kanji "本" only, no other text). Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
-NEGATIVE: no English text, no Latin letters, no romaji, no hiragana, no katakana, no Arabic digits, no extra words, no garbled or misspelled kanji strokes, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
-
-=== CARD 2/30 · id 02 (6b16ab7c300db8f14e3c794f) ===
-DOWNLOAD NAME: dict-6b16ab7c300db8f14e3c794f
-WORD: 名 (な) — name / Нэр
-REFERENCES: none
-PROMPT:
-A funny storybook scene showing a NAME TAG: a proud smiling puppy pointing happily at a cute colorful star-shaped name badge pinned to its tiny backpack on its first day of school. In the top-left corner, clearly display the big bold Japanese kanji character "名" inside a cute warm cream circular scalloped storybook badge with clean dark-brown brush strokes (exact single kanji "名" only, no other text). Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
-NEGATIVE: no English text, no Latin letters, no romaji, no hiragana, no katakana, no Arabic digits, no extra words, no garbled or misspelled kanji strokes, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
-
-=== CARD 3/30 · id 03 (6aaa0a95652527b6e0349835) ===
-DOWNLOAD NAME: dict-6aaa0a95652527b6e0349835
-WORD: 音 (おと) — sound / дуу чимээ
-REFERENCES: none
-PROMPT:
-A funny storybook scene showing joyful SOUND and MUSIC: a bouncy green frog banging enthusiastically on a tiny toy drum while a chubby cat plays a mini xylophone, sending colorful floating musical notes into the air. In the top-left corner, clearly display the big bold Japanese kanji character "音" inside a cute warm cream circular scalloped storybook badge with clean dark-brown brush strokes (exact single kanji "音" only, no other text). Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
-NEGATIVE: no English text, no Latin letters, no romaji, no hiragana, no katakana, no Arabic digits, no extra words, no garbled or misspelled kanji strokes, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
-
-=== CARD 4/30 · id 04 (6b16ab7c300db8f14e3c7953) ===
-DOWNLOAD NAME: dict-6b16ab7c300db8f14e3c7953
-WORD: 力 (ちから) — power / strength / Хүч чадал
-REFERENCES: none
-PROMPT:
-A funny storybook scene showing comical STRENGTH and POWER: a tiny determined baby mouse flexing its arms and lifting a giant oversized wedge of yellow cheese overhead while a surprised brown bear cub applauds. In the top-left corner, clearly display the big bold Japanese kanji character "力" inside a cute warm cream circular scalloped storybook badge with clean dark-brown brush strokes (exact single kanji "力" only, no other text). Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
-NEGATIVE: no English text, no Latin letters, no romaji, no hiragana, no katakana, no Arabic digits, no extra words, no garbled or misspelled kanji strokes, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
-
-=== CARD 5/30 · id 05 (6a504874c7c5f330b430f54b) ===
-DOWNLOAD NAME: dict-6a504874c7c5f330b430f54b
-WORD: 円 (えん) — yen / иен (мөнгө)
-REFERENCES: none
-PROMPT:
-A funny storybook scene showing COINS and CIRCLES: a giggling baby raccoon rolling a giant shiny silver coin like a wheel toward a colorful ice-cream cart while a baby chick cheers. In the top-left corner, clearly display the big bold Japanese kanji character "円" inside a cute warm cream circular scalloped storybook badge with clean dark-brown brush strokes (exact single kanji "円" only, no other text). Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
-NEGATIVE: no English text, no Latin letters, no romaji, no hiragana, no katakana, no Arabic digits, no extra words, no garbled or misspelled kanji strokes, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
-
-=== CARD 6/30 · id 06 (6b16ab7c300db8f14e3c7957) ===
-DOWNLOAD NAME: dict-6b16ab7c300db8f14e3c7957
-WORD: 年 (とし) — year / Жил / он
-REFERENCES: none
-PROMPT:
-A funny storybook scene showing a NEW YEAR celebration: a cheerful bear cub and bunny wearing festive party hats tossing colorful confetti under warm glowing lanterns and winter snowflakes. In the top-left corner, clearly display the big bold Japanese kanji character "年" inside a cute warm cream circular scalloped storybook badge with clean dark-brown brush strokes (exact single kanji "年" only, no other text). Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
-NEGATIVE: no English text, no Latin letters, no romaji, no hiragana, no katakana, no Arabic digits, no extra words, no garbled or misspelled kanji strokes, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
-
-=== CARD 7/30 · id 07 (6b16ab7d300db8f14e3c795a) ===
-DOWNLOAD NAME: dict-6b16ab7d300db8f14e3c795a
-WORD: 夕 (ゆう) — evening / Орой / үдэш
-REFERENCES: none
-PROMPT:
-A funny storybook scene showing a warm golden EVENING sunset: a sleepy orange kitten and a little duckling sitting together on a grassy hill watching a big glowing orange sun dip behind purple hills. In the top-left corner, clearly display the big bold Japanese kanji character "夕" inside a cute warm cream circular scalloped storybook badge with clean dark-brown brush strokes (exact single kanji "夕" only, no other text). Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
-NEGATIVE: no English text, no Latin letters, no romaji, no hiragana, no katakana, no Arabic digits, no extra words, no garbled or misspelled kanji strokes, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
-
-=== CARD 8/30 · id 08 (6b16ab7d300db8f14e3c795d) ===
-DOWNLOAD NAME: dict-6b16ab7d300db8f14e3c795d
-WORD: 町 (まち) — town / Хот / дүүрэг
-REFERENCES: none
-PROMPT:
-A funny storybook scene showing a lively cozy TOWN: a cheerful colorful storybook town street with cute bakery and toy shops, waving animal neighbors, and a tiny red tram rolling past. In the top-left corner, clearly display the big bold Japanese kanji character "町" inside a cute warm cream circular scalloped storybook badge with clean dark-brown brush strokes (exact single kanji "町" only, no other text). Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
-NEGATIVE: no English text, no Latin letters, no romaji, no hiragana, no katakana, no Arabic digits, no extra words, no garbled or misspelled kanji strokes, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
-
-=== CARD 9/30 · id 09 (6b16ab7d300db8f14e3c7960) ===
-DOWNLOAD NAME: dict-6b16ab7d300db8f14e3c7960
-WORD: 村 (むら) — village / Тосгон
-REFERENCES: none
-PROMPT:
-A funny storybook scene showing a peaceful little VILLAGE: a charming small countryside village with cozy thatched cottages, smoking chimneys, a wooden bridge over a brook, and friendly animals waving. In the top-left corner, clearly display the big bold Japanese kanji character "村" inside a cute warm cream circular scalloped storybook badge with clean dark-brown brush strokes (exact single kanji "村" only, no other text). Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
-NEGATIVE: no English text, no Latin letters, no romaji, no hiragana, no katakana, no Arabic digits, no extra words, no garbled or misspelled kanji strokes, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
-
-=== CARD 10/30 · id 10 (6b16ab7e300db8f14e3c7963) ===
+=== CARD 1/21 · id 01 (6b16ab7e300db8f14e3c7963) ===
 DOWNLOAD NAME: dict-6b16ab7e300db8f14e3c7963
 WORD: 学 (まなぶ) — study / learning / Сурах / эрдэм
 REFERENCES: none
@@ -152,7 +71,7 @@ PROMPT:
 A funny storybook scene showing fun STUDYING: a wide-eyed Shiba Inu puppy wearing oversized glasses sitting at a tiny wooden desk stacked with colorful notebooks, raising its paw excitedly with a lightbulb sparkle above its head. In the top-left corner, clearly display the big bold Japanese kanji character "学" inside a cute warm cream circular scalloped storybook badge with clean dark-brown brush strokes (exact single kanji "学" only, no other text). Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no English text, no Latin letters, no romaji, no hiragana, no katakana, no Arabic digits, no extra words, no garbled or misspelled kanji strokes, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 11/30 · id 11 (6b16ab7e300db8f14e3c7966) ===
+=== CARD 2/21 · id 02 (6b16ab7e300db8f14e3c7966) ===
 DOWNLOAD NAME: dict-6b16ab7e300db8f14e3c7966
 WORD: 校 (こう) — school / Сургууль
 REFERENCES: none
@@ -160,7 +79,7 @@ PROMPT:
 A funny storybook scene showing a cheerful SCHOOL: a bright sunny storybook elementary school building with a big clock tower, cherry blossom trees, and happy animal kids running through the gate with colorful backpacks. In the top-left corner, clearly display the big bold Japanese kanji character "校" inside a cute warm cream circular scalloped storybook badge with clean dark-brown brush strokes (exact single kanji "校" only, no other text). Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no English text, no Latin letters, no romaji, no hiragana, no katakana, no Arabic digits, no extra words, no garbled or misspelled kanji strokes, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 12/30 · id 12 (6a50733b4d144c0d3ae0aa7d) ===
+=== CARD 3/21 · id 03 (6a50733b4d144c0d3ae0aa7d) ===
 DOWNLOAD NAME: dict-6a50733b4d144c0d3ae0aa7d
 WORD: 先 (さき) — ahead; later / хожим; урд
 REFERENCES: none
@@ -168,7 +87,7 @@ PROMPT:
 A funny storybook scene showing GOING AHEAD / LEADING: a cheerful little duckling wearing a captain hat marching proudly at the very front of a line of animal friends pointing forward on a sunny path. In the top-left corner, clearly display the big bold Japanese kanji character "先" inside a cute warm cream circular scalloped storybook badge with clean dark-brown brush strokes (exact single kanji "先" only, no other text). Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no English text, no Latin letters, no romaji, no hiragana, no katakana, no Arabic digits, no extra words, no garbled or misspelled kanji strokes, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 13/30 · id 13 (6b16ab7f300db8f14e3c796a) ===
+=== CARD 4/21 · id 04 (6b16ab7f300db8f14e3c796a) ===
 DOWNLOAD NAME: dict-6b16ab7f300db8f14e3c796a
 WORD: 生 (いきる) — life / to live / birth / Амьдрах / төрөх
 REFERENCES: none
@@ -176,7 +95,7 @@ PROMPT:
 A funny storybook scene showing NEW LIFE sprouting: a delighted tiny green frog watering a little brown pot as a bright green baby sprout pops up with a happy glowing sparkle. In the top-left corner, clearly display the big bold Japanese kanji character "生" inside a cute warm cream circular scalloped storybook badge with clean dark-brown brush strokes (exact single kanji "生" only, no other text). Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no English text, no Latin letters, no romaji, no hiragana, no katakana, no Arabic digits, no extra words, no garbled or misspelled kanji strokes, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 14/30 · id 14 (6b16ab7f300db8f14e3c796d) ===
+=== CARD 5/21 · id 05 (6b16ab7f300db8f14e3c796d) ===
 DOWNLOAD NAME: dict-6b16ab7f300db8f14e3c796d
 WORD: 見 (みる) — to see / to look / Харах / үзэх
 REFERENCES: none
@@ -184,7 +103,7 @@ PROMPT:
 A funny storybook scene showing LOOKING and SEEING: a curious chubby bear cub peering through oversized colorful binoculars from a grassy hill, spotting a funny smiling whale splashing in the distant bay. In the top-left corner, clearly display the big bold Japanese kanji character "見" inside a cute warm cream circular scalloped storybook badge with clean dark-brown brush strokes (exact single kanji "見" only, no other text). Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no English text, no Latin letters, no romaji, no hiragana, no katakana, no Arabic digits, no extra words, no garbled or misspelled kanji strokes, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 15/30 · id 15 (6b16ab7f300db8f14e3c7970) ===
+=== CARD 6/21 · id 06 (6b16ab7f300db8f14e3c7970) ===
 DOWNLOAD NAME: dict-6b16ab7f300db8f14e3c7970
 WORD: 立 (たつ) — to stand / Зогсох / босох
 REFERENCES: none
@@ -192,7 +111,7 @@ PROMPT:
 A funny storybook scene showing STANDING tall: a proud little baby penguin standing hilariously straight and tall on top of a small wooden stool, saluting with its flipper while two chicks look up in awe. In the top-left corner, clearly display the big bold Japanese kanji character "立" inside a cute warm cream circular scalloped storybook badge with clean dark-brown brush strokes (exact single kanji "立" only, no other text). Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no English text, no Latin letters, no romaji, no hiragana, no katakana, no Arabic digits, no extra words, no garbled or misspelled kanji strokes, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 16/30 · id 16 (6b16ab7f300db8f14e3c7973) ===
+=== CARD 7/21 · id 07 (6b16ab7f300db8f14e3c7973) ===
 DOWNLOAD NAME: dict-6b16ab7f300db8f14e3c7973
 WORD: 休 (やすむ) — to rest / holiday / Амрах / амралт
 REFERENCES: none
@@ -200,7 +119,7 @@ PROMPT:
 A funny storybook scene showing RESTING peacefully: a chubby baby panda snoozing happily in a colorful striped hammock strung between two shady trees with a tiny sparrow napping on its belly. In the top-left corner, clearly display the big bold Japanese kanji character "休" inside a cute warm cream circular scalloped storybook badge with clean dark-brown brush strokes (exact single kanji "休" only, no other text). Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no English text, no Latin letters, no romaji, no hiragana, no katakana, no Arabic digits, no extra words, no garbled or misspelled kanji strokes, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 17/30 · id 17 (6b16ab80300db8f14e3c7976) ===
+=== CARD 8/21 · id 08 (6b16ab80300db8f14e3c7976) ===
 DOWNLOAD NAME: dict-6b16ab80300db8f14e3c7976
 WORD: 入 (はいる) — to enter / go in / Орох
 REFERENCES: none
@@ -208,7 +127,7 @@ PROMPT:
 A funny storybook scene showing ENTERING / GOING IN: a playful orange kitten squeezing comically head-first into a cozy decorated cardboard box doorway with its fluffy tail sticking out. In the top-left corner, clearly display the big bold Japanese kanji character "入" inside a cute warm cream circular scalloped storybook badge with clean dark-brown brush strokes (exact single kanji "入" only, no other text). Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no English text, no Latin letters, no romaji, no hiragana, no katakana, no Arabic digits, no extra words, no garbled or misspelled kanji strokes, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 18/30 · id 18 (6b16ab80300db8f14e3c7979) ===
+=== CARD 9/21 · id 09 (6b16ab80300db8f14e3c7979) ===
 DOWNLOAD NAME: dict-6b16ab80300db8f14e3c7979
 WORD: 出 (でる) — to exit / go out / Гарах
 REFERENCES: none
@@ -216,7 +135,7 @@ PROMPT:
 A funny storybook scene showing EXITING / GOING OUT: an excited fluffy white bunny bursting joyfully out of a bright yellow front door into a sunny park, tripping slightly over its own eager feet. In the top-left corner, clearly display the big bold Japanese kanji character "出" inside a cute warm cream circular scalloped storybook badge with clean dark-brown brush strokes (exact single kanji "出" only, no other text). Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no English text, no Latin letters, no romaji, no hiragana, no katakana, no Arabic digits, no extra words, no garbled or misspelled kanji strokes, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 19/30 · id 19 (6b16ab80300db8f14e3c797c) ===
+=== CARD 10/21 · id 10 (6b16ab80300db8f14e3c797c) ===
 DOWNLOAD NAME: dict-6b16ab80300db8f14e3c797c
 WORD: 大 (おおきい) — big / large / Том
 REFERENCES: none
@@ -224,7 +143,7 @@ PROMPT:
 A funny storybook scene showing BIG / HUGE: a tiny wide-eyed mouse looking way up in comical amazement at a gentle smiling giant blue elephant wearing a tiny party hat. In the top-left corner, clearly display the big bold Japanese kanji character "大" inside a cute warm cream circular scalloped storybook badge with clean dark-brown brush strokes (exact single kanji "大" only, no other text). Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no English text, no Latin letters, no romaji, no hiragana, no katakana, no Arabic digits, no extra words, no garbled or misspelled kanji strokes, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 20/30 · id 20 (6b16ab81300db8f14e3c797f) ===
+=== CARD 11/21 · id 11 (6b16ab81300db8f14e3c797f) ===
 DOWNLOAD NAME: dict-6b16ab81300db8f14e3c797f
 WORD: 小 (ちいさい) — small / little / Жижиг
 REFERENCES: none
@@ -232,7 +151,7 @@ PROMPT:
 A funny storybook scene showing SMALL / TINY: a big gentle brown bear carefully holding a teeny-tiny teacup sized for a miniature smiling ladybug sitting on a saucer. In the top-left corner, clearly display the big bold Japanese kanji character "小" inside a cute warm cream circular scalloped storybook badge with clean dark-brown brush strokes (exact single kanji "小" only, no other text). Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no English text, no Latin letters, no romaji, no hiragana, no katakana, no Arabic digits, no extra words, no garbled or misspelled kanji strokes, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 21/30 · id 21 (6a60002c1e66967cd424db32) ===
+=== CARD 12/21 · id 12 (6a60002c1e66967cd424db32) ===
 DOWNLOAD NAME: dict-6a60002c1e66967cd424db32
 WORD: 中 (なか) — inside / дотор
 REFERENCES: none
@@ -240,7 +159,7 @@ PROMPT:
 A funny storybook scene showing INSIDE: a goofy smiling Shiba Inu puppy peeking happily right out from INSIDE a giant colorful polka-dot gift box with tissue paper on its head. In the top-left corner, clearly display the big bold Japanese kanji character "中" inside a cute warm cream circular scalloped storybook badge with clean dark-brown brush strokes (exact single kanji "中" only, no other text). Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no English text, no Latin letters, no romaji, no hiragana, no katakana, no Arabic digits, no extra words, no garbled or misspelled kanji strokes, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 22/30 · id 22 (6a504a38bbb3568859323cec) ===
+=== CARD 13/21 · id 13 (6a504a38bbb3568859323cec) ===
 DOWNLOAD NAME: dict-6a504a38bbb3568859323cec
 WORD: 上 (うえ) — above; on; top / дээр; дээд тал
 REFERENCES: none
@@ -248,7 +167,7 @@ PROMPT:
 A funny storybook scene showing UP / ON TOP: a cheeky orange tabby kitten perched proudly way UP on top of a tall stack of colorful cushions waving down at a surprised puppy below. In the top-left corner, clearly display the big bold Japanese kanji character "上" inside a cute warm cream circular scalloped storybook badge with clean dark-brown brush strokes (exact single kanji "上" only, no other text). Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no English text, no Latin letters, no romaji, no hiragana, no katakana, no Arabic digits, no extra words, no garbled or misspelled kanji strokes, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 23/30 · id 23 (6b16ab81300db8f14e3c7984) ===
+=== CARD 14/21 · id 14 (6b16ab81300db8f14e3c7984) ===
 DOWNLOAD NAME: dict-6b16ab81300db8f14e3c7984
 WORD: 下 (した) — down / below / under / Доор / доош
 REFERENCES: none
@@ -256,7 +175,7 @@ PROMPT:
 A funny storybook scene showing DOWN / UNDER: a giggling little bunny hiding playfully UNDER a wooden table covered with a checkered cloth while a curious chick peeks underneath. In the top-left corner, clearly display the big bold Japanese kanji character "下" inside a cute warm cream circular scalloped storybook badge with clean dark-brown brush strokes (exact single kanji "下" only, no other text). Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no English text, no Latin letters, no romaji, no hiragana, no katakana, no Arabic digits, no extra words, no garbled or misspelled kanji strokes, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 24/30 · id 24 (6b16ab82300db8f14e3c7987) ===
+=== CARD 15/21 · id 15 (6b16ab82300db8f14e3c7987) ===
 DOWNLOAD NAME: dict-6b16ab82300db8f14e3c7987
 WORD: 左 (ひだり) — left / Зүүн
 REFERENCES: none
@@ -264,7 +183,7 @@ PROMPT:
 A funny storybook scene showing LEFT: a cheerful cartoon bear cub wearing a bright red mitten on its LEFT paw and pointing dramatically to the left while a tiny frog hops leftward. In the top-left corner, clearly display the big bold Japanese kanji character "左" inside a cute warm cream circular scalloped storybook badge with clean dark-brown brush strokes (exact single kanji "左" only, no other text). Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no English text, no Latin letters, no romaji, no hiragana, no katakana, no Arabic digits, no extra words, no garbled or misspelled kanji strokes, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 25/30 · id 25 (6b16ab82300db8f14e3c798a) ===
+=== CARD 16/21 · id 16 (6b16ab82300db8f14e3c798a) ===
 DOWNLOAD NAME: dict-6b16ab82300db8f14e3c798a
 WORD: 右 (みぎ) — right / Баруун
 REFERENCES: none
@@ -272,7 +191,7 @@ PROMPT:
 A funny storybook scene showing RIGHT: a cheerful Shiba Inu puppy wearing a bright blue mitten on its RIGHT paw and pointing dramatically to the right while a baby duck waddles rightward. In the top-left corner, clearly display the big bold Japanese kanji character "右" inside a cute warm cream circular scalloped storybook badge with clean dark-brown brush strokes (exact single kanji "右" only, no other text). Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no English text, no Latin letters, no romaji, no hiragana, no katakana, no Arabic digits, no extra words, no garbled or misspelled kanji strokes, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 26/30 · id 26 (6b16ab82300db8f14e3c798d) ===
+=== CARD 17/21 · id 17 (6b16ab82300db8f14e3c798d) ===
 DOWNLOAD NAME: dict-6b16ab82300db8f14e3c798d
 WORD: 早 (はやい) — early / fast / Эрт / хурдан
 REFERENCES: none
@@ -280,7 +199,7 @@ PROMPT:
 A funny storybook scene showing EARLY / FAST: an energetic little bunny zooming across a sunny morning meadow with comical speed lines while a sleepy turtle yawns behind a rising sun. In the top-left corner, clearly display the big bold Japanese kanji character "早" inside a cute warm cream circular scalloped storybook badge with clean dark-brown brush strokes (exact single kanji "早" only, no other text). Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no English text, no Latin letters, no romaji, no hiragana, no katakana, no Arabic digits, no extra words, no garbled or misspelled kanji strokes, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 27/30 · id 27 (6b16ab83300db8f14e3c7990) ===
+=== CARD 18/21 · id 18 (6b16ab83300db8f14e3c7990) ===
 DOWNLOAD NAME: dict-6b16ab83300db8f14e3c7990
 WORD: 正 (ただしい) — correct / right / Зөв / шударга
 REFERENCES: none
@@ -288,7 +207,7 @@ PROMPT:
 A funny storybook scene showing CORRECT / RIGHT: a proud smiling baby panda wearing teacher glasses holding up a big glowing green checkmark paddle with sparkles while a baby chick cheers. In the top-left corner, clearly display the big bold Japanese kanji character "正" inside a cute warm cream circular scalloped storybook badge with clean dark-brown brush strokes (exact single kanji "正" only, no other text). Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no English text, no Latin letters, no romaji, no hiragana, no katakana, no Arabic digits, no extra words, no garbled or misspelled kanji strokes, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 28/30 · id 28 (6b16ab83300db8f14e3c7993) ===
+=== CARD 19/21 · id 19 (6b16ab83300db8f14e3c7993) ===
 DOWNLOAD NAME: dict-6b16ab83300db8f14e3c7993
 WORD: 赤 (あか) — red / Улаан
 REFERENCES: none
@@ -296,7 +215,7 @@ PROMPT:
 A funny storybook scene showing bright RED: a joyful little ladybug sitting on a giant glossy red apple surrounded by red strawberries and red balloons in a sunny garden. In the top-left corner, clearly display the big bold Japanese kanji character "赤" inside a cute warm cream circular scalloped storybook badge with clean dark-brown brush strokes (exact single kanji "赤" only, no other text). Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no English text, no Latin letters, no romaji, no hiragana, no katakana, no Arabic digits, no extra words, no garbled or misspelled kanji strokes, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 29/30 · id 29 (6b16ab83300db8f14e3c7996) ===
+=== CARD 20/21 · id 20 (6b16ab83300db8f14e3c7996) ===
 DOWNLOAD NAME: dict-6b16ab83300db8f14e3c7996
 WORD: 青 (あお) — blue / Цэнхэр / хөх
 REFERENCES: none
@@ -304,7 +223,7 @@ PROMPT:
 A funny storybook scene showing bright BLUE: a cheerful baby dolphin leaping out of sparkling bright blue ocean waves under a clear blue sky while a little bluebird flies alongside. In the top-left corner, clearly display the big bold Japanese kanji character "青" inside a cute warm cream circular scalloped storybook badge with clean dark-brown brush strokes (exact single kanji "青" only, no other text). Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no English text, no Latin letters, no romaji, no hiragana, no katakana, no Arabic digits, no extra words, no garbled or misspelled kanji strokes, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 30/30 · id 30 (6b16ab84300db8f14e3c7999) ===
+=== CARD 21/21 · id 21 (6b16ab84300db8f14e3c7999) ===
 DOWNLOAD NAME: dict-6b16ab84300db8f14e3c7999
 WORD: 白 (しろ) — white / Цагаан
 REFERENCES: none

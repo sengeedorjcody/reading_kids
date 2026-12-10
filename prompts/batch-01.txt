@@ -64,8 +64,8 @@ DOWNLOAD ORDER (20 files)
 16. card 16 -> dict-6b16ab7f300db8f14e3c796a (生 — life / to live / birth)
 17. card 17 -> dict-6b16ab7e300db8f14e3c7966 (校 — school)
 18. card 18 -> dict-6b16ab7e300db8f14e3c7963 (学 — study / learning)
-19. card 19 -> dict-6b16ab7d300db8f14e3c7960 (村 — village)
-20. card 20 -> dict-6b16ab7d300db8f14e3c795d (町 — town)
+19. card 19 -> dict-6b16a6551b433b65924e70a6 (くらして — living (te-form of kurasu))
+20. card 20 -> dict-6b16a6551b433b65924e70a3 (きょうも — today too)
 
 === CARD 1/20 · id 01 (6b16ab84300db8f14e3c7999) ===
 DOWNLOAD NAME: dict-6b16ab84300db8f14e3c7999
@@ -211,18 +211,18 @@ PROMPT:
 A funny storybook scene showing "study / learning": a playful baby red fox with a huge fluffy tail enthusiastically trying to study / learning in a comically exaggerated way, stumbling slightly with a silly surprised grin, while a cheerful smiling butterfly watches and giggles nearby in a bright sunny cartoon setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 19/20 · id 19 (6b16ab7d300db8f14e3c7960) ===
-DOWNLOAD NAME: dict-6b16ab7d300db8f14e3c7960
-WORD: 村 (むら) — village / Тосгон
+=== CARD 19/20 · id 19 (6b16a6551b433b65924e70a6) ===
+DOWNLOAD NAME: dict-6b16a6551b433b65924e70a6
+WORD: くらして — living (te-form of kurasu) / амьдарч
 REFERENCES: none
 PROMPT:
-A funny kid-friendly storybook scene clearly featuring "village" as the big star in the center: a fluffy white bunny with floppy ears and goofy buck teeth interacting playfully with "village" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a tiny mouse holding a mini acorn reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
+A funny storybook scene showing "living": a chubby clumsy brown bear cub wearing a tiny red scarf enthusiastically trying to living in a comically exaggerated way, stumbling slightly with a silly surprised grin, while a tiny surprised sparrow watches and giggles nearby in a bright sunny cartoon setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 20/20 · id 20 (6b16ab7d300db8f14e3c795d) ===
-DOWNLOAD NAME: dict-6b16ab7d300db8f14e3c795d
-WORD: 町 (まち) — town / Хот / дүүрэг
+=== CARD 20/20 · id 20 (6b16a6551b433b65924e70a3) ===
+DOWNLOAD NAME: dict-6b16a6551b433b65924e70a3
+WORD: きょうも — today too / өнөөдөр ч бас
 REFERENCES: none
 PROMPT:
-A funny kid-friendly storybook scene clearly featuring "town" as the big star in the center: a cheerful baby panda with rosy cheeks and a silly grin interacting playfully with "town" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a tiny turtle wearing a leaf hat reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
+A playful cartoon pantomime showing "today too": a fluffy white bunny with floppy ears and goofy buck teeth dramatically demonstrating the idea of "today too" with goofy body language and comic motion swirls, while a giggling little ladybug points along in a colorful storybook meadow. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
