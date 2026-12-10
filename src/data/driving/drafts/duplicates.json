@@ -1,107 +1,1437 @@
 [
-  { "excluded": "501-3", "sameAs": "403-34", "reason": "Driver and front/rear passengers must wear seatbelts (both TRUE)" },
-  { "excluded": "501-6", "sameAs": "106-25", "reason": "Health and physical/psychological factors affect driving and can cause accidents (both TRUE)" },
-  { "excluded": "501-7", "sameAs": "1-13", "reason": "Must use a child seat suited to the infant's physique/development (both TRUE)" },
-  { "excluded": "501-8", "sameAs": "1-14", "reason": "Wear clothing exposing little skin on a motorcycle even in hot weather (both TRUE)" },
-  { "excluded": "501-9", "sameAs": "1-20", "reason": "Claiming airbags make seatbelts unnecessary (both FALSE)" },
-  { "excluded": "501-10", "sameAs": "1-11", "reason": "Traffic violations/accidents incur criminal, civil, and administrative responsibility (both TRUE)" },
-  { "excluded": "501-13", "sameAs": "2-22", "reason": "Police officer arms raised vertically means yellow light for parallel traffic (both TRUE)" },
-  { "excluded": "501-15", "sameAs": "2-28", "reason": "Claiming traffic signal has priority over police officer hand signal (both FALSE)" },
-  { "excluded": "501-16", "sameAs": "403-65", "reason": "Vehicle already turning right in intersection may proceed even if signal in turn direction is red (both TRUE)" },
-  { "excluded": "501-17", "sameAs": "2-9", "reason": "Claiming vehicles can proceed through flashing red light without stopping (both FALSE)" },
-  { "excluded": "501-22", "sameAs": "302-21", "reason": "Claiming with 3+ lanes you may drive in any lane except rightmost at any speed (both FALSE)" },
-  { "excluded": "501-24", "sameAs": "301-22", "reason": "With two lanes in same direction, must drive in left lane (both TRUE)" },
-  { "excluded": "501-25", "sameAs": "402-72", "reason": "Centerline is not always in the exact center of the road (both TRUE)" },
-  { "excluded": "501-26", "sameAs": "302-26", "reason": "Claiming non-permitted vehicles may drive on pedestrian-only road if going slowly (both FALSE)" },
-  { "excluded": "501-27", "sameAs": "401-21", "reason": "Vehicles with police chief permission may travel on pedestrian-only road (both TRUE)" },
-  { "excluded": "501-28", "sameAs": "403-72", "reason": "Claiming vehicles may stop inside no-stopping zone for traffic signal (both FALSE)" },
-  { "excluded": "501-29", "sameAs": "402-26", "reason": "Claiming no need to stop when crossing sidewalk if no pedestrians (both FALSE)" },
-  { "excluded": "501-30", "sameAs": "5-10", "reason": "Claiming vehicles behind a route bus signaling to depart must stop (both FALSE)" },
-  { "excluded": "501-31", "sameAs": "5-28", "reason": "Claiming on a one-way road you must always pull over to the right for emergency vehicles (both FALSE)" },
-  { "excluded": "501-32", "sameAs": "5-13", "reason": "Claiming you can stay in bus priority lane when a school bus approaches (both FALSE)" },
-  { "excluded": "501-38", "sameAs": "6-1", "reason": "Claiming entering intersection first gives right-of-way to turn right over oncoming traffic (both FALSE)" },
-  { "excluded": "501-40", "sameAs": "6-7", "reason": "Claiming to turn right just outside the center of the intersection (both FALSE)" },
-  { "excluded": "501-44", "sameAs": "402-48", "reason": "At railway crossing with green traffic light, check safety and cross without stopping (both TRUE)" },
-  { "excluded": "501-47", "sameAs": "7-1", "reason": "Legal speed on general roads for regular and large motorcycles is 60 km/h (both TRUE)" },
-  { "excluded": "501-51", "sameAs": "7-2", "reason": "Legal maximum speed for mopeds is 30 km/h (both TRUE)" },
-  { "excluded": "501-53", "sameAs": "301-12", "reason": "Definition of reaction distance (both TRUE)" },
-  { "excluded": "501-54", "sameAs": "203-11", "reason": "Motorcycle braking using front and rear brakes simultaneously with engine brake (both TRUE)" },
-  { "excluded": "501-56", "sameAs": "403-42", "reason": "Claiming you must slow down at blind intersections even on a priority road (both FALSE)" },
-  { "excluded": "501-59", "sameAs": "8-13", "reason": "When approaching crosswalk and clearly no pedestrians, may proceed at same speed (both TRUE)" },
-  { "excluded": "501-60", "sameAs": "8-17", "reason": "Claiming only slowing down (not stopping) is required when passing car stopped before crosswalk (both FALSE)" },
-  { "excluded": "501-61", "sameAs": "403-51", "reason": "Both overtaking and passing prohibited within 30m of crosswalk or bicycle crossing (both TRUE)" },
-  { "excluded": "501-62", "sameAs": "9-9", "reason": "Claiming to signal first and then check safety when changing lanes (both FALSE)" },
-  { "excluded": "501-66", "sameAs": "301-44", "reason": "Claiming must sound horn at blind hill crest even without Sound Horn sign (both FALSE)" },
-  { "excluded": "501-67", "sameAs": "301-19", "reason": "Must not change lanes unnecessarily (both TRUE)" },
-  { "excluded": "501-70", "sameAs": "10-8", "reason": "Changing lanes prohibited if following vehicles must brake or steer abruptly (both TRUE)" },
-  { "excluded": "501-73", "sameAs": "10-11", "reason": "May cross yellow lane line to pull left and yield to emergency vehicle (both TRUE)" },
-  { "excluded": "501-75", "sameAs": "11-3", "reason": "Claiming you may overtake a moped in a no-overtaking zone (both FALSE)" },
-  { "excluded": "501-80", "sameAs": "12-2", "reason": "When passing oncoming car, watch safe clearance plus pedestrians and bicycles (both TRUE)" },
-  { "excluded": "501-81", "sameAs": "12-3", "reason": "Claiming to accelerate past obstacle ahead before oncoming car (both FALSE)" },
-  { "excluded": "501-82", "sameAs": "12-4", "reason": "Stop or slow down before obstacle ahead and yield to oncoming vehicle (both TRUE)" },
-  { "excluded": "501-83", "sameAs": "12-9", "reason": "On a slope, downhill vehicle yields to uphill vehicle (both TRUE)" },
-  { "excluded": "501-85", "sameAs": "13-1", "reason": "Claiming driving during license suspension is not unlicensed driving (both FALSE)" },
-  { "excluded": "502-1", "sameAs": "403-32", "reason": "Must not overtake a vehicle ahead that is trying to overtake another motor vehicle (both TRUE)" },
-  { "excluded": "502-2", "sameAs": "403-35", "reason": "Claiming engine brake in high gear is more effective than in low gear (both FALSE)" },
-  { "excluded": "502-3", "sameAs": "403-31", "reason": "Claiming vehicles must stop or slow down at flashing red light (both FALSE)" },
-  { "excluded": "502-4", "sameAs": "403-42", "reason": "Claiming must slow down at blind intersection even on priority road (both FALSE)" },
-  { "excluded": "502-5", "sameAs": "403-85", "reason": "Driver's licenses are classified into Class 1, Class 2, and learner's permit (both TRUE)" },
-  { "excluded": "502-14", "sameAs": "13-1", "reason": "Claiming driving during license suspension is not unlicensed driving (both FALSE)" },
-  { "excluded": "502-16", "sameAs": "402-55", "reason": "Claiming a child can ride on a moped if a child seat is attached (both FALSE)" },
-  { "excluded": "502-17", "sameAs": "501-20", "reason": "Claiming stopping distance in front of policeman giving hand signals is 3m (both FALSE)" },
-  { "excluded": "502-25", "sameAs": "402-77", "reason": "Slightly higher tire air pressure is better for highway driving (both TRUE)" },
-  { "excluded": "502-26", "sameAs": "403-85", "reason": "Three types of licenses are category 1, category 2, and learner's permit (both TRUE)" },
-  { "excluded": "502-29", "sameAs": "1-14", "reason": "Wear clothing with little skin exposure when riding motorcycles (both TRUE)" },
-  { "excluded": "502-33", "sameAs": "402-33", "reason": "Claiming centrifugal force increases in proportion to double the speed (both FALSE)" },
-  { "excluded": "502-37", "sameAs": "403-35", "reason": "Claiming higher gear has stronger engine braking (both FALSE)" },
-  { "excluded": "502-39", "sameAs": "12-9", "reason": "Downhill vehicle must yield to uphill vehicle on a slope (both TRUE)" },
-  { "excluded": "502-44", "sameAs": "502-27", "reason": "Claiming no need to check under the car after checking front and back (both FALSE)" },
-  { "excluded": "502-45", "sameAs": "403-10", "reason": "When a small child walks alone on the street, driver must slow down or stop (both TRUE)" },
-  { "excluded": "502-46", "sameAs": "502-27", "reason": "Claiming driver should check front and back but not under the car (both FALSE)" },
-  { "excluded": "502-47", "sameAs": "203-11", "reason": "Braking a motorcycle upright using front and rear brakes together (both TRUE)" },
-  { "excluded": "503-3", "sameAs": "401-18", "reason": "Claiming you may stop inside No Stopping Zone in front of fire/police station if no emergency vehicles coming out (both FALSE)" },
-  { "excluded": "503-5", "sameAs": "403-87", "reason": "On a road without sidewalk/side strip, cannot enter 0.5m shoulder (both TRUE)" },
-  { "excluded": "503-7", "sameAs": "13-5", "reason": "Claiming learner's permit for regular license allows practicing on a moped (both FALSE)" },
-  { "excluded": "503-9", "sameAs": "403-88", "reason": "Keep safe distance or slow down when passing near pedestrian/bicycle (both TRUE)" },
-  { "excluded": "503-14", "sameAs": "3-15", "reason": "Road Narrows yellow diamond warning sign identification (both TRUE, same sign)" },
-  { "excluded": "503-17", "sameAs": "401-24", "reason": "Claiming comfortable driving position has knees fully stretched on clutch pedal (both FALSE)" },
-  { "excluded": "503-22", "sameAs": "5-3", "reason": "Yield to emergency vehicle on non-one-way road by pulling over to the left (both TRUE)" },
-  { "excluded": "503-23", "sameAs": "503-11", "reason": "Claiming you can proceed on yellow signal even when able to stop safely (both FALSE)" },
-  { "excluded": "503-24", "sameAs": "401-13", "reason": "Auxiliary End of Regulation sign meaning (both TRUE, same sign)" },
-  { "excluded": "503-29", "sameAs": "301-37", "reason": "When facing signal turns yellow and you cannot stop safely, you may proceed (both TRUE)" },
-  { "excluded": "503-34", "sameAs": "111-4", "reason": "Claiming driver/user cannot remove abandoned-vehicle confirmation sticker (both FALSE)" },
-  { "excluded": "503-45", "sameAs": "13-20", "reason": "Claiming learner's permit practice sign is attached only at the rear side (both FALSE)" },
-  { "excluded": "503-46", "sameAs": "1-20", "reason": "Claiming cars with airbags do not need seatbelts (both FALSE)" },
-  { "excluded": "504-4", "sameAs": "503-32", "reason": "Stop sign (止まれ) stopping position before stop line or intersection (both TRUE, same sign)" },
-  { "excluded": "504-6", "sameAs": "503-15", "reason": "Motorcycle riders must keep correct posture so sudden braking does not throw them off balance (both TRUE)" },
-  { "excluded": "504-7", "sameAs": "403-88", "reason": "Keep safe distance or slow down when passing near pedestrian or bicycle (both TRUE)" },
-  { "excluded": "504-8", "sameAs": "402-10", "reason": "One-Way left arrow sign claiming left turn permitted regardless of traffic light (both FALSE, same sign)" },
-  { "excluded": "504-9", "sameAs": "13-20", "reason": "Claiming learner's permit sign is attached only at the rear of the vehicle (both FALSE)" },
-  { "excluded": "504-12", "sameAs": "302-46", "reason": "Claiming steering slightly right before left turn reduces wheelbase differential (both FALSE)" },
-  { "excluded": "504-13", "sameAs": "503-18", "reason": "Bicycle Crossing Zone sign claiming bicycle only (both FALSE, same sign)" },
-  { "excluded": "504-14", "sameAs": "504-3", "reason": "Duplicate of 504-3 No Stopping or Parking pavement marking (both TRUE)" },
-  { "excluded": "504-36", "sameAs": "403-10", "reason": "Must slow down or stop for person in wheelchair or carrying white/yellow cane (both TRUE)" },
-  { "excluded": "504-37", "sameAs": "2-21", "reason": "Police officer arms raised vertically means red light for traffic facing front (both TRUE, same diagram)" },
-  { "excluded": "504-45", "sameAs": "503-2", "reason": "Flashing red traffic light claiming vehicles may enter by slowing down without stopping (both FALSE, same signal)" },
-  { "excluded": "504-48", "sameAs": "403-51", "reason": "No overtaking or passing within 30m before crosswalk or bicycle crossing (both TRUE)" },
-  { "excluded": "504-49", "sameAs": "401-67", "reason": "User, driver, or manager of vehicle may remove abandoned-vehicle sticker (both TRUE)" },
-  { "excluded": "504-50", "sameAs": "503-18", "reason": "Bicycle Crossing Zone sign claiming bicycles only (both FALSE, same sign)" },
-  { "excluded": "505-1", "sameAs": "401-24", "reason": "Claiming comfortable posture has knees fully stretched on clutch pedal (both FALSE)" },
-  { "excluded": "505-3", "sameAs": "301-45", "reason": "Seat belts save lives and reduce fatigue by maintaining proper posture (both TRUE)" },
-  { "excluded": "505-4", "sameAs": "2-23", "reason": "Police officer arms raised vertically claiming yellow light for traffic facing front (both FALSE)" },
-  { "excluded": "505-8", "sameAs": "3-15", "reason": "Yellow diamond Road Narrows sign identification (both TRUE, same sign)" },
-  { "excluded": "505-13", "sameAs": "106-18", "reason": "Must not drive after taking drowsiness-inducing medications (both TRUE)" },
-  { "excluded": "505-14", "sameAs": "503-21", "reason": "Learner's permit practice plate placed on front and rear of vehicle (both TRUE, same sign)" },
-  { "excluded": "505-15", "sameAs": "403-8", "reason": "Claiming you should stop on the spot inside an intersection when emergency vehicle approaches (both FALSE)" },
-  { "excluded": "505-16", "sameAs": "503-8", "reason": "Priority Road sign means right of way (both TRUE, same sign)" },
-  { "excluded": "505-23", "sameAs": "403-87", "reason": "On road without sidewalk/side strip, cannot enter 0.5m shoulder (both TRUE)" },
-  { "excluded": "505-24", "sameAs": "504-1", "reason": "Rear view of car extending right arm horizontally claiming about to stop (both FALSE, same diagram)" },
-  { "excluded": "505-25", "sameAs": "403-10", "reason": "Stop or slow down for person with white/yellow cane or wheelchair (both TRUE)" },
-  { "excluded": "505-33", "sameAs": "403-51", "reason": "No overtaking or passing within 30m before crosswalk or bicycle crossing (both TRUE)" },
-  { "excluded": "505-34", "sameAs": "504-2", "reason": "Flashing yellow light claiming vehicle must always stop (both FALSE, same signal)" },
-  { "excluded": "505-35", "sameAs": "302-28", "reason": "Claiming entering intersection first allows turning right before oncoming vehicle (both FALSE)" },
-  { "excluded": "505-41", "sameAs": "1-28", "reason": "Operating/gazing at navigation system while driving (both FALSE)" },
-  { "excluded": "505-42", "sameAs": "504-31", "reason": "Blind intersection with houses/trees: car B proceeds slowly (both TRUE, same diagram)" },
-  { "excluded": "505-43", "sameAs": "502-18", "reason": "Claiming you can pass stopped school bus without slowing down (both FALSE)" },
-  { "excluded": "505-47", "sameAs": "502-24", "reason": "Claiming uphill vehicle should yield to downhill vehicle on a slope (both FALSE)" }
+  {
+    "excluded": "501-3",
+    "sameAs": "403-34",
+    "reason": "Driver and front/rear passengers must wear seatbelts (both TRUE)"
+  },
+  {
+    "excluded": "501-6",
+    "sameAs": "106-25",
+    "reason": "Health and physical/psychological factors affect driving and can cause accidents (both TRUE)"
+  },
+  {
+    "excluded": "501-7",
+    "sameAs": "1-13",
+    "reason": "Must use a child seat suited to the infant's physique/development (both TRUE)"
+  },
+  {
+    "excluded": "501-8",
+    "sameAs": "1-14",
+    "reason": "Wear clothing exposing little skin on a motorcycle even in hot weather (both TRUE)"
+  },
+  {
+    "excluded": "501-9",
+    "sameAs": "1-20",
+    "reason": "Claiming airbags make seatbelts unnecessary (both FALSE)"
+  },
+  {
+    "excluded": "501-10",
+    "sameAs": "1-11",
+    "reason": "Traffic violations/accidents incur criminal, civil, and administrative responsibility (both TRUE)"
+  },
+  {
+    "excluded": "501-13",
+    "sameAs": "2-22",
+    "reason": "Police officer arms raised vertically means yellow light for parallel traffic (both TRUE)"
+  },
+  {
+    "excluded": "501-15",
+    "sameAs": "2-28",
+    "reason": "Claiming traffic signal has priority over police officer hand signal (both FALSE)"
+  },
+  {
+    "excluded": "501-16",
+    "sameAs": "403-65",
+    "reason": "Vehicle already turning right in intersection may proceed even if signal in turn direction is red (both TRUE)"
+  },
+  {
+    "excluded": "501-17",
+    "sameAs": "2-9",
+    "reason": "Claiming vehicles can proceed through flashing red light without stopping (both FALSE)"
+  },
+  {
+    "excluded": "501-22",
+    "sameAs": "302-21",
+    "reason": "Claiming with 3+ lanes you may drive in any lane except rightmost at any speed (both FALSE)"
+  },
+  {
+    "excluded": "501-24",
+    "sameAs": "301-22",
+    "reason": "With two lanes in same direction, must drive in left lane (both TRUE)"
+  },
+  {
+    "excluded": "501-25",
+    "sameAs": "402-72",
+    "reason": "Centerline is not always in the exact center of the road (both TRUE)"
+  },
+  {
+    "excluded": "501-26",
+    "sameAs": "302-26",
+    "reason": "Claiming non-permitted vehicles may drive on pedestrian-only road if going slowly (both FALSE)"
+  },
+  {
+    "excluded": "501-27",
+    "sameAs": "401-21",
+    "reason": "Vehicles with police chief permission may travel on pedestrian-only road (both TRUE)"
+  },
+  {
+    "excluded": "501-28",
+    "sameAs": "403-72",
+    "reason": "Claiming vehicles may stop inside no-stopping zone for traffic signal (both FALSE)"
+  },
+  {
+    "excluded": "501-29",
+    "sameAs": "402-26",
+    "reason": "Claiming no need to stop when crossing sidewalk if no pedestrians (both FALSE)"
+  },
+  {
+    "excluded": "501-30",
+    "sameAs": "5-10",
+    "reason": "Claiming vehicles behind a route bus signaling to depart must stop (both FALSE)"
+  },
+  {
+    "excluded": "501-31",
+    "sameAs": "5-28",
+    "reason": "Claiming on a one-way road you must always pull over to the right for emergency vehicles (both FALSE)"
+  },
+  {
+    "excluded": "501-32",
+    "sameAs": "5-13",
+    "reason": "Claiming you can stay in bus priority lane when a school bus approaches (both FALSE)"
+  },
+  {
+    "excluded": "501-38",
+    "sameAs": "6-1",
+    "reason": "Claiming entering intersection first gives right-of-way to turn right over oncoming traffic (both FALSE)"
+  },
+  {
+    "excluded": "501-40",
+    "sameAs": "6-7",
+    "reason": "Claiming to turn right just outside the center of the intersection (both FALSE)"
+  },
+  {
+    "excluded": "501-44",
+    "sameAs": "402-48",
+    "reason": "At railway crossing with green traffic light, check safety and cross without stopping (both TRUE)"
+  },
+  {
+    "excluded": "501-47",
+    "sameAs": "7-1",
+    "reason": "Legal speed on general roads for regular and large motorcycles is 60 km/h (both TRUE)"
+  },
+  {
+    "excluded": "501-51",
+    "sameAs": "7-2",
+    "reason": "Legal maximum speed for mopeds is 30 km/h (both TRUE)"
+  },
+  {
+    "excluded": "501-53",
+    "sameAs": "301-12",
+    "reason": "Definition of reaction distance (both TRUE)"
+  },
+  {
+    "excluded": "501-54",
+    "sameAs": "203-11",
+    "reason": "Motorcycle braking using front and rear brakes simultaneously with engine brake (both TRUE)"
+  },
+  {
+    "excluded": "501-56",
+    "sameAs": "403-42",
+    "reason": "Claiming you must slow down at blind intersections even on a priority road (both FALSE)"
+  },
+  {
+    "excluded": "501-59",
+    "sameAs": "8-13",
+    "reason": "When approaching crosswalk and clearly no pedestrians, may proceed at same speed (both TRUE)"
+  },
+  {
+    "excluded": "501-60",
+    "sameAs": "8-17",
+    "reason": "Claiming only slowing down (not stopping) is required when passing car stopped before crosswalk (both FALSE)"
+  },
+  {
+    "excluded": "501-61",
+    "sameAs": "403-51",
+    "reason": "Both overtaking and passing prohibited within 30m of crosswalk or bicycle crossing (both TRUE)"
+  },
+  {
+    "excluded": "501-62",
+    "sameAs": "9-9",
+    "reason": "Claiming to signal first and then check safety when changing lanes (both FALSE)"
+  },
+  {
+    "excluded": "501-66",
+    "sameAs": "301-44",
+    "reason": "Claiming must sound horn at blind hill crest even without Sound Horn sign (both FALSE)"
+  },
+  {
+    "excluded": "501-67",
+    "sameAs": "301-19",
+    "reason": "Must not change lanes unnecessarily (both TRUE)"
+  },
+  {
+    "excluded": "501-70",
+    "sameAs": "10-8",
+    "reason": "Changing lanes prohibited if following vehicles must brake or steer abruptly (both TRUE)"
+  },
+  {
+    "excluded": "501-73",
+    "sameAs": "10-11",
+    "reason": "May cross yellow lane line to pull left and yield to emergency vehicle (both TRUE)"
+  },
+  {
+    "excluded": "501-75",
+    "sameAs": "11-3",
+    "reason": "Claiming you may overtake a moped in a no-overtaking zone (both FALSE)"
+  },
+  {
+    "excluded": "501-80",
+    "sameAs": "12-2",
+    "reason": "When passing oncoming car, watch safe clearance plus pedestrians and bicycles (both TRUE)"
+  },
+  {
+    "excluded": "501-81",
+    "sameAs": "12-3",
+    "reason": "Claiming to accelerate past obstacle ahead before oncoming car (both FALSE)"
+  },
+  {
+    "excluded": "501-82",
+    "sameAs": "12-4",
+    "reason": "Stop or slow down before obstacle ahead and yield to oncoming vehicle (both TRUE)"
+  },
+  {
+    "excluded": "501-83",
+    "sameAs": "12-9",
+    "reason": "On a slope, downhill vehicle yields to uphill vehicle (both TRUE)"
+  },
+  {
+    "excluded": "501-85",
+    "sameAs": "13-1",
+    "reason": "Claiming driving during license suspension is not unlicensed driving (both FALSE)"
+  },
+  {
+    "excluded": "502-1",
+    "sameAs": "403-32",
+    "reason": "Must not overtake a vehicle ahead that is trying to overtake another motor vehicle (both TRUE)"
+  },
+  {
+    "excluded": "502-2",
+    "sameAs": "403-35",
+    "reason": "Claiming engine brake in high gear is more effective than in low gear (both FALSE)"
+  },
+  {
+    "excluded": "502-3",
+    "sameAs": "403-31",
+    "reason": "Claiming vehicles must stop or slow down at flashing red light (both FALSE)"
+  },
+  {
+    "excluded": "502-4",
+    "sameAs": "403-42",
+    "reason": "Claiming must slow down at blind intersection even on priority road (both FALSE)"
+  },
+  {
+    "excluded": "502-5",
+    "sameAs": "403-85",
+    "reason": "Driver's licenses are classified into Class 1, Class 2, and learner's permit (both TRUE)"
+  },
+  {
+    "excluded": "502-14",
+    "sameAs": "13-1",
+    "reason": "Claiming driving during license suspension is not unlicensed driving (both FALSE)"
+  },
+  {
+    "excluded": "502-16",
+    "sameAs": "402-55",
+    "reason": "Claiming a child can ride on a moped if a child seat is attached (both FALSE)"
+  },
+  {
+    "excluded": "502-17",
+    "sameAs": "501-20",
+    "reason": "Claiming stopping distance in front of policeman giving hand signals is 3m (both FALSE)"
+  },
+  {
+    "excluded": "502-25",
+    "sameAs": "402-77",
+    "reason": "Slightly higher tire air pressure is better for highway driving (both TRUE)"
+  },
+  {
+    "excluded": "502-26",
+    "sameAs": "403-85",
+    "reason": "Three types of licenses are category 1, category 2, and learner's permit (both TRUE)"
+  },
+  {
+    "excluded": "502-29",
+    "sameAs": "1-14",
+    "reason": "Wear clothing with little skin exposure when riding motorcycles (both TRUE)"
+  },
+  {
+    "excluded": "502-33",
+    "sameAs": "402-33",
+    "reason": "Claiming centrifugal force increases in proportion to double the speed (both FALSE)"
+  },
+  {
+    "excluded": "502-37",
+    "sameAs": "403-35",
+    "reason": "Claiming higher gear has stronger engine braking (both FALSE)"
+  },
+  {
+    "excluded": "502-39",
+    "sameAs": "12-9",
+    "reason": "Downhill vehicle must yield to uphill vehicle on a slope (both TRUE)"
+  },
+  {
+    "excluded": "502-44",
+    "sameAs": "502-27",
+    "reason": "Claiming no need to check under the car after checking front and back (both FALSE)"
+  },
+  {
+    "excluded": "502-45",
+    "sameAs": "403-10",
+    "reason": "When a small child walks alone on the street, driver must slow down or stop (both TRUE)"
+  },
+  {
+    "excluded": "502-46",
+    "sameAs": "502-27",
+    "reason": "Claiming driver should check front and back but not under the car (both FALSE)"
+  },
+  {
+    "excluded": "502-47",
+    "sameAs": "203-11",
+    "reason": "Braking a motorcycle upright using front and rear brakes together (both TRUE)"
+  },
+  {
+    "excluded": "503-3",
+    "sameAs": "401-18",
+    "reason": "Claiming you may stop inside No Stopping Zone in front of fire/police station if no emergency vehicles coming out (both FALSE)"
+  },
+  {
+    "excluded": "503-5",
+    "sameAs": "403-87",
+    "reason": "On a road without sidewalk/side strip, cannot enter 0.5m shoulder (both TRUE)"
+  },
+  {
+    "excluded": "503-7",
+    "sameAs": "13-5",
+    "reason": "Claiming learner's permit for regular license allows practicing on a moped (both FALSE)"
+  },
+  {
+    "excluded": "503-9",
+    "sameAs": "403-88",
+    "reason": "Keep safe distance or slow down when passing near pedestrian/bicycle (both TRUE)"
+  },
+  {
+    "excluded": "503-14",
+    "sameAs": "3-15",
+    "reason": "Road Narrows yellow diamond warning sign identification (both TRUE, same sign)"
+  },
+  {
+    "excluded": "503-17",
+    "sameAs": "401-24",
+    "reason": "Claiming comfortable driving position has knees fully stretched on clutch pedal (both FALSE)"
+  },
+  {
+    "excluded": "503-22",
+    "sameAs": "5-3",
+    "reason": "Yield to emergency vehicle on non-one-way road by pulling over to the left (both TRUE)"
+  },
+  {
+    "excluded": "503-23",
+    "sameAs": "503-11",
+    "reason": "Claiming you can proceed on yellow signal even when able to stop safely (both FALSE)"
+  },
+  {
+    "excluded": "503-24",
+    "sameAs": "401-13",
+    "reason": "Auxiliary End of Regulation sign meaning (both TRUE, same sign)"
+  },
+  {
+    "excluded": "503-29",
+    "sameAs": "301-37",
+    "reason": "When facing signal turns yellow and you cannot stop safely, you may proceed (both TRUE)"
+  },
+  {
+    "excluded": "503-34",
+    "sameAs": "111-4",
+    "reason": "Claiming driver/user cannot remove abandoned-vehicle confirmation sticker (both FALSE)"
+  },
+  {
+    "excluded": "503-45",
+    "sameAs": "13-20",
+    "reason": "Claiming learner's permit practice sign is attached only at the rear side (both FALSE)"
+  },
+  {
+    "excluded": "503-46",
+    "sameAs": "1-20",
+    "reason": "Claiming cars with airbags do not need seatbelts (both FALSE)"
+  },
+  {
+    "excluded": "504-4",
+    "sameAs": "503-32",
+    "reason": "Stop sign (止まれ) stopping position before stop line or intersection (both TRUE, same sign)"
+  },
+  {
+    "excluded": "504-6",
+    "sameAs": "503-15",
+    "reason": "Motorcycle riders must keep correct posture so sudden braking does not throw them off balance (both TRUE)"
+  },
+  {
+    "excluded": "504-7",
+    "sameAs": "403-88",
+    "reason": "Keep safe distance or slow down when passing near pedestrian or bicycle (both TRUE)"
+  },
+  {
+    "excluded": "504-8",
+    "sameAs": "402-10",
+    "reason": "One-Way left arrow sign claiming left turn permitted regardless of traffic light (both FALSE, same sign)"
+  },
+  {
+    "excluded": "504-9",
+    "sameAs": "13-20",
+    "reason": "Claiming learner's permit sign is attached only at the rear of the vehicle (both FALSE)"
+  },
+  {
+    "excluded": "504-12",
+    "sameAs": "302-46",
+    "reason": "Claiming steering slightly right before left turn reduces wheelbase differential (both FALSE)"
+  },
+  {
+    "excluded": "504-13",
+    "sameAs": "503-18",
+    "reason": "Bicycle Crossing Zone sign claiming bicycle only (both FALSE, same sign)"
+  },
+  {
+    "excluded": "504-14",
+    "sameAs": "504-3",
+    "reason": "Duplicate of 504-3 No Stopping or Parking pavement marking (both TRUE)"
+  },
+  {
+    "excluded": "504-36",
+    "sameAs": "403-10",
+    "reason": "Must slow down or stop for person in wheelchair or carrying white/yellow cane (both TRUE)"
+  },
+  {
+    "excluded": "504-37",
+    "sameAs": "2-21",
+    "reason": "Police officer arms raised vertically means red light for traffic facing front (both TRUE, same diagram)"
+  },
+  {
+    "excluded": "504-45",
+    "sameAs": "503-2",
+    "reason": "Flashing red traffic light claiming vehicles may enter by slowing down without stopping (both FALSE, same signal)"
+  },
+  {
+    "excluded": "504-48",
+    "sameAs": "403-51",
+    "reason": "No overtaking or passing within 30m before crosswalk or bicycle crossing (both TRUE)"
+  },
+  {
+    "excluded": "504-49",
+    "sameAs": "401-67",
+    "reason": "User, driver, or manager of vehicle may remove abandoned-vehicle sticker (both TRUE)"
+  },
+  {
+    "excluded": "504-50",
+    "sameAs": "503-18",
+    "reason": "Bicycle Crossing Zone sign claiming bicycles only (both FALSE, same sign)"
+  },
+  {
+    "excluded": "505-1",
+    "sameAs": "401-24",
+    "reason": "Claiming comfortable posture has knees fully stretched on clutch pedal (both FALSE)"
+  },
+  {
+    "excluded": "505-3",
+    "sameAs": "301-45",
+    "reason": "Seat belts save lives and reduce fatigue by maintaining proper posture (both TRUE)"
+  },
+  {
+    "excluded": "505-4",
+    "sameAs": "2-23",
+    "reason": "Police officer arms raised vertically claiming yellow light for traffic facing front (both FALSE)"
+  },
+  {
+    "excluded": "505-8",
+    "sameAs": "3-15",
+    "reason": "Yellow diamond Road Narrows sign identification (both TRUE, same sign)"
+  },
+  {
+    "excluded": "505-13",
+    "sameAs": "106-18",
+    "reason": "Must not drive after taking drowsiness-inducing medications (both TRUE)"
+  },
+  {
+    "excluded": "505-14",
+    "sameAs": "503-21",
+    "reason": "Learner's permit practice plate placed on front and rear of vehicle (both TRUE, same sign)"
+  },
+  {
+    "excluded": "505-15",
+    "sameAs": "403-8",
+    "reason": "Claiming you should stop on the spot inside an intersection when emergency vehicle approaches (both FALSE)"
+  },
+  {
+    "excluded": "505-16",
+    "sameAs": "503-8",
+    "reason": "Priority Road sign means right of way (both TRUE, same sign)"
+  },
+  {
+    "excluded": "505-23",
+    "sameAs": "403-87",
+    "reason": "On road without sidewalk/side strip, cannot enter 0.5m shoulder (both TRUE)"
+  },
+  {
+    "excluded": "505-24",
+    "sameAs": "504-1",
+    "reason": "Rear view of car extending right arm horizontally claiming about to stop (both FALSE, same diagram)"
+  },
+  {
+    "excluded": "505-25",
+    "sameAs": "403-10",
+    "reason": "Stop or slow down for person with white/yellow cane or wheelchair (both TRUE)"
+  },
+  {
+    "excluded": "505-33",
+    "sameAs": "403-51",
+    "reason": "No overtaking or passing within 30m before crosswalk or bicycle crossing (both TRUE)"
+  },
+  {
+    "excluded": "505-34",
+    "sameAs": "504-2",
+    "reason": "Flashing yellow light claiming vehicle must always stop (both FALSE, same signal)"
+  },
+  {
+    "excluded": "505-35",
+    "sameAs": "302-28",
+    "reason": "Claiming entering intersection first allows turning right before oncoming vehicle (both FALSE)"
+  },
+  {
+    "excluded": "505-41",
+    "sameAs": "1-28",
+    "reason": "Operating/gazing at navigation system while driving (both FALSE)"
+  },
+  {
+    "excluded": "505-42",
+    "sameAs": "504-31",
+    "reason": "Blind intersection with houses/trees: car B proceeds slowly (both TRUE, same diagram)"
+  },
+  {
+    "excluded": "505-43",
+    "sameAs": "502-18",
+    "reason": "Claiming you can pass stopped school bus without slowing down (both FALSE)"
+  },
+  {
+    "excluded": "505-47",
+    "sameAs": "502-24",
+    "reason": "Claiming uphill vehicle should yield to downhill vehicle on a slope (both FALSE)"
+  },
+  {
+    "excluded": "506-1",
+    "sameAs": "501-21",
+    "reason": "On a one-way road vehicles may drive on the right side of the center (both TRUE)"
+  },
+  {
+    "excluded": "506-4",
+    "sameAs": "501-21",
+    "reason": "On a one-way road vehicles may enter the right side (both TRUE)"
+  },
+  {
+    "excluded": "506-5",
+    "sameAs": "111-4",
+    "reason": "Claiming driver/user/manager cannot remove abandoned-vehicle sticker (both FALSE)"
+  },
+  {
+    "excluded": "506-7",
+    "sameAs": "505-38",
+    "reason": "Solid yellow center line: cannot enter right side to overtake (both TRUE, same diagram)"
+  },
+  {
+    "excluded": "506-8",
+    "sameAs": "503-20",
+    "reason": "Claiming photocopy of learner's permit is enough instead of original (both FALSE)"
+  },
+  {
+    "excluded": "506-10",
+    "sameAs": "402-26",
+    "reason": "Claiming no need to stop before sidewalk when entering parking lot (both FALSE)"
+  },
+  {
+    "excluded": "506-12",
+    "sameAs": "2-21",
+    "reason": "Police officer arms raised vertically means red light for traffic facing front (both TRUE, same diagram)"
+  },
+  {
+    "excluded": "506-13",
+    "sameAs": "503-13",
+    "reason": "Starting to drive on green light while continuing handheld phone call (both FALSE)"
+  },
+  {
+    "excluded": "506-14",
+    "sameAs": "302-49",
+    "reason": "Claiming must sound horn at blind intersection, corner, or hill crest (both FALSE)"
+  },
+  {
+    "excluded": "506-15",
+    "sameAs": "505-2",
+    "reason": "Combined No Cars/Motorcycles sign claiming vehicles and mopeds can pass (both FALSE, same sign)"
+  },
+  {
+    "excluded": "506-20",
+    "sameAs": "503-36",
+    "reason": "Rear view of car extending right arm diagonally downward means slow/stop (both TRUE, same diagram)"
+  },
+  {
+    "excluded": "506-21",
+    "sameAs": "504-35",
+    "reason": "Claiming must wait behind stopped route bus until it moves forward (both FALSE)"
+  },
+  {
+    "excluded": "506-23",
+    "sameAs": "503-21",
+    "reason": "Learner's permit practice plate placed on front and rear of vehicle (both TRUE, same sign)"
+  },
+  {
+    "excluded": "506-25",
+    "sameAs": "503-10",
+    "reason": "White diamond road markings indicate crosswalk/bicycle crossing ahead (both TRUE, same marking)"
+  },
+  {
+    "excluded": "506-26",
+    "sameAs": "301-3",
+    "reason": "Claiming you may cross yellow lane line to change lanes for left/right turn (both FALSE)"
+  },
+  {
+    "excluded": "506-28",
+    "sameAs": "1-7",
+    "reason": "Claiming seat should be adjusted so knee is stretched out on clutch (both FALSE)"
+  },
+  {
+    "excluded": "506-29",
+    "sameAs": "503-43",
+    "reason": "Claiming mobile phone or navigation screen does not affect driver's attention (both FALSE)"
+  },
+  {
+    "excluded": "506-30",
+    "sameAs": "504-10",
+    "reason": "Closed to Vehicles sign claiming no crossing right side to overtake (both FALSE, same sign)"
+  },
+  {
+    "excluded": "506-31",
+    "sameAs": "302-28",
+    "reason": "Claiming entering intersection first allows turning right before oncoming vehicle (both FALSE)"
+  },
+  {
+    "excluded": "506-32",
+    "sameAs": "301-13",
+    "reason": "Claiming must always stop behind stopped school/kindergarten bus (both FALSE)"
+  },
+  {
+    "excluded": "506-33",
+    "sameAs": "503-12",
+    "reason": "Car parked within 5m of intersection corner is parked illegally (both TRUE, same diagram)"
+  },
+  {
+    "excluded": "506-34",
+    "sameAs": "13-2",
+    "reason": "Claiming driver's licenses are classified as first class, second class, and moped (both FALSE)"
+  },
+  {
+    "excluded": "506-35",
+    "sameAs": "505-44",
+    "reason": "Slow Down sign claiming no need to slow down if clear left/right visibility (both FALSE, same sign)"
+  },
+  {
+    "excluded": "506-36",
+    "sameAs": "505-26",
+    "reason": "Blue left/right arrows sign claiming all vehicles cannot turn right or left (both FALSE, same sign)"
+  },
+  {
+    "excluded": "506-43",
+    "sameAs": "503-19",
+    "reason": "No Stopping/Parking 8-20 sign claiming parking is permitted 8 to 20 (both FALSE, same sign)"
+  },
+  {
+    "excluded": "506-44",
+    "sameAs": "1-20",
+    "reason": "Claiming cars with airbag system do not need seatbelts (both FALSE)"
+  },
+  {
+    "excluded": "506-45",
+    "sameAs": "504-11",
+    "reason": "Priority Road sign claiming large intersection ahead (both FALSE, same sign)"
+  },
+  {
+    "excluded": "506-46",
+    "sameAs": "401-18",
+    "reason": "Claiming may stop inside No Stopping Zone in front of police/fire station (both FALSE)"
+  },
+  {
+    "excluded": "506-48",
+    "sameAs": "401-13",
+    "reason": "Auxiliary End of Regulation signs meaning (both TRUE, same signs)"
+  },
+  {
+    "excluded": "506-49",
+    "sameAs": "14-13",
+    "reason": "Going down steep slope in automatic car: shift to L or 1 (both TRUE)"
+  },
+  {
+    "excluded": "506-50",
+    "sameAs": "2-22",
+    "reason": "Police officer arms straight up vertically means yellow light for parallel traffic (both TRUE)"
+  },
+  {
+    "excluded": "507-9",
+    "sameAs": "7-29",
+    "reason": "Same false definition of braking distance (describes reaction distance)"
+  },
+  {
+    "excluded": "507-13",
+    "sameAs": "6-9",
+    "reason": "Same moped direct right-turn sign and procedure"
+  },
+  {
+    "excluded": "507-14",
+    "sameAs": "403-51",
+    "reason": "Same rule: no overtaking or passing at/within 30m before pedestrian/bicycle crossings"
+  },
+  {
+    "excluded": "507-15",
+    "sameAs": "6-14",
+    "reason": "Same false definition of inner-wheel difference (reverses front/rear)"
+  },
+  {
+    "excluded": "507-19",
+    "sameAs": "13-20",
+    "reason": "Same false claim that learner driver sign need not be displayed on both front and rear"
+  },
+  {
+    "excluded": "507-20",
+    "sameAs": "11-15",
+    "reason": "Same rule: no overtaking at/within 30m before railway crossings"
+  },
+  {
+    "excluded": "507-23",
+    "sameAs": "402-68",
+    "reason": "Same false claim that driving at maximum speed limit is advisable for smooth traffic"
+  },
+  {
+    "excluded": "507-25",
+    "sameAs": "505-37",
+    "reason": "Same false claim that a vehicle may continue if a crossing pedestrian stops"
+  },
+  {
+    "excluded": "507-32",
+    "sameAs": "503-43",
+    "reason": "Near-verbatim duplicate about mobile phone / navigation screen not affecting attention"
+  },
+  {
+    "excluded": "507-33",
+    "sameAs": "6-17",
+    "reason": "Same straight-only sign with large-truck plate allowing regular cars to turn"
+  },
+  {
+    "excluded": "507-38",
+    "sameAs": "403-42",
+    "reason": "Same false claim that priority road vehicles must slow down at poor-visibility intersections"
+  },
+  {
+    "excluded": "507-40",
+    "sameAs": "301-50",
+    "reason": "Same rule: right-turning vehicle entering first must still yield to oncoming straight/left traffic"
+  },
+  {
+    "excluded": "507-48",
+    "sameAs": "403-88",
+    "reason": "Same rule: leave safe wide berth or slow down when passing pedestrians"
+  },
+  {
+    "excluded": "507-49",
+    "sameAs": "401-29",
+    "reason": "Same rule: keep close to left edge and slow down around curb when turning left"
+  },
+  {
+    "excluded": "508-1",
+    "sameAs": "506-16",
+    "reason": "Same pedestrian crossing sign falsely described as schools/kindergartens/nursery nearby"
+  },
+  {
+    "excluded": "508-5",
+    "sameAs": "301-47",
+    "reason": "Same no-crossing-centerline-to-overtake sign falsely called no overtaking"
+  },
+  {
+    "excluded": "508-9",
+    "sameAs": "10-20",
+    "reason": "Same rule: must not cross or make U-turn if it hinders pedestrians or other vehicles"
+  },
+  {
+    "excluded": "508-11",
+    "sameAs": "6-13",
+    "reason": "Same rule: beware rear wheels hitting pedestrians/cyclists on left turn due to inner-wheel difference"
+  },
+  {
+    "excluded": "508-12",
+    "sameAs": "302-18",
+    "reason": "Same school/children warning sign: beware children darting out"
+  },
+  {
+    "excluded": "508-13",
+    "sameAs": "503-27",
+    "reason": "Near-verbatim duplicate: police officer arms stretched horizontally falsely called yellow light"
+  },
+  {
+    "excluded": "508-15",
+    "sameAs": "203-22",
+    "reason": "Same moped two-step right turn sign and procedure"
+  },
+  {
+    "excluded": "508-22",
+    "sameAs": "11-8",
+    "reason": "Same rule: overtaking prohibited near top of hill or on steep downward slope"
+  },
+  {
+    "excluded": "508-29",
+    "sameAs": "11-12",
+    "reason": "Same rule: overtaking prohibited at/within 30m before intersection except on priority road"
+  },
+  {
+    "excluded": "508-32",
+    "sameAs": "303-26",
+    "reason": "Same rule: right turn approach close to center and slow down inside center point"
+  },
+  {
+    "excluded": "508-33",
+    "sameAs": "11-22",
+    "reason": "Same false claim: may temporarily exceed maximum speed limit when overtaking"
+  },
+  {
+    "excluded": "508-35",
+    "sameAs": "109-11",
+    "reason": "Same rule: leaving plenty of space gives extra reaction time and covers mistakes"
+  },
+  {
+    "excluded": "508-37",
+    "sameAs": "6-21",
+    "reason": "Same false claim: must stop completely when crossing road is priority road"
+  },
+  {
+    "excluded": "508-40",
+    "sameAs": "8-13",
+    "reason": "Same rule: no need to slow down at pedestrian crossing if clearly no pedestrians"
+  },
+  {
+    "excluded": "508-43",
+    "sameAs": "403-65",
+    "reason": "Same rule: vehicle already turning right inside intersection may continue if signal turns red"
+  },
+  {
+    "excluded": "509-2",
+    "sameAs": "403-81",
+    "reason": "Same rule: open door slightly, check rear safety, then open fully"
+  },
+  {
+    "excluded": "509-5",
+    "sameAs": "401-34",
+    "reason": "Same rule: do not shift gears inside railway crossing, cross in starting gear"
+  },
+  {
+    "excluded": "509-8",
+    "sameAs": "401-65",
+    "reason": "Same false claim: may honk horn when vehicle ahead does not move on green"
+  },
+  {
+    "excluded": "509-12",
+    "sameAs": "11-23",
+    "reason": "Same rule: do not increase speed while being overtaken"
+  },
+  {
+    "excluded": "509-15",
+    "sameAs": "7-25",
+    "reason": "Same rule: pumping brake pedal flashes brake lights to warn vehicles behind"
+  },
+  {
+    "excluded": "509-22",
+    "sameAs": "401-42",
+    "reason": "Same false claim: pass on right when vehicle ahead is in center turning right"
+  },
+  {
+    "excluded": "509-28",
+    "sameAs": "501-52",
+    "reason": "Same false claim: maximum speed for regular trucks on general roads is 50 km/h"
+  },
+  {
+    "excluded": "509-29",
+    "sameAs": "303-5",
+    "reason": "Same sign: closed to large trucks, specified medium vehicles, and large special vehicles"
+  },
+  {
+    "excluded": "509-30",
+    "sameAs": "13-2",
+    "reason": "Same false classification of licenses into first-class, second-class, and moped"
+  },
+  {
+    "excluded": "509-31",
+    "sameAs": "501-20",
+    "reason": "Same false claim: stop 3m before police officer giving stop signal outside intersection"
+  },
+  {
+    "excluded": "509-32",
+    "sameAs": "11-7",
+    "reason": "Same false claim: steep downward slope is suitable for overtaking"
+  },
+  {
+    "excluded": "509-33",
+    "sameAs": "3-8",
+    "reason": "Same right-turn guide arrow pavement marking: slow down and follow arrows"
+  },
+  {
+    "excluded": "509-38",
+    "sameAs": "8-20",
+    "reason": "Same rule: slow down enough to stop before crosswalk if unsure whether pedestrians are crossing"
+  },
+  {
+    "excluded": "509-40",
+    "sameAs": "403-1",
+    "reason": "Same false claim: must slow down at flashing yellow light"
+  },
+  {
+    "excluded": "509-42",
+    "sameAs": "6-23",
+    "reason": "Same false claim: yield to vehicle from right at uncontrolled equal-width intersection"
+  },
+  {
+    "excluded": "509-46",
+    "sameAs": "303-44",
+    "reason": "Same false claim: may cross yellow lane line to turn left or right"
+  },
+  {
+    "excluded": "509-48",
+    "sameAs": "501-74",
+    "reason": "Same rule: double overtaking is prohibited"
+  },
+  {
+    "excluded": "509-50",
+    "sameAs": "301-28",
+    "reason": "Same double-diamond pavement marking falsely described as intersection ahead"
+  },
+  {
+    "excluded": "510-1",
+    "sameAs": "2-10",
+    "reason": "Same rule: flashing red light requires stopping and checking safety before proceeding"
+  },
+  {
+    "excluded": "510-18",
+    "sameAs": "506-41",
+    "reason": "Same gas-station right-turn diagram from far left edge (FALSE)"
+  },
+  {
+    "excluded": "510-19",
+    "sameAs": "303-2",
+    "reason": "Same false claim: regular license allows moped but not small special vehicle"
+  },
+  {
+    "excluded": "510-20",
+    "sameAs": "12-4",
+    "reason": "Same rule: vehicle on obstacle side must stop/slow down and yield to oncoming vehicle"
+  },
+  {
+    "excluded": "510-26",
+    "sameAs": "2-11",
+    "reason": "Same false claim: may proceed on yellow light while paying attention to other traffic"
+  },
+  {
+    "excluded": "510-30",
+    "sameAs": "11-21",
+    "reason": "Same false claim: signal first then check rear safety when overtaking"
+  },
+  {
+    "excluded": "510-33",
+    "sameAs": "403-51",
+    "reason": "Same rule: overtaking prohibited at pedestrian crossing or within 30m before"
+  },
+  {
+    "excluded": "510-39",
+    "sameAs": "203-21",
+    "reason": "Same moped direct right-turn sign falsely described as two-step right turn"
+  },
+  {
+    "excluded": "510-40",
+    "sameAs": "402-34",
+    "reason": "Same rule: tired driver has longer reaction time and longer reaction distance"
+  },
+  {
+    "excluded": "510-42",
+    "sameAs": "303-50",
+    "reason": "Same false claim: may pass stopped streetcar as is when no passengers boarding/alighting"
+  },
+  {
+    "excluded": "510-45",
+    "sameAs": "7-2",
+    "reason": "Same rule: designated maximum speed limit for mopeds is 30 km/h"
+  },
+  {
+    "excluded": "510-46",
+    "sameAs": "5-25",
+    "reason": "Same exclusive bus lane sign falsely allowing other cars when traffic is light"
+  },
+  {
+    "excluded": "510-47",
+    "sameAs": "8-15",
+    "reason": "Same rule: stop immediately before stop line when stopping before pedestrian/bicycle crossing"
+  },
+  {
+    "excluded": "511-1",
+    "sameAs": "5-6",
+    "reason": "Same false claim: stop immediately inside intersection when emergency vehicle approaches"
+  },
+  {
+    "excluded": "511-2",
+    "sameAs": "9-2",
+    "reason": "Same rule: get in and out from left door in heavy traffic"
+  },
+  {
+    "excluded": "511-21",
+    "sameAs": "301-36",
+    "reason": "Same false claim: no need to slow down at corner if visibility is good"
+  },
+  {
+    "excluded": "511-22",
+    "sameAs": "9-18",
+    "reason": "Same rule: signal 30m before left/right turn or U-turn"
+  },
+  {
+    "excluded": "511-47",
+    "sameAs": "9-16",
+    "reason": "Same rule: timing and method of U-turn signal are same as right turn"
+  },
+  {
+    "excluded": "512-3",
+    "sameAs": "117-21",
+    "reason": "Same rule: breakdown on expressway, park on sufficiently wide shoulder or side strip"
+  },
+  {
+    "excluded": "512-6",
+    "sameAs": "302-1",
+    "reason": "Same rule: must not offer or serve alcohol to someone who may drive"
+  },
+  {
+    "excluded": "512-7",
+    "sameAs": "403-76",
+    "reason": "Same rule: safe following distance on expressway at 100 km/h is ~100m"
+  },
+  {
+    "excluded": "512-16",
+    "sameAs": "104-6",
+    "reason": "Same false claim: 2-wheeler in visible position will never be overlooked by 4-wheeler"
+  },
+  {
+    "excluded": "512-25",
+    "sameAs": "107-17",
+    "reason": "Same rule: downward slope increases stopping distance, allow more distance"
+  },
+  {
+    "excluded": "512-29",
+    "sameAs": "112-5",
+    "reason": "Same false claim: seating capacity on inspection certificate does not include driver"
+  },
+  {
+    "excluded": "512-32",
+    "sameAs": "112-1",
+    "reason": "Same false claim: cargo may not be loaded on seats of regular passenger vehicle"
+  },
+  {
+    "excluded": "512-35",
+    "sameAs": "301-34",
+    "reason": "Same rule: left half <6m with good visibility allows crossing centerline to overtake"
+  },
+  {
+    "excluded": "512-40",
+    "sameAs": "302-15",
+    "reason": "Same rule: driving during license suspension constitutes unlicensed driving"
+  },
+  {
+    "excluded": "512-42",
+    "sameAs": "507-36",
+    "reason": "Verbatim duplicate: move as close as possible to vehicle ahead before changing lanes to overtake"
+  },
+  {
+    "excluded": "512-45",
+    "sameAs": "508-50",
+    "reason": "Verbatim duplicate: check opposite direction at railway crossing after one train passes"
+  },
+  {
+    "excluded": "512-51",
+    "sameAs": "503-4",
+    "reason": "Same equal-width uncontrolled intersection diagram A vs B (FALSE)"
+  },
+  {
+    "excluded": "512-55",
+    "sameAs": "403-31",
+    "reason": "Same false claim: flashing red light means stop or slow down"
+  },
+  {
+    "excluded": "512-57",
+    "sameAs": "202-10",
+    "reason": "Same rule: may stop 10 min with <3.5m clearance while driver is beside vehicle loading cargo"
+  },
+  {
+    "excluded": "512-61",
+    "sameAs": "106-22",
+    "reason": "Same rule: if feeling slightly sleepy, stop in safe place and rest"
+  },
+  {
+    "excluded": "512-70",
+    "sameAs": "108-13",
+    "reason": "Same rule: tunnel or thick fog (<50m, 200m expressway) requires headlights even in daytime"
+  },
+  {
+    "excluded": "512-80",
+    "sameAs": "403-43",
+    "reason": "Same rule: emergency vehicle at/near intersection, clear intersection, pull left, stop"
+  },
+  {
+    "excluded": "512-81",
+    "sameAs": "1-29",
+    "reason": "Same false claim: store inspection & compulsory insurance certificates at home"
+  },
+  {
+    "excluded": "512-86",
+    "sameAs": "507-12",
+    "reason": "Same false claim: automobiles and mopeds may proceed on side strip when congested"
+  },
+  {
+    "excluded": "512-87",
+    "sameAs": "501-68",
+    "reason": "Same rule: must not cut in front of vehicles stopped/slowing at intersection or railway crossing"
+  },
+  {
+    "excluded": "513-5",
+    "sameAs": "503-10",
+    "reason": "Same double-diamond pavement marking indicating pedestrian/bicycle crossing ahead"
+  },
+  {
+    "excluded": "513-9",
+    "sameAs": "12-8",
+    "reason": "Same false claim: uphill vehicle gives way to downhill vehicle on mountain road"
+  },
+  {
+    "excluded": "513-15",
+    "sameAs": "403-68",
+    "reason": "Same false claim: attach red cloth (not white) to towing rope within 5m"
+  },
+  {
+    "excluded": "513-21",
+    "sameAs": "108-14",
+    "reason": "Same rule: driving in fog, turn on lights early, use centerline/guardrail/taillamps as guide, slow down"
+  },
+  {
+    "excluded": "513-25",
+    "sameAs": "111-21",
+    "reason": "Same rule: single-line side strip parking/stopping requires leaving >=0.75m on left"
+  },
+  {
+    "excluded": "513-27",
+    "sameAs": "401-83",
+    "reason": "Same false claim: avoid driving in wheel ruts on snowy road"
+  },
+  {
+    "excluded": "513-34",
+    "sameAs": "401-1",
+    "reason": "Same rule: driver must take care passengers do not open doors carelessly"
+  },
+  {
+    "excluded": "513-35",
+    "sameAs": "402-26",
+    "reason": "Same false claim: no need to stop before sidewalk/side strip if no pedestrians"
+  },
+  {
+    "excluded": "513-39",
+    "sameAs": "9-18",
+    "reason": "Same rule: signal left/right turn 30m before turning point"
+  },
+  {
+    "excluded": "513-42",
+    "sameAs": "505-37",
+    "reason": "Same false claim: may continue if crossing pedestrian stops"
+  },
+  {
+    "excluded": "513-43",
+    "sameAs": "509-34",
+    "reason": "Verbatim duplicate: no need to signal when moving into traffic from road edge if no rear vehicle"
+  },
+  {
+    "excluded": "513-52",
+    "sameAs": "302-42",
+    "reason": "Same rule: overtaking a vehicle overtaking a moped is not prohibited double overtaking"
+  },
+  {
+    "excluded": "513-53",
+    "sameAs": "301-19",
+    "reason": "Same rule: do not change lanes unnecessarily"
+  },
+  {
+    "excluded": "513-55",
+    "sameAs": "117-12",
+    "reason": "Same definition of expressway main through lane"
+  },
+  {
+    "excluded": "513-66",
+    "sameAs": "8-22",
+    "reason": "Same false claim: overtaking prohibited at/within 30m before crossing, passing not prohibited"
+  },
+  {
+    "excluded": "513-73",
+    "sameAs": "402-38",
+    "reason": "Same rule: stopping and parking prohibited inside railway crossings and within 10m front/rear"
+  },
+  {
+    "excluded": "513-74",
+    "sameAs": "402-23",
+    "reason": "Same false claim: mopeds do not need compulsory liability insurance"
+  },
+  {
+    "excluded": "513-75",
+    "sameAs": "108-2",
+    "reason": "Same rule: night parking/stopping on unlit ordinary road requires lights or reflector"
+  },
+  {
+    "excluded": "513-77",
+    "sameAs": "302-34",
+    "reason": "Same false claim: reversing also prohibited where crossing/U-turns prohibited"
+  },
+  {
+    "excluded": "513-87",
+    "sameAs": "401-75",
+    "reason": "Same physics fact: 60 km/h wall impact = falling from ~14m (5-story building)"
+  },
+  {
+    "excluded": "513-88",
+    "sameAs": "108-27",
+    "reason": "Same earthquake evacuation procedure: pull left, stop engine, leave key, close windows, doors unlocked"
+  },
+  {
+    "excluded": "513-89",
+    "sameAs": "303-19",
+    "reason": "Same rule: slow down at poor-visibility intersections except controlled or priority road"
+  },
+  {
+    "excluded": "513-90",
+    "sameAs": "402-74",
+    "reason": "Same rule: expressway breakdown at night requires both reflector and hazard/parking/tail lamps"
+  },
+  {
+    "excluded": "514-8",
+    "sameAs": "7-20",
+    "reason": "Same rule: wet road and worn tires can double stopping distance (true)"
+  },
+  {
+    "excluded": "514-11",
+    "sameAs": "104-4",
+    "reason": "Same rule: drivers of four-wheeled vehicles perceive two-wheeled vehicles as closer/faster (false)"
+  },
+  {
+    "excluded": "514-13",
+    "sameAs": "113-5",
+    "reason": "Same rule: person steering a rope-towed broken-down car does not need a license (false)"
+  },
+  {
+    "excluded": "514-19",
+    "sameAs": "9-1",
+    "reason": "Same rule: check front, rear, and under vehicle for children before getting in (true)"
+  },
+  {
+    "excluded": "514-20",
+    "sameAs": "501-76",
+    "reason": "Same rule: overtaking prohibited in tunnels whether or not there are vehicular lanes (false)"
+  },
+  {
+    "excluded": "514-21",
+    "sameAs": "401-61",
+    "reason": "Same rule: stopping permitted within 10m of bus stop during business hours to pick up/drop off passengers (false)"
+  },
+  {
+    "excluded": "514-24",
+    "sameAs": "402-29",
+    "reason": "Same rule: max cargo height for regular vehicle is 3.8m from the cargo bed instead of ground (false)"
+  },
+  {
+    "excluded": "514-28",
+    "sameAs": "403-84",
+    "reason": "Same rule: overtake on multi-lane road using the lane immediately to the right (true)"
+  },
+  {
+    "excluded": "514-29",
+    "sameAs": "108-23",
+    "reason": "Same rule: tire puncture while moving — grip wheel firmly, keep straight, ease off gas, brake gently (true)"
+  },
+  {
+    "excluded": "514-38",
+    "sameAs": "509-45",
+    "reason": "Same rule: any clothing permitted when driving as long as not naked (false)"
+  },
+  {
+    "excluded": "514-39",
+    "sameAs": "510-12",
+    "reason": "Same rule: stopping distance lengthens in rain or fatigue, so lengthen following distance (true)"
+  },
+  {
+    "excluded": "514-41",
+    "sameAs": "511-27",
+    "reason": "Same rule: to overtake, signal with indicators and gently change lanes while accelerating (true)"
+  },
+  {
+    "excluded": "514-42",
+    "sameAs": "510-21",
+    "reason": "Same rule: may overtake on the left if sufficient space on the left side (false)"
+  },
+  {
+    "excluded": "514-43",
+    "sameAs": "402-81",
+    "reason": "Same rule: night has less traffic so no need to drive at lower speed than daytime (false)"
+  },
+  {
+    "excluded": "514-50",
+    "sameAs": "510-5",
+    "reason": "Same sign and meaning: left-turn-only circular blue sign with white left arrow (true)"
+  },
+  {
+    "excluded": "514-56",
+    "sameAs": "14-2",
+    "reason": "Same rule: AT high RPM right after start or with A/C on can cause jack-rabbit starts (true)"
+  },
+  {
+    "excluded": "514-57",
+    "sameAs": "501-46",
+    "reason": "Same rule: vehicle immobilized in railway crossing — notify train driver immediately then move vehicle (true)"
+  },
+  {
+    "excluded": "514-59",
+    "sameAs": "503-38",
+    "reason": "Same rule: novice driver sign may be affixed to either front or rear of vehicle (false)"
+  },
+  {
+    "excluded": "514-64",
+    "sameAs": "105-2",
+    "reason": "Same rule: know your own personality and habits and drive accordingly (true)"
+  },
+  {
+    "excluded": "514-66",
+    "sameAs": "302-22",
+    "reason": "Same rule: must slow down past a safety zone whether or not pedestrians are present (false)"
+  },
+  {
+    "excluded": "514-68",
+    "sameAs": "114-9",
+    "reason": "Same rule: no need to report slight injury or mutually agreed accident to police (false)"
+  },
+  {
+    "excluded": "514-71",
+    "sameAs": "402-77",
+    "reason": "Same rule: prevent standing wave at high speed by inflating tires slightly higher than specified (true)"
+  },
+  {
+    "excluded": "514-84",
+    "sameAs": "117-2",
+    "reason": "Same rule: vehicles unable to reach 50 km/h cannot use national expressways (true)"
+  },
+  {
+    "excluded": "514-88",
+    "sameAs": "7-27",
+    "reason": "Same rule: two-wheeler braking — keep upright, do not turn handlebars, apply front+rear+engine brakes (true)"
+  },
+  {
+    "excluded": "515-1",
+    "sameAs": "401-50",
+    "reason": "Same rule: signal 30m before changing lanes to the right (false)"
+  },
+  {
+    "excluded": "515-4",
+    "sameAs": "112-15",
+    "reason": "Same rule: 660cc regular vehicle cargo height limit is 2.5m from ground (true)"
+  },
+  {
+    "excluded": "515-7",
+    "sameAs": "503-26",
+    "reason": "Same rule: pushing a two-wheeler on sidewalk with engine running (false)"
+  },
+  {
+    "excluded": "515-11",
+    "sameAs": "302-11",
+    "reason": "Same rule: starting AT engine — engage handbrake, check P position, press brake pedal (true)"
+  },
+  {
+    "excluded": "515-14",
+    "sameAs": "201-8",
+    "reason": "Same rule: overtaking prohibited within 30m before and after pedestrian/bicycle crossing (false)"
+  },
+  {
+    "excluded": "515-21",
+    "sameAs": "402-56",
+    "reason": "Same rule: after traffic accident, stop vehicle, aid injured, prevent follow-on accidents (true)"
+  },
+  {
+    "excluded": "515-25",
+    "sameAs": "501-34",
+    "reason": "Same rule: emergency vehicle away from intersection — moving to left side does not always require stopping (true)"
+  },
+  {
+    "excluded": "515-27",
+    "sameAs": "403-35",
+    "reason": "Same rule: engine braking is stronger in high gears than in low gears (false)"
+  },
+  {
+    "excluded": "515-31",
+    "sameAs": "117-24",
+    "reason": "Same rule: expressway breakdown at night — no need for hazard/tail lights if warning reflector placed (false)"
+  },
+  {
+    "excluded": "515-47",
+    "sameAs": "514-33",
+    "reason": "Same rule: at night approach vehicle ahead closely to see better (false)"
+  },
+  {
+    "excluded": "515-59",
+    "sameAs": "301-13",
+    "reason": "Same rule: must come to a complete stop behind stopped school/kindergarten bus (false)"
+  },
+  {
+    "excluded": "515-60",
+    "sameAs": "403-64",
+    "reason": "Same rule: no police chief permission needed for minimum necessary cargo observer riding in truck bed (true)"
+  },
+  {
+    "excluded": "515-65",
+    "sameAs": "113-24",
+    "reason": "Same rule: towing license required when towing a 750kg gross weight vehicle (false)"
+  },
+  {
+    "excluded": "515-73",
+    "sameAs": "107-26",
+    "reason": "Same rule: motorcycle posture — arch of foot on peg, toes forward, knees gripping tank (true)"
+  },
+  {
+    "excluded": "515-79",
+    "sameAs": "301-4",
+    "reason": "Same rule: signal 30m before making a U-turn (true)"
+  },
+  {
+    "excluded": "515-82",
+    "sameAs": "8-15",
+    "reason": "Same rule: stop before pedestrian/bicycle crossing (or stop line) when pedestrian/bicycle is crossing or about to cross (true)"
+  },
+  {
+    "excluded": "515-83",
+    "sameAs": "117-10",
+    "reason": "Same rule: national expressway without physical center divider has same max speed limit as general roads (true)"
+  },
+  {
+    "excluded": "515-84",
+    "sameAs": "403-6",
+    "reason": "Same rule: no need to slow down past safety zone when no pedestrians present (true)"
+  },
+  {
+    "excluded": "515-90",
+    "sameAs": "107-7",
+    "reason": "Same rule: higher cargo center of gravity gives greater driving stability (false)"
+  }
 ]
