@@ -265,6 +265,13 @@ export default function DrivingTestPage() {
           </div>
         </Link>
 
+        <Link
+          href="/driving-test/course"
+          className="block w-full text-left rounded-3xl p-5 mb-3 bg-white/10 active:scale-[0.98] transition-transform"
+        >
+          <div className="font-black text-lg">🚙 技能確認コース</div>
+          <div className="font-mn text-white/70 text-sm font-bold">Жолоодлогын дадлагын 3 маршрут</div>
+        </Link>
         <button
           onClick={startWrong}
           disabled={wrongIds.length === 0}
