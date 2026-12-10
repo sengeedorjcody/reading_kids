@@ -40,20 +40,20 @@ function speechText(kunyomi: string): string {
 }
 
 // ── 1. CANDY CRUSH-STYLE WINDING LEVEL MAP ────────────────────────────────────
-// Coordinates in a 360 x 1160 virtual canvas, Level 1 at bottom -> Level 10 at top
-const MAP_W = 360;
-const MAP_H = 1160;
+// Compact coordinates in a 340 x 760 virtual canvas, Level 1 at bottom -> Level 10 at top
+const MAP_W = 340;
+const MAP_H = 760;
 const NODE_POSITIONS: Array<{ x: number; y: number; color: string; ring: string }> = [
-  { x: 180, y: 1065, color: "from-orange-400 to-rose-500", ring: "border-orange-200" },   // L1
-  { x: 270, y: 955,  color: "from-amber-400 to-orange-500", ring: "border-amber-200" },   // L2
-  { x: 120, y: 850,  color: "from-emerald-400 to-teal-500", ring: "border-emerald-200" }, // L3
-  { x: 255, y: 745,  color: "from-green-400 to-emerald-600", ring: "border-green-200" },  // L4
-  { x: 105, y: 635,  color: "from-sky-400 to-blue-500", ring: "border-sky-200" },         // L5
-  { x: 265, y: 525,  color: "from-pink-400 to-rose-500", ring: "border-pink-200" },       // L6
-  { x: 115, y: 415,  color: "from-violet-400 to-purple-600", ring: "border-violet-200" }, // L7
-  { x: 260, y: 305,  color: "from-indigo-400 to-blue-600", ring: "border-indigo-200" },   // L8
-  { x: 120, y: 195,  color: "from-fuchsia-400 to-pink-600", ring: "border-fuchsia-200" }, // L9
-  { x: 195, y: 85,   color: "from-red-500 to-amber-500", ring: "border-yellow-200" },     // L10
+  { x: 170, y: 700, color: "from-orange-400 to-rose-500", ring: "border-orange-200" },   // L1
+  { x: 255, y: 628, color: "from-amber-400 to-orange-500", ring: "border-amber-200" },   // L2
+  { x: 95,  y: 558, color: "from-emerald-400 to-teal-500", ring: "border-emerald-200" }, // L3
+  { x: 245, y: 488, color: "from-green-400 to-emerald-600", ring: "border-green-200" },  // L4
+  { x: 90,  y: 416, color: "from-sky-400 to-blue-500", ring: "border-sky-200" },         // L5
+  { x: 250, y: 344, color: "from-pink-400 to-rose-500", ring: "border-pink-200" },       // L6
+  { x: 95,  y: 272, color: "from-violet-400 to-purple-600", ring: "border-violet-200" }, // L7
+  { x: 245, y: 200, color: "from-indigo-400 to-blue-600", ring: "border-indigo-200" },   // L8
+  { x: 100, y: 128, color: "from-fuchsia-400 to-pink-600", ring: "border-fuchsia-200" }, // L9
+  { x: 180, y: 58,  color: "from-red-500 to-amber-500", ring: "border-yellow-200" },     // L10
 ];
 
 function buildSmoothPath(pts: Array<{ x: number; y: number }>): string {
@@ -81,41 +81,41 @@ function Kanji1SagaMap({
 }) {
   const currentNodeRef = useRef<HTMLButtonElement>(null);
 
-  // Smoothly scroll the map so the user's current level is visible on open
+  // Always scroll map directly to the user's current level when entering the map or when level loads from localStorage
   useEffect(() => {
-    const t = setTimeout(() => {
+    const raf = requestAnimationFrame(() => {
       currentNodeRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-    }, 100);
-    return () => clearTimeout(t);
-  }, []);
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [progress.currentLevel]);
 
   const completedSet = new Set(progress.completedLevels);
 
   return (
-    <div className="min-h-[100dvh] w-full bg-gradient-to-b from-sky-300 via-emerald-300 to-lime-400 relative overflow-x-hidden pb-24">
+    <div className="min-h-[100dvh] w-full bg-gradient-to-b from-sky-300 via-emerald-300 to-lime-400 relative overflow-x-hidden pb-12">
       {/* Sticky Candy-style Top HUD */}
-      <div className="sticky top-0 z-30 px-4 pt-3 pb-2 bg-gradient-to-b from-sky-400/95 via-sky-400/80 to-transparent backdrop-blur-sm">
-        <div className="max-w-md mx-auto flex items-center justify-between gap-2">
+      <div className="sticky top-0 z-30 px-3 pt-2.5 pb-2 bg-gradient-to-b from-sky-400/95 via-sky-400/80 to-transparent backdrop-blur-sm">
+        <div className="max-w-sm mx-auto flex items-center justify-between gap-2">
           <Link
             href="/"
-            className="w-11 h-11 rounded-2xl bg-white/90 hover:bg-white shadow-md border-2 border-white flex items-center justify-center text-gray-800 text-xl font-black active:scale-95 transition-transform"
+            className="w-10 h-10 rounded-2xl bg-white/90 hover:bg-white shadow-md border-2 border-white flex items-center justify-center text-gray-800 text-lg font-black active:scale-95 transition-transform"
             aria-label="Home"
           >
             ←
           </Link>
 
-          <div className="flex items-center gap-2 bg-white/95 border-2 border-amber-200 rounded-full px-4 py-1.5 shadow-md">
-            <span className="text-lg">⭐</span>
+          <div className="flex items-center gap-1.5 bg-white/95 border-2 border-amber-200 rounded-full px-3.5 py-1 shadow-md">
+            <span className="text-base">⭐</span>
             <span className="text-sm font-black text-gray-800">
               {completedSet.size} / {levels.length}
             </span>
-            <span className="text-xs font-bold text-amber-600">Levels</span>
+            <span className="text-[11px] font-bold text-amber-600">Levels</span>
           </div>
 
           <button
             type="button"
             onClick={() => onSelectLevel(progress.currentLevel)}
-            className="px-4 py-2 rounded-2xl bg-gradient-to-b from-orange-400 to-rose-500 text-white font-black text-xs shadow-[0_4px_0_#be123c] active:translate-y-0.5 transition-transform border border-orange-200"
+            className="px-3.5 py-2 rounded-2xl bg-gradient-to-b from-orange-400 to-rose-500 text-white font-black text-xs shadow-[0_3px_0_#be123c] active:translate-y-0.5 transition-transform border border-orange-200"
           >
             ▶ L{progress.currentLevel}
           </button>
@@ -123,18 +123,18 @@ function Kanji1SagaMap({
       </div>
 
       {/* Scenic Winding Map Container */}
-      <div className="relative max-w-md mx-auto px-2 pt-2">
+      <div className="relative max-w-sm mx-auto px-2 pt-10">
         {/* Decorative floating clouds & nature props */}
         <div className="pointer-events-none select-none absolute inset-0 overflow-hidden">
-          <div className="absolute top-6 left-6 text-5xl opacity-80">☁️</div>
-          <div className="absolute top-20 right-4 text-4xl opacity-75">☁️</div>
-          <div className="absolute top-44 left-4 text-3xl opacity-80">🌈</div>
-          <div className="absolute top-[330px] right-6 text-4xl opacity-80">🏔️</div>
-          <div className="absolute top-[480px] left-5 text-4xl opacity-80">🌸</div>
-          <div className="absolute top-[610px] right-5 text-4xl opacity-85">🌲</div>
-          <div className="absolute top-[780px] left-6 text-4xl opacity-85">🌻</div>
-          <div className="absolute top-[910px] right-6 text-4xl opacity-85">🏡</div>
-          <div className="absolute bottom-10 left-8 text-4xl opacity-85">🌳</div>
+          <div className="absolute top-3 left-4 text-3xl opacity-80">☁️</div>
+          <div className="absolute top-12 right-3 text-3xl opacity-75">☁️</div>
+          <div className="absolute top-28 left-3 text-2xl opacity-80">🌈</div>
+          <div className="absolute top-[220px] right-4 text-3xl opacity-80">🏔️</div>
+          <div className="absolute top-[330px] left-4 text-3xl opacity-80">🌸</div>
+          <div className="absolute top-[430px] right-4 text-3xl opacity-85">🌲</div>
+          <div className="absolute top-[540px] left-4 text-3xl opacity-85">🌻</div>
+          <div className="absolute top-[630px] right-4 text-3xl opacity-85">🏡</div>
+          <div className="absolute bottom-6 left-6 text-3xl opacity-85">🌳</div>
         </div>
 
         {/* SVG Path + Interactive Level Nodes */}
@@ -152,25 +152,25 @@ function Kanji1SagaMap({
               d={WINDING_PATH_D}
               fill="none"
               stroke="rgba(15, 23, 42, 0.16)"
-              strokeWidth="26"
+              strokeWidth="22"
               strokeLinecap="round"
-              transform="translate(0, 6)"
+              transform="translate(0, 5)"
             />
             {/* Cream candy road base */}
             <path
               d={WINDING_PATH_D}
               fill="none"
               stroke="#fef9c3"
-              strokeWidth="24"
+              strokeWidth="20"
               strokeLinecap="round"
             />
-            {/* Dashed green/mint candy stripes */}
+            {/* Dashed white candy stripes */}
             <path
               d={WINDING_PATH_D}
               fill="none"
               stroke="#ffffff"
-              strokeWidth="14"
-              strokeDasharray="12 14"
+              strokeWidth="11"
+              strokeDasharray="10 12"
               strokeLinecap="round"
             />
           </svg>
@@ -183,7 +183,9 @@ function Kanji1SagaMap({
             return (
               <div
                 key={lvl.level}
-                className="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center z-10"
+                className={`absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center ${
+                  isCurrent ? "z-20" : "z-10"
+                }`}
                 style={{
                   left: `${(pos.x / MAP_W) * 100}%`,
                   top: `${(pos.y / MAP_H) * 100}%`,
@@ -191,8 +193,8 @@ function Kanji1SagaMap({
               >
                 {/* Bouncing player marker on Current Level */}
                 {isCurrent && (
-                  <div className="mb-1 flex flex-col items-center animate-bounce">
-                    <span className="px-2.5 py-0.5 rounded-full bg-yellow-300 text-amber-950 text-[10px] font-black shadow border border-white">
+                  <div className="absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap animate-bounce z-30">
+                    <span className="px-2 py-0.5 rounded-full bg-yellow-300 text-amber-950 text-[10px] font-black shadow-md border border-white">
                       🐻 ЭНД БАЙНА
                     </span>
                   </div>
@@ -203,29 +205,29 @@ function Kanji1SagaMap({
                   ref={isCurrent ? currentNodeRef : undefined}
                   type="button"
                   onClick={() => onSelectLevel(lvl.level)}
-                  className={`relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-b ${pos.color} border-4 ${
-                    isCurrent ? "border-yellow-200 ring-4 ring-yellow-300/80 scale-110" : pos.ring
-                  } shadow-[0_7px_0_rgba(0,0,0,0.25)] hover:scale-110 active:translate-y-1 transition-all flex flex-col items-center justify-center text-white`}
+                  className={`relative w-[54px] h-[54px] sm:w-16 sm:h-16 rounded-full bg-gradient-to-b ${pos.color} border-[3px] ${
+                    isCurrent ? "border-yellow-200 ring-4 ring-yellow-300/85 scale-110" : pos.ring
+                  } shadow-[0_5px_0_rgba(0,0,0,0.24)] hover:scale-110 active:translate-y-1 transition-all flex flex-col items-center justify-center text-white`}
                 >
                   {/* Gloss highlight */}
-                  <span className="pointer-events-none absolute top-1.5 left-3 right-3 h-3 rounded-full bg-white/35" />
-                  <span className="text-lg sm:text-xl leading-none">{lvl.icon}</span>
-                  <span className="text-lg sm:text-xl font-black leading-none drop-shadow">
+                  <span className="pointer-events-none absolute top-1 left-2.5 right-2.5 h-2.5 rounded-full bg-white/35" />
+                  <span className="text-sm sm:text-base leading-none">{lvl.icon}</span>
+                  <span className="text-base sm:text-lg font-black leading-none drop-shadow">
                     {lvl.level}
                   </span>
                 </button>
 
                 {/* Stars row */}
-                <div className="flex items-center gap-0.5 mt-1 text-xs drop-shadow">
+                <div className="flex items-center gap-0.5 mt-0.5 text-[10px] drop-shadow">
                   <span className={isDone ? "opacity-100" : "opacity-30 grayscale"}>⭐</span>
-                  <span className={isDone ? "opacity-100 -mt-1 text-sm" : "opacity-30 grayscale -mt-1 text-sm"}>
+                  <span className={isDone ? "opacity-100 -mt-0.5 text-xs" : "opacity-30 grayscale -mt-0.5 text-xs"}>
                     ⭐
                   </span>
                   <span className={isDone ? "opacity-100" : "opacity-30 grayscale"}>⭐</span>
                 </div>
 
-                {/* Title Pill */}
-                <div className="mt-0.5 px-2.5 py-0.5 rounded-full bg-white/90 shadow-sm border border-white text-[11px] font-black text-gray-800 whitespace-nowrap">
+                {/* Compact Title Pill */}
+                <div className="px-2 py-0.5 rounded-full bg-white/92 shadow-sm border border-white text-[10px] font-black text-gray-800 whitespace-nowrap leading-tight">
                   {lvl.titleMongolian}
                 </div>
               </div>

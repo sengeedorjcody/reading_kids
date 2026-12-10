@@ -38,6 +38,7 @@ export const SECTION_CATALOG: SectionMeta[] = [
   { href: "/clock",      icon: "🕐", label: "Clock",       color: "#6366f1", bg: "from-indigo-400 to-violet-500" },
   { href: "/math",       icon: "🧮", label: "Math",        color: "#14b8a6", bg: "from-teal-400 to-cyan-500" },
   // Row 4 — themes & library
+  { href: "/library",    icon: "📚", label: "Library",     keywords: ["library", "номын сан", "ном", "えほん", "わたし", "book"], color: "#f59e0b", bg: "from-amber-500 to-rose-500" },
   { href: "/themes",     icon: "🗂️", label: "Themes",      color: "#f97316", bg: "from-orange-400 to-red-400" },
   { href: "/bella-reading", icon: "🌸", label: "Bella Reading", keywords: ["bella", "reading", "унших", "текст", "асуулт"], color: "#ec4899", bg: "from-pink-500 to-rose-500" },
   { href: "/books",      icon: "📖", label: "Books",       color: "#0ea5e9", bg: "from-sky-400 to-blue-500" },
