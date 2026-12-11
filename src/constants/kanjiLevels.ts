@@ -204,6 +204,42 @@ export const KANJI_LEVELS: KanjiLevel[] = [
       { kanji: "白", kunyomi: "しろ・い", onyomi: "ハク", romaji: "shiro", english: "white", mongolian: "Цагаан", strokes: 5, emoji: "🐇", example: "白い うさぎが ぴょんぴょん。", exampleReading: "Shiroi usagi ga pyonpyon.", compounds: ["白くま (しろくま)", "白鳥 (はくちょう)"] },
     ],
   },
+  {
+    level: 11,
+    title: "Visual Fun ①",
+    titleMongolian: "Дүрс ба Хөгжим",
+    titleJapanese: "かたち ①",
+    icon: "✨",
+    gradient: "from-teal-500 to-cyan-500",
+    items: [
+      { kanji: "磨", kunyomi: "みが・く", onyomi: "マ", romaji: "migaku", english: "to brush / polish", mongolian: "Сойздох / өнгөлөх", strokes: 16, emoji: "🪥", example: "はを ぴかぴかに 磨きます。", exampleReading: "Ha wo pikapika ni migakimasu.", compounds: ["は磨き (はみがき)"] },
+      { kanji: "終", kunyomi: "お・わる", onyomi: "シュウ", romaji: "owaru / owatte", english: "to finish / over", mongolian: "Дуусах", strokes: 11, emoji: "🏁", example: "ゲームが 終わりました！", exampleReading: "Geemu ga owarimashita!", compounds: ["終わる (おわる)", "最後 (さいご)"] },
+      { kanji: "傘", kunyomi: "かさ", onyomi: "サン", romaji: "kasa", english: "umbrella", mongolian: "Шүхэр", strokes: 12, emoji: "☂️", example: "あめの ひに 傘を さします。", exampleReading: "Ame no hi ni kasa wo sashimasu.", compounds: ["雨がさ (あまがさ)"] },
+      { kanji: "門", kunyomi: "かど", onyomi: "モン", romaji: "mon", english: "gate", mongolian: "Хаалга", strokes: 8, emoji: "⛩️", example: "がっこうの 門を はいります。", exampleReading: "Gakkou no mon wo hairimasu.", compounds: ["校門 (こうもん)", "正門 (せいもん)"] },
+      { kanji: "明", kunyomi: "あか・るい", onyomi: "メイ", romaji: "akarui", english: "bright", mongolian: "Гэрэлтэй / тод", strokes: 8, emoji: "🌞", example: "あかるい へやで ほんを よむ。", exampleReading: "Akarui heya de hon wo yomu.", compounds: ["明るい (あかるい)", "明日 (あした)"] },
+      { kanji: "好", kunyomi: "す・き", onyomi: "コウ", romaji: "suki", english: "to like / love", mongolian: "Дуртай / хайртай", strokes: 6, emoji: "💖", example: "いちごが 大好きです！", exampleReading: "Ichigo ga daisuki desu!", compounds: ["大好き (だいすき)", "好き (すき)"] },
+      { kanji: "笑", kunyomi: "わら・う", onyomi: "ショウ", romaji: "warau", english: "to laugh / smile", mongolian: "Инээх", strokes: 10, emoji: "😄", example: "みんなで ニコニコ 笑います。", exampleReading: "Minna de nikoniko waraimasu.", compounds: ["笑顔 (えがお)", "笑う (わらう)"] },
+      { kanji: "楽", kunyomi: "たの・しい", onyomi: "ガク / ラク", romaji: "tanoshii / gaku", english: "fun / music", mongolian: "Хөгжилтэй / хөгжим", strokes: 13, emoji: "🎶", example: "おん楽は とても 楽しいね！", exampleReading: "Ongaku wa totemo tanoshii ne!", compounds: ["音楽 (おんがく)", "楽しい (たのしい)"] },
+    ],
+  },
+  {
+    level: 12,
+    title: "Visual Fun ②",
+    titleMongolian: "Байгаль ба Амьтан",
+    titleJapanese: "かたち ②",
+    icon: "🌟",
+    gradient: "from-purple-500 to-indigo-600",
+    items: [
+      { kanji: "電", kunyomi: "いなずま", onyomi: "デン", romaji: "denki / den", english: "electricity", mongolian: "Цахилгаан", strokes: 13, emoji: "⚡", example: "電きを つけて あかるくしよう。", exampleReading: "Denki wo tsukete akaruku shiyou.", compounds: ["電気 (でんき)", "電車 (でんしゃ)"] },
+      { kanji: "魚", kunyomi: "さかな / うお", onyomi: "ギョ", romaji: "sakana", english: "fish", mongolian: "Загас", strokes: 11, emoji: "🐟", example: "うみで 魚が およいでいる。", exampleReading: "Umi de sakana ga oyoide iru.", compounds: ["金魚 (きんぎょ)", "魚つり (さかなつり)"] },
+      { kanji: "鳥", kunyomi: "とり", onyomi: "チョウ", romaji: "tori", english: "bird", mongolian: "Шувуу", strokes: 11, emoji: "🐦", example: "あおい 鳥が そらを とぶ。", exampleReading: "Aoi tori ga sora wo tobu.", compounds: ["小鳥 (ことり)", "白鳥 (はくちょう)"] },
+      { kanji: "星", kunyomi: "ほし", onyomi: "セイ", romaji: "hoshi", english: "star", mongolian: "Од", strokes: 9, emoji: "⭐", example: "よぞらに 星が きらきら ひかる。", exampleReading: "Yozora ni hoshi ga kirakira hikaru.", compounds: ["星空 (ほしぞら)", "流れ星 (ながれぼし)"] },
+      { kanji: "雪", kunyomi: "ゆき", onyomi: "セツ", romaji: "yuki", english: "snow", mongolian: "Цас", strokes: 11, emoji: "❄️", example: "しろい 雪で 雪だるまを つくろう！", exampleReading: "Shiroi yuki de yukidaruma wo tsukurou!", compounds: ["雪だるま (ゆきだるま)", "大雪 (おおゆき)"] },
+      { kanji: "海", kunyomi: "うみ", onyomi: "カイ", romaji: "umi", english: "sea / ocean", mongolian: "Далай", strokes: 9, emoji: "🌊", example: "なつに 海で およぎます。", exampleReading: "Natsu ni umi de oyogimasu.", compounds: ["海水 (かいすい)", "海べ (うみべ)"] },
+      { kanji: "食", kunyomi: "た・べる", onyomi: "ショク", romaji: "taberu / shoku", english: "to eat / food", mongolian: "Идэх / хоол", strokes: 9, emoji: "🍽️", example: "おいしい ごはんを 食べよう！", exampleReading: "Oishii gohan wo tabeyou!", compounds: ["食べる (たべる)", "食べ物 (たべもの)"] },
+      { kanji: "歩", kunyomi: "ある・く", onyomi: "ホ", romaji: "aruku", english: "to walk", mongolian: "Алхах", strokes: 8, emoji: "🚶", example: "こうえんを たのしく 歩きます。", exampleReading: "Kouen wo tanoshiku arukimasu.", compounds: ["歩く (あるく)", "散歩 (さんぽ)"] },
+    ],
+  },
 ];
 
 export function getKanjiLevel(levelNum: number): KanjiLevel | undefined {
