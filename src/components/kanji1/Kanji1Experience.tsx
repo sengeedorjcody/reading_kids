@@ -40,22 +40,23 @@ function speechText(kunyomi: string): string {
 }
 
 // ── 1. CANDY CRUSH-STYLE WINDING LEVEL MAP ────────────────────────────────────
-// Compact coordinates in a 340 x 900 virtual canvas, Level 1 at bottom -> Level 12 at top
+// Compact coordinates in a 340 x 970 virtual canvas, Level 1 at bottom -> Level 13 at top
 const MAP_W = 340;
-const MAP_H = 900;
+const MAP_H = 970;
 const NODE_POSITIONS: Array<{ x: number; y: number; color: string; ring: string }> = [
-  { x: 170, y: 840, color: "from-orange-400 to-rose-500", ring: "border-orange-200" },   // L1
-  { x: 255, y: 768, color: "from-amber-400 to-orange-500", ring: "border-amber-200" },   // L2
-  { x: 95,  y: 698, color: "from-emerald-400 to-teal-500", ring: "border-emerald-200" }, // L3
-  { x: 245, y: 628, color: "from-green-400 to-emerald-600", ring: "border-green-200" },  // L4
-  { x: 90,  y: 556, color: "from-sky-400 to-blue-500", ring: "border-sky-200" },         // L5
-  { x: 250, y: 484, color: "from-pink-400 to-rose-500", ring: "border-pink-200" },       // L6
-  { x: 95,  y: 412, color: "from-violet-400 to-purple-600", ring: "border-violet-200" }, // L7
-  { x: 245, y: 340, color: "from-indigo-400 to-blue-600", ring: "border-indigo-200" },   // L8
-  { x: 100, y: 268, color: "from-fuchsia-400 to-pink-600", ring: "border-fuchsia-200" }, // L9
-  { x: 245, y: 196, color: "from-red-500 to-amber-500", ring: "border-yellow-200" },     // L10
-  { x: 100, y: 126, color: "from-teal-400 to-cyan-500", ring: "border-teal-200" },       // L11
-  { x: 185, y: 56,  color: "from-purple-500 to-indigo-600", ring: "border-purple-200" }, // L12
+  { x: 170, y: 910, color: "from-orange-400 to-rose-500", ring: "border-orange-200" },   // L1
+  { x: 255, y: 838, color: "from-amber-400 to-orange-500", ring: "border-amber-200" },   // L2
+  { x: 95,  y: 768, color: "from-emerald-400 to-teal-500", ring: "border-emerald-200" }, // L3
+  { x: 245, y: 698, color: "from-green-400 to-emerald-600", ring: "border-green-200" },  // L4
+  { x: 90,  y: 626, color: "from-sky-400 to-blue-500", ring: "border-sky-200" },         // L5
+  { x: 250, y: 554, color: "from-pink-400 to-rose-500", ring: "border-pink-200" },       // L6
+  { x: 95,  y: 482, color: "from-violet-400 to-purple-600", ring: "border-violet-200" }, // L7
+  { x: 245, y: 410, color: "from-indigo-400 to-blue-600", ring: "border-indigo-200" },   // L8
+  { x: 100, y: 338, color: "from-fuchsia-400 to-pink-600", ring: "border-fuchsia-200" }, // L9
+  { x: 245, y: 266, color: "from-red-500 to-amber-500", ring: "border-yellow-200" },     // L10
+  { x: 100, y: 196, color: "from-teal-400 to-cyan-500", ring: "border-teal-200" },       // L11
+  { x: 245, y: 126, color: "from-purple-500 to-indigo-600", ring: "border-purple-200" }, // L12
+  { x: 165, y: 56,  color: "from-amber-500 to-pink-500", ring: "border-amber-200" },     // L13
 ];
 
 function buildSmoothPath(pts: Array<{ x: number; y: number }>): string {

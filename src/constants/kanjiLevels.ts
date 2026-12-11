@@ -240,6 +240,24 @@ export const KANJI_LEVELS: KanjiLevel[] = [
       { kanji: "歩", kunyomi: "ある・く", onyomi: "ホ", romaji: "aruku", english: "to walk", mongolian: "Алхах", strokes: 8, emoji: "🚶", example: "こうえんを たのしく 歩きます。", exampleReading: "Kouen wo tanoshiku arukimasu.", compounds: ["歩く (あるく)", "散歩 (さんぽ)"] },
     ],
   },
+  {
+    level: 13,
+    title: "Wordplay Fun",
+    titleMongolian: "Англи хошигнол",
+    titleJapanese: "ことばあそび",
+    icon: "🎭",
+    gradient: "from-amber-500 to-pink-500",
+    items: [
+      { kanji: "買", kunyomi: "か・う", onyomi: "バイ", romaji: "kau", english: "to buy (COW!)", mongolian: "Худалдаж авах", strokes: 12, emoji: "🐮", example: "りんごを 買いました。", exampleReading: "Ringo wo kaimashita.", compounds: ["買い物 (かいもの)", "買う (かう)"] },
+      { kanji: "飲", kunyomi: "の・む", onyomi: "イン", romaji: "nomu", english: "to drink (NOM-NOM!)", mongolian: "Уух", strokes: 12, emoji: "🧃", example: "つめたい ジュースを 飲みます。", exampleReading: "Tsumetai juusu wo nomimasu.", compounds: ["飲み物 (のみもの)", "飲む (のむ)"] },
+      { kanji: "夏", kunyomi: "なつ", onyomi: "カ", romaji: "natsu", english: "summer (NUTS!)", mongolian: "Зун", strokes: 10, emoji: "🥥", example: "夏やすみに うみへ いこう！", exampleReading: "Natsuyasumi ni umi e ikou!", compounds: ["夏休み (なつやすみ)", "真夏 (まなつ)"] },
+      { kanji: "冬", kunyomi: "ふゆ", onyomi: "トウ", romaji: "fuyu", english: "winter (PHEW!)", mongolian: "Өвөл", strokes: 5, emoji: "🐧", example: "冬は ゆきが ふります。", exampleReading: "Fuyu wa yuki ga furimasu.", compounds: ["冬休み (ふゆやすみ)", "真冬 (まふゆ)"] },
+      { kanji: "猫", kunyomi: "ねこ", onyomi: "ビョウ", romaji: "neko", english: "cat (NECK bell!)", mongolian: "Муур", strokes: 11, emoji: "🐱", example: "かわいい 猫が ねています。", exampleReading: "Kawaii neko ga nete imasu.", compounds: ["子猫 (こねこ)", "黒猫 (くろねこ)"] },
+      { kanji: "春", kunyomi: "はる", onyomi: "シュン", romaji: "haru", english: "spring (HELLO!)", mongolian: "Хавар", strokes: 9, emoji: "🌷", example: "春に さくらが さきます。", exampleReading: "Haru ni sakura ga sakimasu.", compounds: ["春休み (はるやすみ)", "春風 (はるかぜ)"] },
+      { kanji: "走", kunyomi: "はし・る", onyomi: "ソウ", romaji: "hashiru", english: "to run (HURRY!)", mongolian: "Гүйх", strokes: 7, emoji: "🏃", example: "こうえんを 元気に 走ります！", exampleReading: "Kouen wo genki ni hashirimasu!", compounds: ["走る (はしる)", "競争 (きょうそう)"] },
+      { kanji: "道", kunyomi: "みち", onyomi: "ドウ", romaji: "michi", english: "road / path (MEET!)", mongolian: "Зам", strokes: 12, emoji: "🛣️", example: "まっすぐな 道を あるこう。", exampleReading: "Massugu na michi wo arukou.", compounds: ["近道 (ちかみち)", "歩道 (ほどう)"] },
+    ],
+  },
 ];
 
 export function getKanjiLevel(levelNum: number): KanjiLevel | undefined {
