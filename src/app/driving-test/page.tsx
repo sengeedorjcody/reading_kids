@@ -30,6 +30,7 @@ function itemBadge(it: { id: number; num: number }): string {
 // How likely a topic is to matter for the 外免切替 test: 1 = core, 2 = useful, 3 = low.
 function itemPriority(id: number): 1 | 2 | 3 {
   if (id === 203) return 3; // motorcycles
+  if (id >= 500 && id < 600) return 2; // additional PDF practice sets
   if (id >= 104 && id <= 117) return 2; // stage-2 driving-school topics
   if (id >= 301 && id <= 303) return 2; // 仮免 mock (easier, overlaps items 1–14)
   return 1; // items 1–14, 201/202, 本免 mock
