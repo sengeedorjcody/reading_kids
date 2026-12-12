@@ -201,23 +201,61 @@ export default function DrivingTestPage() {
     setIdx(idx + 1);
   }
 
+  const wheelLockRef = useRef(0);
+
   useEffect(() => {
     if (screen !== "quiz" || quitOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
-      if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "PageDown") {
+      const k = e.key;
+      const kc = e.keyCode;
+      if (
+        k === "ArrowRight" || k === "Right" || k === "ArrowDown" || k === "Down" ||
+        k === "PageDown" || k === "ChannelDown" || k === "MediaTrackNext" ||
+        kc === 39 || kc === 40 || kc === 34
+      ) {
         e.preventDefault();
         goNext();
-      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp") {
+      } else if (
+        k === "ArrowLeft" || k === "Left" || k === "ArrowUp" || k === "Up" ||
+        k === "PageUp" || k === "ChannelUp" || k === "MediaTrackPrevious" ||
+        kc === 37 || kc === 38 || kc === 33
+      ) {
         e.preventDefault();
         goPrev();
-      } else if ((e.key === "Enter" || e.key === " ") && showFeedback) {
+      } else if ((k === "Enter" || k === " ") && showFeedback) {
         e.preventDefault();
         goNext();
       }
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) < 20 || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+      // Don't hijack scroll if pointer is inside an inner scrollable container that can still scroll
+      let el = e.target as HTMLElement | null;
+      while (el && el !== document.body) {
+        if (el.scrollHeight > el.clientHeight + 2) {
+          const style = window.getComputedStyle(el);
+          if (style.overflowY === "auto" || style.overflowY === "scroll") {
+            const atTop = el.scrollTop <= 0;
+            const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 2;
+            if ((e.deltaY > 0 && !atBottom) || (e.deltaY < 0 && !atTop)) return;
+          }
+        }
+        el = el.parentElement;
+      }
+      const now = Date.now();
+      if (now - wheelLockRef.current < 350) return;
+      wheelLockRef.current = now;
+      e.preventDefault();
+      if (e.deltaY > 0) goNext();
+      else goPrev();
+    };
+    window.addEventListener("keydown", onKey, { capture: true });
+    window.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      window.removeEventListener("keydown", onKey, { capture: true });
+      window.removeEventListener("wheel", onWheel);
+    };
   });
 
   const touchStart = useRef<{ x: number; y: number } | null>(null);
