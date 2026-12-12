@@ -124,11 +124,17 @@ export default function HazardPage() {
   }
 
   useEffect(() => {
-    if (screen !== "quiz") return;
+    if (screen !== "quiz" || quitOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowRight") next();
-      else if (e.key === "ArrowLeft") prev();
-      else if (e.key === "Enter") {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "PageDown") {
+        e.preventDefault();
+        next();
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp") {
+        e.preventDefault();
+        prev();
+      } else if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
         if (checked) next();
         else check();
       }
@@ -228,7 +234,7 @@ export default function HazardPage() {
   const ready = picks.every((p) => p !== undefined);
 
   return (
-    <div className="min-h-screen flex flex-col px-4 py-4 max-w-xl mx-auto text-white">
+    <div className="min-h-screen lg:h-[100dvh] lg:overflow-hidden flex flex-col px-4 py-4 lg:px-6 lg:py-4 max-w-xl lg:max-w-6xl mx-auto text-white">
       <div ref={topRef} />
       {quitOpen && (
         <QuitDialog
@@ -245,7 +251,7 @@ export default function HazardPage() {
           }}
         />
       )}
-      <div className="flex items-center justify-between mb-2">
+      <div className="flex items-center justify-between mb-2 shrink-0">
         <button
           onClick={() => {
             stop();
@@ -268,128 +274,171 @@ export default function HazardPage() {
           ))}
         </div>
       </div>
-      <div className="h-1.5 rounded-full bg-white/10 mb-4 overflow-hidden">
+      <div className="h-1.5 rounded-full bg-white/10 mb-3 overflow-hidden shrink-0">
         <div
           className="h-full bg-gradient-to-r from-orange-400 to-rose-500 transition-all"
           style={{ width: `${((idx + (checked ? 1 : 0)) / questions.length) * 100}%` }}
         />
       </div>
 
-      <div className="mb-3 flex gap-2">
-        <button
-          onClick={prev}
-          disabled={idx === 0}
-          aria-label="Өмнөх асуулт"
-          className="font-mn rounded-2xl px-5 py-3 font-black bg-white/10 disabled:opacity-30 active:scale-95 transition-transform"
-        >
-          ← Өмнөх
-        </button>
-        <button
-          onClick={next}
-          className={`font-mn flex-1 rounded-2xl py-3 font-black active:scale-95 transition-transform ${checked || idx + 1 >= questions.length ? "bg-gradient-to-r from-orange-500 to-rose-500" : "bg-white/10"}`}
-        >
-          {idx + 1 >= questions.length ? "Дүн харах" : "Дараагийн →"}
-        </button>
-      </div>
-
-      <div className="rounded-3xl bg-white text-slate-800 p-5 shadow-xl">
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-black text-slate-400">危険予測 · {q.no}問</span>
-          <button
-            onClick={() => speak(q.ja)}
-            aria-label="Унших"
-            className="w-9 h-9 rounded-full bg-slate-100 active:scale-90 transition-transform"
-          >
-            🔊
-          </button>
-        </div>
-        {img && <QuestionImage src={img} />}
-        {showJa && <p className="text-lg font-bold leading-relaxed">{q.ja}</p>}
-        {showRomaji && q.romaji && <p className="text-sm text-sky-700 mt-2 leading-relaxed font-medium">{q.romaji}</p>}
-        {showMn && <p className="font-mn text-sm text-slate-500 mt-2 leading-relaxed">{q.mn}</p>}
-        {showEn && <p className="text-sm text-slate-400 mt-1 leading-relaxed">{q.en}</p>}
-      </div>
-
-      <div className="grid gap-3 mt-4">
-        {q.statements.map((s, i) => {
-          const p = picks[i];
-          const right = checked && p === s.answer;
-          const wrong = checked && p !== s.answer;
-          return (
-            <div
-              key={i}
-              className={`rounded-2xl p-4 ${right ? "bg-green-500/20 ring-2 ring-green-400" : wrong ? "bg-red-500/20 ring-2 ring-red-400" : "bg-white/10"}`}
+      <div className="flex-1 min-h-0 flex flex-col lg:grid lg:grid-cols-12 lg:gap-5">
+        {/* Left column on large screens: scene card + explanation */}
+        <div className="flex flex-col lg:col-span-6 lg:min-h-0">
+          <div className="mb-3 flex gap-2 shrink-0 lg:hidden">
+            <button
+              onClick={prev}
+              disabled={idx === 0}
+              aria-label="Өмнөх асуулт"
+              className="font-mn rounded-2xl px-5 py-3 font-black bg-white/10 disabled:opacity-30 active:scale-95 transition-transform"
             >
-              <div className="flex gap-2">
-                <span className="font-black text-lg leading-snug">{MARKS[i]}</span>
-                <div className="flex-1 text-sm leading-relaxed">
-                  {showJa && <p className="font-bold">{s.ja}</p>}
-                  {showRomaji && s.romaji && <p className="text-sky-200 mt-1">{s.romaji}</p>}
-                  {showMn && <p className="font-mn text-white/70 mt-1">{s.mn}</p>}
-                  {showEn && <p className="text-white/50 mt-1">{s.en}</p>}
-                </div>
-              </div>
-              <div className="grid grid-cols-2 gap-2 mt-3">
-                {([true, false] as const).map((v) => {
-                  const picked = p === v;
-                  let cls = picked ? "bg-sky-500 text-white" : "bg-white text-slate-800";
-                  if (checked) {
-                    if (v === s.answer) cls = "bg-green-500 text-white";
-                    else if (picked) cls = "bg-red-500 text-white";
-                    else cls = "bg-white/20 text-white/40";
-                  }
-                  return (
-                    <button
-                      key={String(v)}
-                      onClick={() => pick(i, v)}
-                      disabled={checked}
-                      className={`rounded-xl py-2 font-black text-lg active:scale-95 transition-all ${cls}`}
-                    >
-                      <span className="block leading-tight">{v ? "正 ○" : "誤 ×"}</span>
-                      <span className="block text-xs font-bold opacity-70">{v ? "True" : "False"}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      {checked && (
-        <div className="mt-4 rounded-2xl bg-white/10 p-4">
-          <div className={`font-black mb-1 ${ok ? "text-green-300" : "text-red-300"}`}>
-            {ok ? "✅ Бүгд зөв!" : "❌ Алдаа байна — ногоон нь зөв хариулт"}
+              ← Өмнөх
+            </button>
+            <button
+              onClick={next}
+              className={`font-mn flex-1 rounded-2xl py-3 font-black active:scale-95 transition-transform ${checked || idx + 1 >= questions.length ? "bg-gradient-to-r from-orange-500 to-rose-500" : "bg-white/10"}`}
+            >
+              {idx + 1 >= questions.length ? "Дүн харах" : "Дараагийн →"}
+            </button>
           </div>
-          {q.explainJa ? (
-            <p className="text-sm leading-relaxed">
-              {showJa && q.explainJa}
-              {showRomaji && q.explainRomaji && <span className="block text-sky-200 mt-1">{q.explainRomaji}</span>}
-              {showMn && q.explainMn && <span className="font-mn block text-white/60 mt-1">{q.explainMn}</span>}
-              {showEn && q.explainEn && <span className="block text-white/50 mt-1">{q.explainEn}</span>}
-            </p>
-          ) : (
-            <p className="text-sm text-white/50">Энэ асуултад тусгай тайлбар байхгүй.</p>
+
+          <div className="rounded-3xl bg-white text-slate-800 p-5 lg:p-4 shadow-xl lg:overflow-y-auto lg:min-h-0">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-xs font-black text-slate-400">危険予測 · {q.no}問</span>
+              <button
+                onClick={() => speak(q.ja)}
+                aria-label="Унших"
+                className="w-9 h-9 rounded-full bg-slate-100 active:scale-90 transition-transform"
+              >
+                🔊
+              </button>
+            </div>
+            {img && <QuestionImage src={img} />}
+            {showJa && <p className="text-lg lg:text-base font-bold leading-relaxed">{q.ja}</p>}
+            {showRomaji && q.romaji && <p className="text-sm lg:text-xs text-sky-700 mt-2 lg:mt-1 leading-relaxed font-medium">{q.romaji}</p>}
+            {showMn && <p className="font-mn text-sm text-slate-500 mt-2 lg:mt-1 leading-relaxed">{q.mn}</p>}
+            {showEn && <p className="text-sm lg:text-xs text-slate-400 mt-1 leading-relaxed">{q.en}</p>}
+          </div>
+
+          {checked && (
+            <div className="hidden lg:block mt-3 rounded-2xl bg-white/10 p-3 lg:overflow-y-auto lg:min-h-0">
+              <div className={`font-black text-sm mb-1 ${ok ? "text-green-300" : "text-red-300"}`}>
+                {ok ? "✅ Бүгд зөв!" : "❌ Алдаа байна — ногоон нь зөв хариулт"}
+              </div>
+              {q.explainJa ? (
+                <p className="text-xs leading-relaxed">
+                  {showJa && q.explainJa}
+                  {showRomaji && q.explainRomaji && <span className="block text-sky-200 mt-1">{q.explainRomaji}</span>}
+                  {showMn && q.explainMn && <span className="font-mn block text-white/60 mt-1">{q.explainMn}</span>}
+                  {showEn && q.explainEn && <span className="block text-white/50 mt-1">{q.explainEn}</span>}
+                </p>
+              ) : (
+                <p className="text-xs text-white/50">Энэ асуултад тусгай тайлбар байхгүй.</p>
+              )}
+            </div>
           )}
         </div>
-      )}
 
-      {!checked ? (
-        <button
-          onClick={check}
-          disabled={!ready}
-          className="mt-4 rounded-2xl py-3.5 font-black bg-gradient-to-r from-orange-500 to-rose-500 disabled:opacity-40 active:scale-95 transition-transform"
-        >
-          {ready ? "Шалгах" : "3 дүгнэлтийг бүгдийг сонгоно уу"}
-        </button>
-      ) : (
-        <button
-          onClick={next}
-          className="mt-4 rounded-2xl py-3.5 font-black bg-gradient-to-r from-orange-500 to-rose-500 active:scale-95 transition-transform"
-        >
-          {idx + 1 >= questions.length ? "Дүн харах" : "Дараагийн →"}
-        </button>
-      )}
+        {/* Right column on large screens: prev/next + 3 statements + check/next */}
+        <div className="flex flex-col lg:col-span-6 lg:min-h-0">
+          <div className="hidden lg:flex mb-2.5 gap-2 shrink-0">
+            <button
+              onClick={prev}
+              disabled={idx === 0}
+              aria-label="Өмнөх асуулт"
+              className="font-mn rounded-2xl px-5 py-2.5 font-black bg-white/10 disabled:opacity-30 active:scale-95 transition-transform"
+            >
+              ← Өмнөх
+            </button>
+            <button
+              onClick={next}
+              className={`font-mn flex-1 rounded-2xl py-2.5 font-black active:scale-95 transition-transform ${checked || idx + 1 >= questions.length ? "bg-gradient-to-r from-orange-500 to-rose-500" : "bg-white/10"}`}
+            >
+              {idx + 1 >= questions.length ? "Дүн харах" : "Дараагийн →"}
+            </button>
+          </div>
+
+          <div className="grid gap-3 lg:gap-2 mt-4 lg:mt-0 lg:flex-1 lg:min-h-0 lg:overflow-y-auto">
+            {q.statements.map((s, i) => {
+              const p = picks[i];
+              const right = checked && p === s.answer;
+              const wrong = checked && p !== s.answer;
+              return (
+                <div
+                  key={i}
+                  className={`rounded-2xl p-4 lg:p-3 ${right ? "bg-green-500/20 ring-2 ring-green-400" : wrong ? "bg-red-500/20 ring-2 ring-red-400" : "bg-white/10"}`}
+                >
+                  <div className="flex gap-2">
+                    <span className="font-black text-lg lg:text-base leading-snug">{MARKS[i]}</span>
+                    <div className="flex-1 text-sm lg:text-xs leading-relaxed">
+                      {showJa && <p className="font-bold">{s.ja}</p>}
+                      {showRomaji && s.romaji && <p className="text-sky-200 mt-1">{s.romaji}</p>}
+                      {showMn && <p className="font-mn text-white/70 mt-1">{s.mn}</p>}
+                      {showEn && <p className="text-white/50 mt-1">{s.en}</p>}
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 mt-3 lg:mt-2">
+                    {([true, false] as const).map((v) => {
+                      const picked = p === v;
+                      let cls = picked ? "bg-sky-500 text-white" : "bg-white text-slate-800";
+                      if (checked) {
+                        if (v === s.answer) cls = "bg-green-500 text-white";
+                        else if (picked) cls = "bg-red-500 text-white";
+                        else cls = "bg-white/20 text-white/40";
+                      }
+                      return (
+                        <button
+                          key={String(v)}
+                          onClick={() => pick(i, v)}
+                          disabled={checked}
+                          className={`rounded-xl py-2 lg:py-1.5 font-black text-lg lg:text-sm active:scale-95 transition-all ${cls}`}
+                        >
+                          <span className="block leading-tight">{v ? "正 ○" : "誤 ×"}</span>
+                          <span className="block text-xs lg:text-[10px] font-bold opacity-70">{v ? "True" : "False"}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {checked && (
+            <div className="lg:hidden mt-4 rounded-2xl bg-white/10 p-4">
+              <div className={`font-black mb-1 ${ok ? "text-green-300" : "text-red-300"}`}>
+                {ok ? "✅ Бүгд зөв!" : "❌ Алдаа байна — ногоон нь зөв хариулт"}
+              </div>
+              {q.explainJa ? (
+                <p className="text-sm leading-relaxed">
+                  {showJa && q.explainJa}
+                  {showRomaji && q.explainRomaji && <span className="block text-sky-200 mt-1">{q.explainRomaji}</span>}
+                  {showMn && q.explainMn && <span className="font-mn block text-white/60 mt-1">{q.explainMn}</span>}
+                  {showEn && q.explainEn && <span className="block text-white/50 mt-1">{q.explainEn}</span>}
+                </p>
+              ) : (
+                <p className="text-sm text-white/50">Энэ асуултад тусгай тайлбар байхгүй.</p>
+              )}
+            </div>
+          )}
+
+          {!checked ? (
+            <button
+              onClick={check}
+              disabled={!ready}
+              className="mt-4 lg:mt-2.5 shrink-0 rounded-2xl py-3.5 lg:py-2.5 font-black bg-gradient-to-r from-orange-500 to-rose-500 disabled:opacity-40 active:scale-95 transition-transform"
+            >
+              {ready ? "Шалгах" : "3 дүгнэлтийг бүгдийг сонгоно уу"}
+            </button>
+          ) : (
+            <button
+              onClick={next}
+              className="mt-4 lg:mt-2.5 shrink-0 rounded-2xl py-3.5 lg:py-2.5 font-black bg-gradient-to-r from-orange-500 to-rose-500 active:scale-95 transition-transform"
+            >
+              {idx + 1 >= questions.length ? "Дүн харах" : "Дараагийн →"}
+            </button>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

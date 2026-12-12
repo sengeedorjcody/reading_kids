@@ -7,11 +7,27 @@ import { useEffect, useRef, useState } from "react";
  * Keyed by `src` so switching questions immediately hides the previous image
  * and shows the loader until the new image finishes loading.
  */
-export default function QuestionImage({ src }: { src: string }) {
-  return <QuestionImageInner key={src} src={src} />;
+export default function QuestionImage({
+  src,
+  className = "",
+  imgClassName = "",
+}: {
+  src: string;
+  className?: string;
+  imgClassName?: string;
+}) {
+  return <QuestionImageInner key={src} src={src} className={className} imgClassName={imgClassName} />;
 }
 
-function QuestionImageInner({ src }: { src: string }) {
+function QuestionImageInner({
+  src,
+  className,
+  imgClassName,
+}: {
+  src: string;
+  className: string;
+  imgClassName: string;
+}) {
   const [status, setStatus] = useState<"loading" | "loaded" | "error">("loading");
   const imgRef = useRef<HTMLImageElement>(null);
 
@@ -29,7 +45,7 @@ function QuestionImageInner({ src }: { src: string }) {
     <div
       className={`relative w-full rounded-2xl mb-3 overflow-hidden bg-slate-100 ${
         status === "loading" ? "aspect-video" : ""
-      }`}
+      } ${className}`}
     >
       {status === "loading" && (
         <div
@@ -53,7 +69,7 @@ function QuestionImageInner({ src }: { src: string }) {
         onError={() => setStatus("error")}
         className={`w-full block transition-opacity duration-200 ${
           status === "loaded" ? "opacity-100" : "opacity-0 absolute inset-0 h-full object-cover"
-        }`}
+        } ${imgClassName}`}
       />
     </div>
   );

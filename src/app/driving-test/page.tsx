@@ -202,11 +202,19 @@ export default function DrivingTestPage() {
   }
 
   useEffect(() => {
-    if (screen !== "quiz") return;
+    if (screen !== "quiz" || quitOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowRight") skipNext();
-      else if (e.key === "ArrowLeft") goPrev();
-      else if (e.key === "Enter" && showFeedback) goNext();
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "PageDown") {
+        e.preventDefault();
+        goNext();
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp") {
+        e.preventDefault();
+        goPrev();
+      } else if ((e.key === "Enter" || e.key === " ") && showFeedback) {
+        e.preventDefault();
+        goNext();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -423,7 +431,7 @@ export default function DrivingTestPage() {
   const isCorrect = answered && answers[q.id] === q.answer;
   return (
     <div
-      className="min-h-screen flex flex-col px-4 py-4 max-w-xl mx-auto text-white"
+      className="min-h-screen lg:h-[100dvh] lg:overflow-hidden flex flex-col px-4 py-4 lg:px-6 lg:py-4 max-w-xl lg:max-w-6xl mx-auto text-white"
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
@@ -442,7 +450,7 @@ export default function DrivingTestPage() {
           }}
         />
       )}
-      <div className="flex items-center justify-between mb-2">
+      <div className="flex items-center justify-between mb-2 shrink-0">
         <button
           onClick={() => {
             stop();
@@ -482,101 +490,125 @@ export default function DrivingTestPage() {
           </button>
         </div>
       </div>
-      <div className="h-1.5 rounded-full bg-white/10 mb-4 overflow-hidden">
+      <div className="h-1.5 rounded-full bg-white/10 mb-3 lg:mb-3 overflow-hidden shrink-0">
         <div
           className="h-full bg-gradient-to-r from-orange-400 to-rose-500 transition-all"
           style={{ width: `${((idx + (answered ? 1 : 0)) / questions.length) * 100}%` }}
         />
       </div>
 
-      <div className="mb-3 flex gap-2">
-        <button
-          onClick={goPrev}
-          disabled={idx === 0}
-          aria-label="Өмнөх асуулт"
-          className="font-mn rounded-2xl px-5 py-3 font-black bg-white/10 disabled:opacity-30 active:scale-95 transition-transform"
-        >
-          ← Өмнөх
-        </button>
-        <button
-          onClick={() => goNext()}
-          className={`font-mn flex-1 rounded-2xl py-3 font-black active:scale-95 transition-transform ${
-            showFeedback || idx + 1 >= questions.length
-              ? "bg-gradient-to-r from-orange-500 to-rose-500"
-              : "bg-white/10"
+      <div className="flex-1 min-h-0 flex flex-col lg:grid lg:grid-cols-12 lg:gap-5">
+        {/* Left column on large screens: full-fit question illustration */}
+        {q.image && (
+          <div className="hidden lg:flex lg:col-span-7 lg:min-h-0 items-start justify-center overflow-hidden">
+            <QuestionImage
+              src={q.image}
+              className="!mb-0 !bg-transparent rounded-3xl shadow-2xl max-h-full flex items-start justify-center"
+              imgClassName="max-h-[calc(100dvh-5.5rem)] w-auto max-w-full object-contain rounded-3xl"
+            />
+          </div>
+        )}
+
+        {/* Right column on large screens (single column on mobile) */}
+        <div
+          className={`flex flex-col lg:min-h-0 ${
+            q.image ? "lg:col-span-5" : "lg:col-span-12 lg:max-w-2xl lg:mx-auto lg:w-full"
           }`}
         >
-          {idx + 1 >= questions.length ? "Дүн харах" : "Дараагийн →"}
-        </button>
-      </div>
-
-      <div className="rounded-3xl bg-white text-slate-800 p-5 shadow-xl">
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-black text-slate-400">{itemLabel(q.item)} · {q.no}問</span>
-          <button
-            onClick={() => speak(q.ja)}
-            aria-label="Унших"
-            className="w-9 h-9 rounded-full bg-slate-100 active:scale-90 transition-transform"
-          >
-            🔊
-          </button>
-        </div>
-        {q.image && <QuestionImage src={q.image} />}
-        {showJa && <p className="text-lg font-bold leading-relaxed">{q.ja}</p>}
-        {showRomaji && q.romaji && <p className="text-sm text-sky-700 mt-2 leading-relaxed font-medium">{q.romaji}</p>}
-        {showMn && <p className="font-mn text-sm text-slate-500 mt-3 leading-relaxed">{q.mn}</p>}
-        {showEn && <p className="text-sm text-slate-400 mt-2 leading-relaxed">{q.en}</p>}
-      </div>
-
-      <div className="grid grid-cols-2 gap-3 mt-4">
-        {([true, false] as const).map((v) => {
-          const picked = answered && answers[q.id] === v;
-          let cls = "bg-white text-slate-800";
-          if (showFeedback) {
-            if (v === q.answer) cls = "bg-green-500 text-white";
-            else if (picked) cls = "bg-red-500 text-white";
-            else cls = "bg-white/20 text-white/50";
-          } else if (picked) {
-            cls = "bg-sky-500 text-white";
-          }
-          return (
+          <div className="mb-3 flex gap-2 shrink-0">
             <button
-              key={String(v)}
-              onClick={() => choose(v)}
-              disabled={answered && instant}
-              className={`rounded-3xl py-6 text-5xl font-black shadow-lg active:scale-95 transition-all ${cls}`}
+              onClick={goPrev}
+              disabled={idx === 0}
+              aria-label="Өмнөх асуулт"
+              className="font-mn rounded-2xl px-5 py-3 lg:py-2.5 font-black bg-white/10 disabled:opacity-30 active:scale-95 transition-transform"
             >
-              {v ? "○" : "×"}
+              ← Өмнөх
             </button>
-          );
-        })}
-      </div>
-
-      {showFeedback && (
-        <>
-          <div className="mt-4 rounded-2xl bg-white/10 p-4">
-            <div className={`font-black mb-1 ${isCorrect ? "text-green-300" : "text-red-300"}`}>
-              {isCorrect ? "✅ Зөв!" : `❌ Буруу — зөв хариулт ${q.answer ? "○" : "×"}`}
-            </div>
-            {q.explainJa ? (
-              <p className="text-sm leading-relaxed">
-                {showJa && q.explainJa}
-                {showRomaji && q.explainRomaji && <span className="block text-sky-200 mt-1">{q.explainRomaji}</span>}
-                {showMn && q.explainMn && <span className="font-mn block text-white/60 mt-1">{q.explainMn}</span>}
-                {showEn && q.explainEn && <span className="block text-white/50 mt-1">{q.explainEn}</span>}
-              </p>
-            ) : (
-              <p className="text-sm text-white/50">Энэ асуултад тусгай тайлбар байхгүй.</p>
-            )}
+            <button
+              onClick={() => goNext()}
+              className={`font-mn flex-1 rounded-2xl py-3 lg:py-2.5 font-black active:scale-95 transition-transform ${
+                showFeedback || idx + 1 >= questions.length
+                  ? "bg-gradient-to-r from-orange-500 to-rose-500"
+                  : "bg-white/10"
+              }`}
+            >
+              {idx + 1 >= questions.length ? "Дүн харах" : "Дараагийн →"}
+            </button>
           </div>
-          <button
-            onClick={() => goNext()}
-            className="font-mn mt-3 w-full rounded-2xl py-3.5 font-black bg-gradient-to-r from-orange-500 to-rose-500 active:scale-95 transition-transform"
-          >
-            {idx + 1 >= questions.length ? "Дүн харах" : "Дараагийн →"}
-          </button>
-        </>
-      )}
+
+          <div className="rounded-3xl bg-white text-slate-800 p-5 lg:p-4 shadow-xl lg:overflow-y-auto lg:min-h-0">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-xs font-black text-slate-400">{itemLabel(q.item)} · {q.no}問</span>
+              <button
+                onClick={() => speak(q.ja)}
+                aria-label="Унших"
+                className="w-9 h-9 rounded-full bg-slate-100 active:scale-90 transition-transform"
+              >
+                🔊
+              </button>
+            </div>
+            {q.image && (
+              <div className="lg:hidden">
+                <QuestionImage src={q.image} />
+              </div>
+            )}
+            {showJa && <p className="text-lg lg:text-base font-bold leading-relaxed">{q.ja}</p>}
+            {showRomaji && q.romaji && <p className="text-sm lg:text-xs text-sky-700 mt-2 lg:mt-1.5 leading-relaxed font-medium">{q.romaji}</p>}
+            {showMn && <p className="font-mn text-sm text-slate-500 mt-3 lg:mt-2 leading-relaxed">{q.mn}</p>}
+            {showEn && <p className="text-sm lg:text-xs text-slate-400 mt-2 lg:mt-1.5 leading-relaxed">{q.en}</p>}
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 mt-4 lg:mt-3 shrink-0">
+            {([true, false] as const).map((v) => {
+              const picked = answered && answers[q.id] === v;
+              let cls = "bg-white text-slate-800";
+              if (showFeedback) {
+                if (v === q.answer) cls = "bg-green-500 text-white";
+                else if (picked) cls = "bg-red-500 text-white";
+                else cls = "bg-white/20 text-white/50";
+              } else if (picked) {
+                cls = "bg-sky-500 text-white";
+              }
+              return (
+                <button
+                  key={String(v)}
+                  onClick={() => choose(v)}
+                  disabled={answered && instant}
+                  className={`rounded-3xl py-6 lg:py-4 text-5xl lg:text-4xl font-black shadow-lg active:scale-95 transition-all ${cls}`}
+                >
+                  {v ? "○" : "×"}
+                </button>
+              );
+            })}
+          </div>
+
+          {showFeedback && (
+            <>
+              <div className="mt-4 lg:mt-3 rounded-2xl bg-white/10 p-4 lg:p-3 lg:overflow-y-auto lg:min-h-0">
+                <div className={`font-black mb-1 ${isCorrect ? "text-green-300" : "text-red-300"}`}>
+                  {isCorrect ? "✅ Зөв!" : `❌ Буруу — зөв хариулт ${q.answer ? "○" : "×"}`}
+                </div>
+                {q.explainJa ? (
+                  <p className="text-sm lg:text-xs leading-relaxed">
+                    {showJa && q.explainJa}
+                    {showRomaji && q.explainRomaji && <span className="block text-sky-200 mt-1">{q.explainRomaji}</span>}
+                    {showMn && q.explainMn && <span className="font-mn block text-white/60 mt-1">{q.explainMn}</span>}
+                    {showEn && q.explainEn && <span className="block text-white/50 mt-1">{q.explainEn}</span>}
+                  </p>
+                ) : (
+                  <p className="text-sm lg:text-xs text-white/50">Энэ асуултад тусгай тайлбар байхгүй.</p>
+                )}
+              </div>
+              <button
+                onClick={() => goNext()}
+                className="font-mn lg:hidden mt-3 w-full rounded-2xl py-3.5 font-black bg-gradient-to-r from-orange-500 to-rose-500 active:scale-95 transition-transform"
+              >
+                {idx + 1 >= questions.length ? "Дүн харах" : "Дараагийн →"}
+              </button>
+            </>
+          )}
+        </div>
+      </div>
 
     </div>
   );
