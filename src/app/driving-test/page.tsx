@@ -206,6 +206,7 @@ export default function DrivingTestPage() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "ArrowRight") skipNext();
       else if (e.key === "ArrowLeft") goPrev();
+      else if (e.key === "Enter" && showFeedback) goNext();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -552,21 +553,29 @@ export default function DrivingTestPage() {
       </div>
 
       {showFeedback && (
-        <div className="mt-4 rounded-2xl bg-white/10 p-4">
-          <div className={`font-black mb-1 ${isCorrect ? "text-green-300" : "text-red-300"}`}>
-            {isCorrect ? "✅ Зөв!" : `❌ Буруу — зөв хариулт ${q.answer ? "○" : "×"}`}
+        <>
+          <div className="mt-4 rounded-2xl bg-white/10 p-4">
+            <div className={`font-black mb-1 ${isCorrect ? "text-green-300" : "text-red-300"}`}>
+              {isCorrect ? "✅ Зөв!" : `❌ Буруу — зөв хариулт ${q.answer ? "○" : "×"}`}
+            </div>
+            {q.explainJa ? (
+              <p className="text-sm leading-relaxed">
+                {showJa && q.explainJa}
+                {showRomaji && q.explainRomaji && <span className="block text-sky-200 mt-1">{q.explainRomaji}</span>}
+                {showMn && q.explainMn && <span className="font-mn block text-white/60 mt-1">{q.explainMn}</span>}
+                {showEn && q.explainEn && <span className="block text-white/50 mt-1">{q.explainEn}</span>}
+              </p>
+            ) : (
+              <p className="text-sm text-white/50">Энэ асуултад тусгай тайлбар байхгүй.</p>
+            )}
           </div>
-          {q.explainJa ? (
-            <p className="text-sm leading-relaxed">
-              {showJa && q.explainJa}
-              {showRomaji && q.explainRomaji && <span className="block text-sky-200 mt-1">{q.explainRomaji}</span>}
-              {showMn && q.explainMn && <span className="font-mn block text-white/60 mt-1">{q.explainMn}</span>}
-              {showEn && q.explainEn && <span className="block text-white/50 mt-1">{q.explainEn}</span>}
-            </p>
-          ) : (
-            <p className="text-sm text-white/50">Энэ асуултад тусгай тайлбар байхгүй.</p>
-          )}
-        </div>
+          <button
+            onClick={() => goNext()}
+            className="font-mn mt-3 w-full rounded-2xl py-3.5 font-black bg-gradient-to-r from-orange-500 to-rose-500 active:scale-95 transition-transform"
+          >
+            {idx + 1 >= questions.length ? "Дүн харах" : "Дараагийн →"}
+          </button>
+        </>
       )}
 
     </div>

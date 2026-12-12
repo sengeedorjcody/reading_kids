@@ -46,44 +46,28 @@ failed or not done: <card ids separated by commas, or none>
 If you stopped early, write BATCH 31 STOPPED instead of DONE and give the reason on one more line.
 
 DOWNLOAD ORDER (20 files)
-1. card 01 -> dict-6a504a3abbb3568859323cfd (大きな — big; large)
-2. card 02 -> dict-6a504a39bbb3568859323cf9 (一緒に — together)
-3. card 03 -> dict-6a504a38bbb3568859323cf2 (いる — to be; to exist (animate))
-4. card 04 -> dict-6a504a38bbb3568859323cef (小鳥 — small bird)
-5. card 05 -> dict-6a504a37bbb3568859323ce6 (兎 — rabbit; hare)
-6. card 06 -> dict-6a504a37bbb3568859323ce3 (お天気 — weather; good weather)
-7. card 07 -> dict-6a504a36bbb3568859323cdd (お散歩 — walk; stroll)
-8. card 08 -> dict-6a504a36bbb3568859323cda (小熊 — bear cub; little bear)
-9. card 09 -> dict-6a50487cc7c5f330b430f595 (ぜひ — by all means; definitely)
-10. card 10 -> dict-6a50487cc7c5f330b430f592 (いかが — how (polite))
-11. card 11 -> dict-6a50487bc7c5f330b430f58e (できる — to be able; to be ready)
-12. card 12 -> dict-6a50487bc7c5f330b430f58b (思う — to think)
-13. card 13 -> dict-6a50487ac7c5f330b430f586 (復習 — review)
-14. card 14 -> dict-6a50487ac7c5f330b430f583 (フレーズ — phrase)
-15. card 15 -> dict-6a504879c7c5f330b430f580 (自由 — free; freely)
-16. card 16 -> dict-6a504879c7c5f330b430f57a (砂糖 — sugar)
-17. card 17 -> dict-6a504879c7c5f330b430f577 (お待たせしました — sorry to keep you waiting)
-18. card 18 -> dict-6a504878c7c5f330b430f574 (番 — number (in order))
-19. card 19 -> dict-6a504878c7c5f330b430f571 (お客様 — customer (honorific))
-20. card 20 -> dict-6a504877c7c5f330b430f56d (左側 — left side)
+1. card 01 -> dict-6a504a38bbb3568859323cf2 (いる — to be; to exist (animate))
+2. card 02 -> dict-6a504a38bbb3568859323cef (小鳥 — small bird)
+3. card 03 -> dict-6a504a37bbb3568859323ce6 (兎 — rabbit; hare)
+4. card 04 -> dict-6a504a37bbb3568859323ce3 (お天気 — weather; good weather)
+5. card 05 -> dict-6a504a36bbb3568859323cdd (お散歩 — walk; stroll)
+6. card 06 -> dict-6a504a36bbb3568859323cda (小熊 — bear cub; little bear)
+7. card 07 -> dict-6a50487cc7c5f330b430f595 (ぜひ — by all means; definitely)
+8. card 08 -> dict-6a50487cc7c5f330b430f592 (いかが — how (polite))
+9. card 09 -> dict-6a50487bc7c5f330b430f58e (できる — to be able; to be ready)
+10. card 10 -> dict-6a50487bc7c5f330b430f58b (思う — to think)
+11. card 11 -> dict-6a50487ac7c5f330b430f586 (復習 — review)
+12. card 12 -> dict-6a50487ac7c5f330b430f583 (フレーズ — phrase)
+13. card 13 -> dict-6a504879c7c5f330b430f580 (自由 — free; freely)
+14. card 14 -> dict-6a504879c7c5f330b430f57a (砂糖 — sugar)
+15. card 15 -> dict-6a504879c7c5f330b430f577 (お待たせしました — sorry to keep you waiting)
+16. card 16 -> dict-6a504878c7c5f330b430f574 (番 — number (in order))
+17. card 17 -> dict-6a504878c7c5f330b430f571 (お客様 — customer (honorific))
+18. card 18 -> dict-6a504877c7c5f330b430f56d (左側 — left side)
+19. card 19 -> dict-6a504877c7c5f330b430f56a (すみません — excuse me; sorry)
+20. card 20 -> dict-6a504877c7c5f330b430f566 (店員 — shop clerk; staff)
 
-=== CARD 1/20 · id 01 (6a504a3abbb3568859323cfd) ===
-DOWNLOAD NAME: dict-6a504a3abbb3568859323cfd
-WORD: 大きな (おおきな) — big; large / том; агуу
-REFERENCES: none
-PROMPT:
-A humorous visual gag illustrating "big / large": a plump little yellow duckling with ruffled head feathers reacting with a hilariously exaggerated cartoon face to show "big / large", with playful visual props around it and a tiny turtle wearing a leaf hat peeking out in amusement against a cozy pastel storybook backdrop. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
-NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
-
-=== CARD 2/20 · id 02 (6a504a39bbb3568859323cf9) ===
-DOWNLOAD NAME: dict-6a504a39bbb3568859323cf9
-WORD: 一緒に (いっしょに) — together / хамтдаа
-REFERENCES: none
-PROMPT:
-A funny storybook scene showing "together": a playful baby red fox with a huge fluffy tail enthusiastically trying to together in a comically exaggerated way, stumbling slightly with a silly surprised grin, while a wide-eyed baby chick watches and giggles nearby in a bright sunny cartoon setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
-NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
-
-=== CARD 3/20 · id 03 (6a504a38bbb3568859323cf2) ===
+=== CARD 1/20 · id 01 (6a504a38bbb3568859323cf2) ===
 DOWNLOAD NAME: dict-6a504a38bbb3568859323cf2
 WORD: いる — to be; to exist (animate) / байх (амьд зүйл дээр)
 REFERENCES: none
@@ -91,7 +75,7 @@ PROMPT:
 A funny storybook scene showing "to be / to exist": a playful baby red fox with a huge fluffy tail enthusiastically trying to be / to exist in a comically exaggerated way, stumbling slightly with a silly surprised grin, while a cheerful smiling butterfly watches and giggles nearby in a bright sunny cartoon setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 4/20 · id 04 (6a504a38bbb3568859323cef) ===
+=== CARD 2/20 · id 02 (6a504a38bbb3568859323cef) ===
 DOWNLOAD NAME: dict-6a504a38bbb3568859323cef
 WORD: 小鳥 (ことり) — small bird / жижиг шувуу; бяцхан шувуу
 REFERENCES: none
@@ -99,7 +83,7 @@ PROMPT:
 A funny kid-friendly storybook scene clearly featuring "small bird" as the big star in the center: a bouncy little green frog wearing a comically small yellow hat interacting playfully with "small bird" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a tiny surprised sparrow reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 5/20 · id 05 (6a504a37bbb3568859323ce6) ===
+=== CARD 3/20 · id 03 (6a504a37bbb3568859323ce6) ===
 DOWNLOAD NAME: dict-6a504a37bbb3568859323ce6
 WORD: 兎 (うさぎ) — rabbit; hare / туулай
 REFERENCES: none
@@ -107,7 +91,7 @@ PROMPT:
 A funny kid-friendly storybook scene clearly featuring "rabbit / hare" as the big star in the center: a round orange tabby kitten with tiny paws and big curious eyes interacting playfully with "rabbit / hare" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a cheerful smiling butterfly reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 6/20 · id 06 (6a504a37bbb3568859323ce3) ===
+=== CARD 4/20 · id 04 (6a504a37bbb3568859323ce3) ===
 DOWNLOAD NAME: dict-6a504a37bbb3568859323ce3
 WORD: お天気 (おてんき) — weather; good weather / цаг агаар; сайхан цаг агаар
 REFERENCES: none
@@ -115,7 +99,7 @@ PROMPT:
 A funny kid-friendly storybook scene clearly featuring "weather / good weather" as the big star in the center: a plump little yellow duckling with ruffled head feathers interacting playfully with "weather / good weather" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a tiny surprised sparrow reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 7/20 · id 07 (6a504a36bbb3568859323cdd) ===
+=== CARD 5/20 · id 05 (6a504a36bbb3568859323cdd) ===
 DOWNLOAD NAME: dict-6a504a36bbb3568859323cdd
 WORD: お散歩 (おさんぽ) — walk; stroll / цугаалга; салхинд гарах
 REFERENCES: none
@@ -123,7 +107,7 @@ PROMPT:
 A funny storybook scene showing "walk / stroll": a round orange tabby kitten with tiny paws and big curious eyes enthusiastically trying to walk / stroll in a comically exaggerated way, stumbling slightly with a silly surprised grin, while a cheerful smiling butterfly watches and giggles nearby in a bright sunny cartoon setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 8/20 · id 08 (6a504a36bbb3568859323cda) ===
+=== CARD 6/20 · id 06 (6a504a36bbb3568859323cda) ===
 DOWNLOAD NAME: dict-6a504a36bbb3568859323cda
 WORD: 小熊 (こぐま) — bear cub; little bear / бавгайхан; бавгайн бамбарууш
 REFERENCES: none
@@ -131,7 +115,7 @@ PROMPT:
 A funny kid-friendly storybook scene clearly featuring "bear cub / little bear" as the big star in the center: a chubby clumsy brown bear cub wearing a tiny red scarf interacting playfully with "bear cub / little bear" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a tiny surprised sparrow reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 9/20 · id 09 (6a50487cc7c5f330b430f595) ===
+=== CARD 7/20 · id 07 (6a50487cc7c5f330b430f595) ===
 DOWNLOAD NAME: dict-6a50487cc7c5f330b430f595
 WORD: ぜひ — by all means; definitely / заавал; эргэлзээгүй
 REFERENCES: none
@@ -139,7 +123,7 @@ PROMPT:
 A funny storybook scene showing "by all means / definitely": a plump little yellow duckling with ruffled head feathers enthusiastically trying to by all means / definitely in a comically exaggerated way, stumbling slightly with a silly surprised grin, while a wide-eyed baby chick watches and giggles nearby in a bright sunny cartoon setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 10/20 · id 10 (6a50487cc7c5f330b430f592) ===
+=== CARD 8/20 · id 08 (6a50487cc7c5f330b430f592) ===
 DOWNLOAD NAME: dict-6a50487cc7c5f330b430f592
 WORD: いかが — how (polite) / яаж; ямар (хүндэтгэл)
 REFERENCES: none
@@ -147,7 +131,7 @@ PROMPT:
 A funny storybook scene showing "how": a bouncy little green frog wearing a comically small yellow hat enthusiastically trying to how in a comically exaggerated way, stumbling slightly with a silly surprised grin, while a tiny mouse holding a mini acorn watches and giggles nearby in a bright sunny cartoon setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 11/20 · id 11 (6a50487bc7c5f330b430f58e) ===
+=== CARD 9/20 · id 09 (6a50487bc7c5f330b430f58e) ===
 DOWNLOAD NAME: dict-6a50487bc7c5f330b430f58e
 WORD: できる — to be able; to be ready / чадах; бэлэн болох
 REFERENCES: none
@@ -155,7 +139,7 @@ PROMPT:
 A funny storybook scene showing "to be able / to be ready": a cheerful baby panda with rosy cheeks and a silly grin enthusiastically trying to be able / to be ready in a comically exaggerated way, stumbling slightly with a silly surprised grin, while a tiny surprised sparrow watches and giggles nearby in a bright sunny cartoon setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 12/20 · id 12 (6a50487bc7c5f330b430f58b) ===
+=== CARD 10/20 · id 10 (6a50487bc7c5f330b430f58b) ===
 DOWNLOAD NAME: dict-6a50487bc7c5f330b430f58b
 WORD: 思う (おもう) — to think / бодох
 REFERENCES: none
@@ -163,7 +147,7 @@ PROMPT:
 A funny storybook scene showing "to think": a plump little yellow duckling with ruffled head feathers enthusiastically trying to think in a comically exaggerated way, stumbling slightly with a silly surprised grin, while a giggling little ladybug watches and giggles nearby in a bright sunny cartoon setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 13/20 · id 13 (6a50487ac7c5f330b430f586) ===
+=== CARD 11/20 · id 11 (6a50487ac7c5f330b430f586) ===
 DOWNLOAD NAME: dict-6a50487ac7c5f330b430f586
 WORD: 復習 (ふくしゅう) — review / давтлага
 REFERENCES: none
@@ -171,7 +155,7 @@ PROMPT:
 A funny storybook scene showing "review": a cheerful baby panda with rosy cheeks and a silly grin enthusiastically trying to review in a comically exaggerated way, stumbling slightly with a silly surprised grin, while a wide-eyed baby chick watches and giggles nearby in a bright sunny cartoon setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 14/20 · id 14 (6a50487ac7c5f330b430f583) ===
+=== CARD 12/20 · id 12 (6a50487ac7c5f330b430f583) ===
 DOWNLOAD NAME: dict-6a50487ac7c5f330b430f583
 WORD: フレーズ — phrase / хэллэг
 REFERENCES: none
@@ -179,7 +163,7 @@ PROMPT:
 A funny kid-friendly storybook scene clearly featuring "phrase" as the big star in the center: a playful baby red fox with a huge fluffy tail interacting playfully with "phrase" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a wide-eyed baby chick reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 15/20 · id 15 (6a504879c7c5f330b430f580) ===
+=== CARD 13/20 · id 13 (6a504879c7c5f330b430f580) ===
 DOWNLOAD NAME: dict-6a504879c7c5f330b430f580
 WORD: 自由 (じゆう) — free; freely / чөлөөтэй
 REFERENCES: none
@@ -187,7 +171,7 @@ PROMPT:
 A humorous visual gag illustrating "free / freely": a round orange tabby kitten with tiny paws and big curious eyes reacting with a hilariously exaggerated cartoon face to show "free / freely", with playful visual props around it and a wide-eyed baby chick peeking out in amusement against a cozy pastel storybook backdrop. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 16/20 · id 16 (6a504879c7c5f330b430f57a) ===
+=== CARD 14/20 · id 14 (6a504879c7c5f330b430f57a) ===
 DOWNLOAD NAME: dict-6a504879c7c5f330b430f57a
 WORD: 砂糖 (さとう) — sugar / элсэн чихэр
 REFERENCES: none
@@ -195,7 +179,7 @@ PROMPT:
 A funny kid-friendly storybook scene clearly featuring "sugar" as the big star in the center: a playful baby red fox with a huge fluffy tail interacting playfully with "sugar" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a cheerful smiling butterfly reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 17/20 · id 17 (6a504879c7c5f330b430f577) ===
+=== CARD 15/20 · id 15 (6a504879c7c5f330b430f577) ===
 DOWNLOAD NAME: dict-6a504879c7c5f330b430f577
 WORD: お待たせしました (おまたせしました) — sorry to keep you waiting / хүлээлгэсэнд уучлаарай
 REFERENCES: none
@@ -203,7 +187,7 @@ PROMPT:
 A heartwarming and funny picture-book moment representing "sorry to keep you waiting": a cheeky smiling Shiba Inu puppy with oversized expressive eyes and a wide-eyed baby chick acting out "sorry to keep you waiting" together with oversized cheerful gestures, funny expressive faces, sparkles and motion lines in a sunny neighborhood park. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 18/20 · id 18 (6a504878c7c5f330b430f574) ===
+=== CARD 16/20 · id 16 (6a504878c7c5f330b430f574) ===
 DOWNLOAD NAME: dict-6a504878c7c5f330b430f574
 WORD: 番 (ばん) — number (in order) / дугаар
 REFERENCES: none
@@ -211,7 +195,7 @@ PROMPT:
 A whimsical counting illustration for "number": a bouncy little green frog wearing a comically small yellow hat trying to balance and juggle cute smiling apples and stars representing "number", with one wobbling on top of its head while a wide-eyed baby chick cheers from the ground. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 19/20 · id 19 (6a504878c7c5f330b430f571) ===
+=== CARD 17/20 · id 17 (6a504878c7c5f330b430f571) ===
 DOWNLOAD NAME: dict-6a504878c7c5f330b430f571
 WORD: お客様 (おきゃくさま) — customer (honorific) / үйлчлүүлэгч (хүндэтгэл)
 REFERENCES: none
@@ -219,10 +203,26 @@ PROMPT:
 A funny kid-friendly storybook scene clearly featuring "customer" as the big star in the center: a round orange tabby kitten with tiny paws and big curious eyes interacting playfully with "customer" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a tiny mouse holding a mini acorn reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 20/20 · id 20 (6a504877c7c5f330b430f56d) ===
+=== CARD 18/20 · id 18 (6a504877c7c5f330b430f56d) ===
 DOWNLOAD NAME: dict-6a504877c7c5f330b430f56d
 WORD: 左側 (ひだりがわ) — left side / зүүн тал
 REFERENCES: none
 PROMPT:
 A funny kid-friendly storybook scene clearly featuring "left side" as the big star in the center: a cheeky smiling Shiba Inu puppy with oversized expressive eyes interacting playfully with "left side" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a giggling little ladybug reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
+NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
+
+=== CARD 19/20 · id 19 (6a504877c7c5f330b430f56a) ===
+DOWNLOAD NAME: dict-6a504877c7c5f330b430f56a
+WORD: すみません — excuse me; sorry / уучлаарай; өршөөгөөрэй
+REFERENCES: none
+PROMPT:
+A heartwarming and funny picture-book moment representing "excuse me / sorry": a round orange tabby kitten with tiny paws and big curious eyes and a tiny turtle wearing a leaf hat acting out "excuse me / sorry" together with oversized cheerful gestures, funny expressive faces, sparkles and motion lines in a sunny neighborhood park. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
+NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
+
+=== CARD 20/20 · id 20 (6a504877c7c5f330b430f566) ===
+DOWNLOAD NAME: dict-6a504877c7c5f330b430f566
+WORD: 店員 (てんいん) — shop clerk; staff / худалдагч; ажилтан
+REFERENCES: none
+PROMPT:
+A funny kid-friendly storybook scene clearly featuring "shop clerk / staff" as the big star in the center: a cheeky smiling Shiba Inu puppy with oversized expressive eyes interacting playfully with "shop clerk / staff" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a wide-eyed baby chick reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.

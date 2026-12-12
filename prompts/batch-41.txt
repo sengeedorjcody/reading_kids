@@ -40,34 +40,16 @@ Do not start another batch. Report a table: card | DOWNLOAD NAME | downloaded fi
 OK / FAILED / NOT DONE. Then END your message with exactly this block, filled in, so I can copy it:
 
 BATCH 41 DONE
-downloaded: <number of files actually downloaded> of 4
+downloaded: <number of files actually downloaded> of 2
 failed or not done: <card ids separated by commas, or none>
 
 If you stopped early, write BATCH 41 STOPPED instead of DONE and give the reason on one more line.
 
-DOWNLOAD ORDER (4 files)
-1. card 01 -> dict-6a4b000afd1e9a7602fce5c6 (ポッドキャスト — podcast)
-2. card 02 -> dict-69c5314e057bddf00895a477 (だ — is / am / are (casual))
-3. card 03 -> dict-69c5314e057bddf00895a471 (つくった — made / created (past))
-4. card 04 -> dict-69c5314e057bddf00895a46e (しよう — let's do)
+DOWNLOAD ORDER (2 files)
+1. card 01 -> dict-69c5314e057bddf00895a471 (つくった — made / created (past))
+2. card 02 -> dict-69c5314e057bddf00895a46e (しよう — let's do)
 
-=== CARD 1/4 · id 01 (6a4b000afd1e9a7602fce5c6) ===
-DOWNLOAD NAME: dict-6a4b000afd1e9a7602fce5c6
-WORD: ポッドキャスト (ぽっどきゃすと) — podcast / подкаст
-REFERENCES: none
-PROMPT:
-A funny kid-friendly storybook scene clearly featuring "podcast" as the big star in the center: a chubby clumsy brown bear cub wearing a tiny red scarf interacting playfully with "podcast" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a tiny turtle wearing a leaf hat reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
-NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
-
-=== CARD 2/4 · id 02 (69c5314e057bddf00895a477) ===
-DOWNLOAD NAME: dict-69c5314e057bddf00895a477
-WORD: だ — is / am / are (casual) / байна (энгийн)
-REFERENCES: none
-PROMPT:
-A funny kid-friendly storybook scene clearly featuring "is / am / are" as the big star in the center: a chubby clumsy brown bear cub wearing a tiny red scarf interacting playfully with "is / am / are" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a wide-eyed baby chick reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
-NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
-
-=== CARD 3/4 · id 03 (69c5314e057bddf00895a471) ===
+=== CARD 1/2 · id 01 (69c5314e057bddf00895a471) ===
 DOWNLOAD NAME: dict-69c5314e057bddf00895a471
 WORD: つくった — made / created (past) / хийсэн
 REFERENCES: none
@@ -75,7 +57,7 @@ PROMPT:
 A funny storybook scene showing "made / created": a plump little yellow duckling with ruffled head feathers enthusiastically trying to made / created in a comically exaggerated way, stumbling slightly with a silly surprised grin, while a tiny turtle wearing a leaf hat watches and giggles nearby in a bright sunny cartoon setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 4/4 · id 04 (69c5314e057bddf00895a46e) ===
+=== CARD 2/2 · id 02 (69c5314e057bddf00895a46e) ===
 DOWNLOAD NAME: dict-69c5314e057bddf00895a46e
 WORD: しよう — let's do / хийцгээе
 REFERENCES: none

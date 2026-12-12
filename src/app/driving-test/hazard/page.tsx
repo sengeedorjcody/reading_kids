@@ -123,6 +123,20 @@ export default function HazardPage() {
     if (idx > 0) goTo(idx - 1);
   }
 
+  useEffect(() => {
+    if (screen !== "quiz") return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight") next();
+      else if (e.key === "ArrowLeft") prev();
+      else if (e.key === "Enter") {
+        if (checked) next();
+        else check();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
   // ── Intro ───────────────────────────────────────────────────────────
   if (screen === "intro") {
     return (
