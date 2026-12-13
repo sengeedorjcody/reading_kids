@@ -280,14 +280,6 @@ export default function HomePage() {
       {/* ── Date / Week widget ── */}
       <div className="px-5 pt-3 mb-4 max-w-xl mx-auto w-full flex items-center gap-3">
         <div className="flex-1"><HomeDateWidget /></div>
-        {isAdmin && !editMode && (
-          <button
-            onClick={() => setEditMode(true)}
-            className="text-white/60 text-xs font-bold px-3 py-2 rounded-xl bg-white/5 active:scale-95"
-          >
-            ✏️ Edit
-          </button>
-        )}
         {editMode && (
           <div className="flex gap-2">
             <button onClick={cancelEdit} className="text-white/60 text-xs font-bold px-3 py-2 rounded-xl bg-white/5 active:scale-95">
