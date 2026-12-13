@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
+import Link from "next/link";
 import { useSpeech } from "@/hooks/useSpeech";
 
 // ── Japanese number words ─────────────────────────────────────────────────
@@ -218,7 +219,16 @@ export default function MathPage() {
       <div className="flex items-start justify-between mb-4">
         <div>
           <h1 className="text-3xl font-black text-white">🧮 Math · けいさん</h1>
-          <p className="text-sm text-white/60">Math for beginners</p>
+          <div className="flex items-center gap-2 mt-1 flex-wrap">
+            <p className="text-sm text-white/60">Math for beginners</p>
+            <Link
+              href="/math-pyramid"
+              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-black hover:bg-amber-500/30 transition-colors"
+            >
+              <span>🔺</span>
+              <span>けいさんピラミッド</span>
+            </Link>
+          </div>
         </div>
         {/* Score */}
         <div

@@ -39,6 +39,7 @@ export const SECTION_CATALOG: SectionMeta[] = [
   { href: "/family",     icon: "👨‍👩‍👧", label: "Family",    color: "#f43f5e", bg: "from-rose-400 to-pink-500" },
   { href: "/clock",      icon: "🕐", label: "Clock",       color: "#6366f1", bg: "from-indigo-400 to-violet-500" },
   { href: "/math",       icon: "🧮", label: "Math",        color: "#14b8a6", bg: "from-teal-400 to-cyan-500" },
+  { href: "/math-pyramid", icon: "🔺", label: "Pyramid",   keywords: ["pyramid", "math", "けいさん", "ピラミッド", "тоо", "пирамид", "нэмэх", "хасах", "бодлого"], color: "#f59e0b", bg: "from-amber-400 to-orange-500" },
   // Row 4 — themes & library
   { href: "/library",    icon: "📚", label: "Library",     keywords: ["library", "номын сан", "ном", "えほん", "わたし", "book"], color: "#f59e0b", bg: "from-amber-500 to-rose-500" },
   { href: "/themes",     icon: "🗂️", label: "Themes",      color: "#f97316", bg: "from-orange-400 to-red-400" },
