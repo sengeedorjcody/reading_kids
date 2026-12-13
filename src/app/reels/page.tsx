@@ -14,7 +14,8 @@ const WHEEL_LOCK_MS = 480;
 export default function ReelsPage() {
   const [reels, setReels] = useState<IReel[]>([]);
   const [loading, setLoading] = useState(true);
-  const [activeIndex, setActiveIndex] = useState(0);
+  // null = Reels Grid view (initial); number = Full-screen swipe player at that index
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [preferredMuted, setPreferredMuted] = useState(false);
   const [actualMuted, setActualMuted] = useState(false);
 
@@ -22,6 +23,7 @@ export default function ReelsPage() {
   const [dragOffsetY, setDragOffsetY] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const dragStartRef = useRef<{ y: number; time: number; pointerId: number } | null>(null);
+  const didDragRef = useRef(false);
   const wheelLockRef = useRef<number>(0);
 
   // Modals / drawers
@@ -61,13 +63,18 @@ export default function ReelsPage() {
 
   // Clamp activeIndex whenever reels length changes
   useEffect(() => {
-    if (reels.length > 0 && activeIndex >= reels.length) {
-      setActiveIndex(reels.length - 1);
+    if (activeIndex !== null) {
+      if (reels.length === 0) {
+        setActiveIndex(null);
+      } else if (activeIndex >= reels.length) {
+        setActiveIndex(reels.length - 1);
+      }
     }
   }, [reels.length, activeIndex]);
 
-  // Prefetch next & previous reel MP4 streams so swiping is instantaneous
+  // Prefetch next & previous reel MP4 streams while in player mode
   useEffect(() => {
+    if (activeIndex === null) return;
     const nextReel = reels[activeIndex + 1];
     if (nextReel) prefetchReelStream(nextReel.url);
     const prevReel = reels[activeIndex - 1];
@@ -75,11 +82,17 @@ export default function ReelsPage() {
   }, [reels, activeIndex]);
 
   const goNext = useCallback(() => {
-    setActiveIndex((i) => Math.min(i + 1, Math.max(reels.length - 1, 0)));
+    setActiveIndex((i) => {
+      if (i === null) return null;
+      return Math.min(i + 1, Math.max(reels.length - 1, 0));
+    });
   }, [reels.length]);
 
   const goPrev = useCallback(() => {
-    setActiveIndex((i) => Math.max(i - 1, 0));
+    setActiveIndex((i) => {
+      if (i === null) return null;
+      return Math.max(i - 1, 0);
+    });
   }, []);
 
   // Keyboard navigation
@@ -92,7 +105,10 @@ export default function ReelsPage() {
         }
         return;
       }
-      if (e.key === "ArrowDown" || e.key === "j" || e.key === "PageDown") {
+      if (activeIndex === null) return;
+      if (e.key === "Escape") {
+        setActiveIndex(null);
+      } else if (e.key === "ArrowDown" || e.key === "j" || e.key === "PageDown") {
         e.preventDefault();
         goNext();
       } else if (e.key === "ArrowUp" || e.key === "k" || e.key === "PageUp") {
@@ -102,12 +118,12 @@ export default function ReelsPage() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [goNext, goPrev, showAddModal, showListDrawer]);
+  }, [activeIndex, goNext, goPrev, showAddModal, showListDrawer]);
 
-  // Mouse wheel / trackpad vertical swipe
+  // Mouse wheel / trackpad vertical swipe (player mode only)
   const handleWheel = useCallback(
     (e: React.WheelEvent) => {
-      if (showAddModal || showListDrawer || reels.length <= 1) return;
+      if (activeIndex === null || showAddModal || showListDrawer || reels.length <= 1) return;
       const now = Date.now();
       if (now - wheelLockRef.current < WHEEL_LOCK_MS) return;
       if (Math.abs(e.deltaY) < 28) return;
@@ -116,13 +132,12 @@ export default function ReelsPage() {
       if (e.deltaY > 0) goNext();
       else goPrev();
     },
-    [goNext, goPrev, reels.length, showAddModal, showListDrawer]
+    [activeIndex, goNext, goPrev, reels.length, showAddModal, showListDrawer]
   );
 
-  // Pointer drag handlers for vertical swipe anywhere on the screen
-  const didDragRef = useRef(false);
-
+  // Pointer drag handlers for vertical swipe anywhere in player mode
   const onSwipePointerDown = (e: React.PointerEvent) => {
+    if (activeIndex === null) return;
     if ((e.target as HTMLElement).closest("button, a, input, textarea")) return;
     if (reels.length <= 1) return;
     dragStartRef.current = { y: e.clientY, time: Date.now(), pointerId: e.pointerId };
@@ -131,7 +146,7 @@ export default function ReelsPage() {
   };
 
   const onSwipePointerMove = (e: React.PointerEvent) => {
-    if (!dragStartRef.current) return;
+    if (!dragStartRef.current || activeIndex === null) return;
     let dy = e.clientY - dragStartRef.current.y;
     if (!didDragRef.current && Math.abs(dy) > 10) {
       didDragRef.current = true;
@@ -149,7 +164,7 @@ export default function ReelsPage() {
   };
 
   const finishSwipe = (e: React.PointerEvent) => {
-    if (!dragStartRef.current) return;
+    if (!dragStartRef.current || activeIndex === null) return;
     const dy = e.clientY - dragStartRef.current.y;
     const dt = Date.now() - dragStartRef.current.time;
     const wasDrag = didDragRef.current;
@@ -160,12 +175,11 @@ export default function ReelsPage() {
 
       if (passedThreshold || isFlick) {
         if (dy < 0 && activeIndex < reels.length - 1) {
-          setActiveIndex((i) => i + 1);
+          setActiveIndex((i) => (i === null ? null : i + 1));
         } else if (dy > 0 && activeIndex > 0) {
-          setActiveIndex((i) => i - 1);
+          setActiveIndex((i) => (i === null ? null : i - 1));
         }
       }
-      // Keep isDragging true briefly so the trailing click doesn't pause the video
       setTimeout(() => setIsDragging(false), 80);
     } else {
       setIsDragging(false);
@@ -228,15 +242,13 @@ export default function ReelsPage() {
           const uniqueNew = newlyCreated.filter((r) => !existingIds.has(r._id));
           return [...uniqueNew, ...prev];
         });
-        setActiveIndex(0);
+        if (activeIndex !== null) setActiveIndex(0);
         showToast(
           newlyCreated.length === 1
             ? "Reel амжилттай нэмэгдлээ!"
             : `${newlyCreated.length} Reel нэмэгдлээ!`
         );
       } else if (existingReels.length > 0) {
-        const idx = reels.findIndex((r) => r._id === existingReels[0]._id);
-        if (idx !== -1) setActiveIndex(idx);
         showToast("Энэ Reel аль хэдийн нэмэгдсэн байна");
       }
 
@@ -260,77 +272,137 @@ export default function ReelsPage() {
     }
   };
 
-  const activeReel = reels[activeIndex] ?? null;
+  const activeReel = activeIndex !== null ? reels[activeIndex] ?? null : null;
 
   return (
-    <div
-      className="relative h-[100dvh] w-full bg-black text-white overflow-hidden select-none"
-      onWheel={handleWheel}
-      onPointerDown={onSwipePointerDown}
-      onPointerMove={onSwipePointerMove}
-      onPointerUp={finishSwipe}
-      onPointerCancel={finishSwipe}
-      style={{ touchAction: "none" }}
-    >
-      {/* ── Top Overlay Bar ── */}
-      <header className="absolute top-0 left-0 right-0 z-30 flex items-center justify-between px-4 pt-3 pb-6 bg-gradient-to-b from-black/80 via-black/40 to-transparent pointer-events-none">
-        <div className="flex items-center gap-2.5 pointer-events-auto">
-          <Link
-            href="/"
-            className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-center text-lg active:scale-90 transition-transform"
-            aria-label="Home"
-          >
-            ←
-          </Link>
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-lg font-black tracking-tight">Reels</h1>
-              {reels.length > 0 && (
-                <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-white/15 text-white/90">
-                  {activeIndex + 1} / {reels.length}
-                </span>
-              )}
+    <div className="min-h-screen bg-[#18191a] text-white">
+      {/* ══════════════════════════════════════════════════
+          VIEW 1: REELS THUMBNAIL GRID (Initial Screen)
+         ══════════════════════════════════════════════════ */}
+      {activeIndex === null && (
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 pb-12">
+          {/* Header */}
+          <header className="sticky top-0 z-30 -mx-3 sm:-mx-6 px-3 sm:px-6 py-3.5 bg-[#18191a]/90 backdrop-blur-md border-b border-white/10 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <Link
+                href="/"
+                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/15 border border-white/10 flex items-center justify-center text-lg active:scale-90 transition-all"
+                aria-label="Home"
+              >
+                ←
+              </Link>
+              <div>
+                <div className="flex items-center gap-2">
+                  <h1 className="text-xl sm:text-2xl font-black tracking-tight">Reels</h1>
+                  {reels.length > 0 && (
+                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-white/10 text-white/75">
+                      {reels.length}
+                    </span>
+                  )}
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            setFormError("");
-            setShowAddModal(true);
-          }}
-          className="pointer-events-auto flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-fuchsia-500 to-rose-500 text-white text-sm font-black shadow-lg shadow-rose-500/30 active:scale-95 transition-transform"
+            <button
+              type="button"
+              onClick={() => {
+                setFormError("");
+                setShowAddModal(true);
+              }}
+              className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-fuchsia-500 to-rose-500 text-white text-sm font-black shadow-lg shadow-rose-500/25 active:scale-95 transition-transform"
+            >
+              <span className="text-base leading-none">＋</span>
+              <span>Reel нэмэх</span>
+            </button>
+          </header>
+
+          {/* Grid Body */}
+          {loading ? (
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7 gap-2.5 sm:gap-3 pt-4">
+              {Array.from({ length: 14 }).map((_, i) => (
+                <div
+                  key={i}
+                  className="aspect-[9/16] rounded-xl bg-white/5 animate-pulse border border-white/5"
+                />
+              ))}
+            </div>
+          ) : reels.length === 0 ? (
+            <EmptyReelsState
+              urlInput={urlInput}
+              titleInput={titleInput}
+              setUrlInput={setUrlInput}
+              setTitleInput={setTitleInput}
+              parsedLines={parsedLines}
+              formError={formError}
+              submitting={submitting}
+              onPaste={handlePasteFromClipboard}
+              onSubmit={handleAddReels}
+            />
+          ) : (
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7 gap-2.5 sm:gap-3 pt-4">
+              {reels.map((reel, idx) => (
+                <ReelGridCard
+                  key={reel._id}
+                  reel={reel}
+                  index={idx}
+                  onOpen={() => setActiveIndex(idx)}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ══════════════════════════════════════════════════
+          VIEW 2: FULL-SCREEN SWIPE REELS PLAYER
+         ══════════════════════════════════════════════════ */}
+      {activeIndex !== null && (
+        <div
+          className="fixed inset-0 z-40 h-[100dvh] w-full bg-black text-white overflow-hidden select-none"
+          onWheel={handleWheel}
+          onPointerDown={onSwipePointerDown}
+          onPointerMove={onSwipePointerMove}
+          onPointerUp={finishSwipe}
+          onPointerCancel={finishSwipe}
+          style={{ touchAction: "none" }}
         >
-          <span className="text-base leading-none">＋</span>
-          <span>Reel нэмэх</span>
-        </button>
-      </header>
+          {/* Top Overlay Bar */}
+          <header className="absolute top-0 left-0 right-0 z-30 flex items-center justify-between px-4 pt-3 pb-6 bg-gradient-to-b from-black/80 via-black/40 to-transparent pointer-events-none">
+            <div className="flex items-center gap-2.5 pointer-events-auto">
+              <button
+                type="button"
+                onClick={() => setActiveIndex(null)}
+                className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-center text-lg active:scale-90 transition-transform"
+                aria-label="Back to Reels grid"
+              >
+                ←
+              </button>
+              <div className="flex items-center gap-2">
+                <h1 className="text-lg font-black tracking-tight">Reels</h1>
+                {reels.length > 0 && (
+                  <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-white/15 text-white/90">
+                    {activeIndex + 1} / {reels.length}
+                  </span>
+                )}
+              </div>
+            </div>
 
-      {/* ── Main Content ── */}
-      {loading ? (
-        <div className="h-full w-full flex flex-col items-center justify-center gap-3 text-white/60">
-          <div className="text-4xl animate-pulse">🎞️</div>
-          <p className="text-sm font-bold">Ачаалж байна...</p>
-        </div>
-      ) : reels.length === 0 ? (
-        <EmptyReelsState
-          urlInput={urlInput}
-          titleInput={titleInput}
-          setUrlInput={setUrlInput}
-          setTitleInput={setTitleInput}
-          parsedLines={parsedLines}
-          formError={formError}
-          submitting={submitting}
-          onPaste={handlePasteFromClipboard}
-          onSubmit={handleAddReels}
-        />
-      ) : (
-        <>
-          {/* ── Vertical Swipe Track ── */}
+            <button
+              type="button"
+              onClick={() => {
+                setFormError("");
+                setShowAddModal(true);
+              }}
+              className="pointer-events-auto flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-fuchsia-500 to-rose-500 text-white text-sm font-black shadow-lg shadow-rose-500/30 active:scale-95 transition-transform"
+            >
+              <span className="text-base leading-none">＋</span>
+              <span>Reel нэмэх</span>
+            </button>
+          </header>
+
+          {/* Vertical Swipe Track */}
           <div className="relative h-full w-full overflow-hidden">
             {reels.map((reel, idx) => {
-              // Only render active slide and immediate neighbors for performance
               if (Math.abs(idx - activeIndex) > 1) return null;
 
               const offsetPct = (idx - activeIndex) * 100;
@@ -361,16 +433,15 @@ export default function ReelsPage() {
                         onMutedStateChange={setActualMuted}
                       />
                     ) : (
-                      <div className="flex flex-col items-center justify-center gap-3 px-6 text-center text-white/60">
-                        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-fuchsia-500/30 to-rose-500/30 border border-white/15 flex items-center justify-center text-3xl">
-                          🎞️
-                        </div>
-                        <p className="text-sm font-bold text-white/90">
-                          {reel.title || `Reel #${reel.reelId}`}
-                        </p>
-                        <p className="text-xs text-white/40">
-                          {idx > activeIndex ? "Дараагийн Reel" : "Өмнөх Reel"}
-                        </p>
+                      // Show the neighbor's thumbnail while dragging!
+                      <div className="relative w-full h-full bg-neutral-950">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={`/api/reels/thumbnail?url=${encodeURIComponent(reel.url)}`}
+                          alt=""
+                          className="w-full h-full object-cover opacity-80"
+                          draggable={false}
+                        />
                       </div>
                     )}
                   </div>
@@ -379,17 +450,7 @@ export default function ReelsPage() {
             })}
           </div>
 
-          {/* ── Edge Swipe Strips (always catch thumb swipe on mobile) ── */}
-          <div
-            className="absolute top-16 bottom-14 left-0 w-7 z-20 md:hidden"
-            aria-hidden="true"
-          />
-          <div
-            className="absolute top-16 bottom-14 right-0 w-14 z-20 md:hidden"
-            aria-hidden="true"
-          />
-
-          {/* ── Right Action & Thumb-Swipe Rail ── */}
+          {/* Right Action Rail */}
           <div className="absolute right-2 sm:right-5 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center gap-3 py-8 pl-3 pr-1">
             <button
               type="button"
@@ -452,12 +513,12 @@ export default function ReelsPage() {
             )}
           </div>
 
-          {/* ── Bottom Info & Swipe Hint Pill ── */}
+          {/* Bottom Info Pill */}
           {activeReel && (
             <div className="absolute bottom-3 left-4 right-20 z-20 pointer-events-none flex items-end justify-between">
               <div className="bg-black/50 backdrop-blur-md border border-white/10 rounded-2xl px-3.5 py-2 max-w-[260px]">
                 <p className="text-xs font-bold text-white truncate">
-                  {activeReel.title || `Reel #${activeReel.reelId}`}
+                  {activeReel.title || `Reel #${activeIndex + 1}`}
                 </p>
                 {reels.length > 1 && (
                   <p className="text-[10px] text-white/55 mt-0.5">
@@ -467,7 +528,7 @@ export default function ReelsPage() {
               </div>
             </div>
           )}
-        </>
+        </div>
       )}
 
       {/* ── Toast Notification ── */}
@@ -646,6 +707,65 @@ export default function ReelsPage() {
   );
 }
 
+function ReelGridCard({
+  reel,
+  index,
+  onOpen,
+}: {
+  reel: IReel;
+  index: number;
+  onOpen: () => void;
+}) {
+  const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      className="group relative aspect-[9/16] w-full rounded-xl overflow-hidden bg-neutral-900 border border-white/10 text-left shadow-md hover:border-white/25 active:scale-[0.97] transition-all focus:outline-none focus:ring-2 focus:ring-fuchsia-500"
+    >
+      {/* Loading shimmer */}
+      {!loaded && !failed && (
+        <div className="absolute inset-0 bg-gradient-to-br from-neutral-800 via-neutral-900 to-neutral-800 animate-pulse" />
+      )}
+
+      {/* Reel Cover Thumbnail */}
+      {!failed ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={`/api/reels/thumbnail?url=${encodeURIComponent(reel.url)}`}
+          alt={reel.title || `Reel #${index + 1}`}
+          loading="lazy"
+          decoding="async"
+          onLoad={() => setLoaded(true)}
+          onError={() => setFailed(true)}
+          className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 ${
+            loaded ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      ) : (
+        <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-fuchsia-950/60 to-neutral-900 text-white/60 p-3">
+          <span className="text-3xl">🎞️</span>
+          <span className="text-[11px] font-bold text-center truncate w-full">
+            {reel.title || `Reel #${index + 1}`}
+          </span>
+        </div>
+      )}
+
+      {/* Subtle bottom gradient + play indicator */}
+      <div className="absolute inset-x-0 bottom-0 pt-8 pb-2 px-2.5 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-center justify-between gap-1.5">
+        <div className="flex items-center gap-1 min-w-0">
+          <span className="text-[10px] text-white/90 leading-none">▶</span>
+          <span className="text-[11px] font-bold text-white/90 truncate drop-shadow">
+            {reel.title || `#${index + 1}`}
+          </span>
+        </div>
+      </div>
+    </button>
+  );
+}
+
 function EmptyReelsState({
   urlInput,
   titleInput,
@@ -668,7 +788,7 @@ function EmptyReelsState({
   onSubmit: (e: React.FormEvent) => void;
 }) {
   return (
-    <div className="h-full w-full flex items-center justify-center px-5 pt-16 pb-8">
+    <div className="min-h-[75dvh] w-full flex items-center justify-center px-2 py-8">
       <div className="w-full max-w-md rounded-3xl bg-white/5 border border-white/10 p-6 backdrop-blur-md">
         <div className="text-center mb-5">
           <div className="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-fuchsia-500 to-rose-500 flex items-center justify-center text-3xl shadow-lg shadow-rose-500/30">
