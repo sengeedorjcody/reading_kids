@@ -104,19 +104,27 @@ export default function HomePage() {
   const pointerStart = useRef<{ x: number; y: number; id: string } | null>(null);
 
   useEffect(() => {
-    fetch("/api/home-layout")
-      .then((r) => r.json())
-      .then((data) => {
-        const merged = data.items && data.items.length > 0 ? mergeWithDefaults(data.items) : defaultItems();
-        setItems(merged);
-        setSavedItems(merged);
-      })
-      .catch(() => {});
+    Promise.all([
+      fetch("/api/home-layout").then((r) => r.json()).catch(() => ({})),
+      fetch("/api/sections").then((r) => r.json()).catch(() => ({})),
+    ]).then(([layoutData, sectionsData]) => {
+      const homeHiddenList: string[] = sectionsData.homeHidden ?? sectionsData.hidden ?? [];
+      setHiddenHrefs(new Set(homeHiddenList));
 
-    fetch("/api/sections")
-      .then((r) => r.json())
-      .then((data) => setHiddenHrefs(new Set(data.hidden ?? [])))
-      .catch(() => {});
+      let merged: HomeItem[];
+      if (layoutData.items && layoutData.items.length > 0) {
+        merged = mergeWithDefaults(layoutData.items);
+      } else if (Array.isArray(sectionsData.homeOrder) && sectionsData.homeOrder.length > 0) {
+        const orderedItems: HomeItem[] = sectionsData.homeOrder
+          .filter((h: string) => APPS_BY_HREF.has(h))
+          .map((href: string) => ({ id: href, type: "app" as const, href }));
+        merged = mergeWithDefaults(orderedItems);
+      } else {
+        merged = defaultItems();
+      }
+      setItems(merged);
+      setSavedItems(merged);
+    });
   }, []);
 
   // Hidden sections (toggled off in /admin/sections) disappear from the grid

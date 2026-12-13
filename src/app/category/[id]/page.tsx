@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CATEGORY_BY_ID } from "@/constants/categories";
 import { SECTION_CATALOG, SECTION_CATALOG_BY_HREF, type SectionMeta } from "@/constants/sections";
@@ -8,16 +9,24 @@ import { SECTION_CATALOG, SECTION_CATALOG_BY_HREF, type SectionMeta } from "@/co
 export default function CategoryPage({ params }: { params: { id: string } }) {
   const category = CATEGORY_BY_ID.get(params.id);
   const [hiddenHrefs, setHiddenHrefs] = useState<Set<string>>(new Set());
+  const [orderedHrefs, setOrderedHrefs] = useState<string[] | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     fetch("/api/sections")
       .then((r) => r.json())
-      .then((data) => setHiddenHrefs(new Set(data.hidden ?? [])))
+      .then((data) => {
+        setHiddenHrefs(new Set(data.hidden ?? []));
+        if (Array.isArray(data.categories?.[params.id])) {
+          setOrderedHrefs(data.categories[params.id]);
+        }
+      })
       .catch(() => {});
-  }, []);
+  }, [params.id]);
 
   if (!category) notFound();
+
+  const effectiveHrefs = orderedHrefs ?? category.hrefs;
 
   const q = searchQuery.trim().toLowerCase();
   const items = q
@@ -27,7 +36,7 @@ export default function CategoryPage({ params }: { params: { id: string } }) {
           s.href.toLowerCase().includes(q) ||
           (s.keywords ?? []).some((k) => k.toLowerCase().includes(q))
       )
-    : category.hrefs
+    : effectiveHrefs
         .map((href) => SECTION_CATALOG_BY_HREF.get(href))
         .filter((s): s is SectionMeta => s !== undefined && !hiddenHrefs.has(s.href));
 
@@ -71,7 +80,7 @@ export default function CategoryPage({ params }: { params: { id: string } }) {
       <div className="flex-1 px-5">
         <div className="grid grid-cols-4 gap-x-4 gap-y-6 max-w-4xl mx-auto">
           {items.map((s) => (
-            <a
+            <Link
               key={s.href}
               href={s.href}
               className="flex flex-col items-center gap-2 active:scale-90 transition-transform"
@@ -93,7 +102,7 @@ export default function CategoryPage({ params }: { params: { id: string } }) {
               >
                 {s.label}
               </span>
-            </a>
+            </Link>
           ))}
         </div>
 
