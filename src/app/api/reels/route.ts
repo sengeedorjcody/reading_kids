@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
 import { connectDB } from "@/lib/db/mongoose";
 import Reel from "@/lib/db/models/Reel";
 import { parseFacebookReelUrl, type ParsedFacebookReel } from "@/lib/reels/parseFacebookReelUrl";
@@ -38,6 +40,12 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const session = await getServerSession(authOptions);
+  const isAdmin = Boolean(session?.user && (session.user as { isAdmin?: boolean }).isAdmin);
+  if (!isAdmin) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
   await connectDB();
   const body = await req.json();
 

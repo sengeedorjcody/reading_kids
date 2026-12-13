@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import Link from "next/link";
+import { useSession } from "next-auth/react";
 import type { IReel } from "@/lib/db/models/Reel";
 import { parseFacebookReelUrl } from "@/lib/reels/parseFacebookReelUrl";
 import FacebookReelPlayer, { prefetchReelStream } from "@/components/reels/FacebookReelPlayer";
@@ -13,6 +14,9 @@ const WHEEL_LOCK_MS = 480;
 const AUTOPLAY_NEXT_KEY = "reels-autoplay-next";
 
 export default function ReelsPage() {
+  const { data: session } = useSession();
+  const isAdmin = Boolean(session?.user && (session.user as { isAdmin?: boolean }).isAdmin);
+
   const [reels, setReels] = useState<IReel[]>([]);
   const [loading, setLoading] = useState(true);
   // null = Reels Grid view (initial); number = Full-screen swipe player at that index
@@ -334,17 +338,19 @@ export default function ReelsPage() {
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                setFormError("");
-                setShowAddModal(true);
-              }}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-fuchsia-500 to-rose-500 text-white text-sm font-black shadow-lg shadow-rose-500/25 active:scale-95 transition-transform"
-            >
-              <span className="text-base leading-none">＋</span>
-              <span>Reel нэмэх</span>
-            </button>
+            {isAdmin && (
+              <button
+                type="button"
+                onClick={() => {
+                  setFormError("");
+                  setShowAddModal(true);
+                }}
+                className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-fuchsia-500 to-rose-500 text-white text-sm font-black shadow-lg shadow-rose-500/25 active:scale-95 transition-transform"
+              >
+                <span className="text-base leading-none">＋</span>
+                <span>Reel нэмэх</span>
+              </button>
+            )}
           </header>
 
           {/* Grid Body */}
@@ -358,17 +364,24 @@ export default function ReelsPage() {
               ))}
             </div>
           ) : reels.length === 0 ? (
-            <EmptyReelsState
-              urlInput={urlInput}
-              titleInput={titleInput}
-              setUrlInput={setUrlInput}
-              setTitleInput={setTitleInput}
-              parsedLines={parsedLines}
-              formError={formError}
-              submitting={submitting}
-              onPaste={handlePasteFromClipboard}
-              onSubmit={handleAddReels}
-            />
+            isAdmin ? (
+              <EmptyReelsState
+                urlInput={urlInput}
+                titleInput={titleInput}
+                setUrlInput={setUrlInput}
+                setTitleInput={setTitleInput}
+                parsedLines={parsedLines}
+                formError={formError}
+                submitting={submitting}
+                onPaste={handlePasteFromClipboard}
+                onSubmit={handleAddReels}
+              />
+            ) : (
+              <div className="min-h-[60dvh] flex flex-col items-center justify-center text-white/50 gap-2">
+                <span className="text-4xl">🎞️</span>
+                <p className="text-sm font-bold">Одоогоор Reel байхгүй байна</p>
+              </div>
+            )
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7 gap-2.5 sm:gap-3 pt-4">
               {reels.map((reel, idx) => (
@@ -418,17 +431,19 @@ export default function ReelsPage() {
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                setFormError("");
-                setShowAddModal(true);
-              }}
-              className="pointer-events-auto flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-fuchsia-500 to-rose-500 text-white text-sm font-black shadow-lg shadow-rose-500/30 active:scale-95 transition-transform"
-            >
-              <span className="text-base leading-none">＋</span>
-              <span>Reel нэмэх</span>
-            </button>
+            {isAdmin && (
+              <button
+                type="button"
+                onClick={() => {
+                  setFormError("");
+                  setShowAddModal(true);
+                }}
+                className="pointer-events-auto flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-fuchsia-500 to-rose-500 text-white text-sm font-black shadow-lg shadow-rose-500/30 active:scale-95 transition-transform"
+              >
+                <span className="text-base leading-none">＋</span>
+                <span>Reel нэмэх</span>
+              </button>
+            )}
           </header>
 
           {/* Vertical Swipe Track */}
@@ -560,6 +575,22 @@ export default function ReelsPage() {
               >
                 ↗️
               </a>
+            )}
+
+            {isAdmin && activeReel && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (window.confirm("Энэ Reel-ийг устгах уу?")) {
+                    handleDeleteReel(activeReel._id);
+                  }
+                }}
+                aria-label="Delete Reel"
+                title="Reel устгах"
+                className="w-12 h-12 rounded-full bg-rose-500/25 hover:bg-rose-500/40 backdrop-blur-md border border-rose-400/40 flex items-center justify-center text-base shadow-lg active:scale-90 transition-all"
+              >
+                🗑️
+              </button>
             )}
           </div>
 
@@ -738,14 +769,20 @@ export default function ReelsPage() {
                       </p>
                     </button>
 
-                    <button
-                      type="button"
-                      onClick={() => handleDeleteReel(r._id)}
-                      className="w-9 h-9 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 flex items-center justify-center text-sm shrink-0 active:scale-90"
-                      aria-label="Delete reel"
-                    >
-                      🗑️
-                    </button>
+                    {isAdmin && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (window.confirm("Энэ Reel-ийг устгах уу?")) {
+                            handleDeleteReel(r._id);
+                          }
+                        }}
+                        className="w-9 h-9 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 flex items-center justify-center text-sm shrink-0 active:scale-90"
+                        aria-label="Delete reel"
+                      >
+                        🗑️
+                      </button>
+                    )}
                   </div>
                 );
               })}
