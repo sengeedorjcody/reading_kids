@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import HomeDateWidget from "@/components/HomeDateWidget";
@@ -512,9 +513,9 @@ function AppIconView({
   if (suppressNav) return content;
 
   return (
-    <a href={meta.href} onClick={onNavigate} className="active:scale-90 transition-transform block">
+    <Link href={meta.href} onClick={onNavigate} className="active:scale-90 transition-transform block">
       {content}
-    </a>
+    </Link>
   );
 }
 
