@@ -4,12 +4,23 @@ import { useEffect, useState } from "react";
 
 const KEY = "drivingTestLang.v1";
 
-/** JP / Romaji / MN / EN visibility toggles, remembered in localStorage (shared by the quiz and hazard pages). */
+export type TextSize = "sm" | "md" | "lg" | "xl";
+export const TEXT_SIZES: readonly TextSize[] = ["sm", "md", "lg", "xl"] as const;
+
+export const TEXT_SIZE_CLASSES: Record<TextSize, { ja: string; sub: string; explain: string }> = {
+  sm: { ja: "text-base", sub: "text-xs", explain: "text-xs" },
+  md: { ja: "text-lg", sub: "text-sm", explain: "text-sm" },
+  lg: { ja: "text-xl", sub: "text-base", explain: "text-base" },
+  xl: { ja: "text-2xl", sub: "text-lg", explain: "text-lg" },
+};
+
+/** JP / Romaji / MN / EN visibility toggles and text size, remembered in localStorage (shared by the quiz and hazard pages). */
 export function useLangPrefs() {
   const [showJa, setShowJa] = useState(true);
   const [showRomaji, setShowRomaji] = useState(false);
   const [showMn, setShowMn] = useState(true);
   const [showEn, setShowEn] = useState(false);
+  const [textSize, setTextSize] = useState<TextSize>("md");
   const [loaded, setLoaded] = useState(false);
 
   // Read after mount so server and first client render match.
@@ -17,11 +28,12 @@ export function useLangPrefs() {
     try {
       const raw = localStorage.getItem(KEY);
       if (raw) {
-        const v = JSON.parse(raw) as { ja?: boolean; romaji?: boolean; mn?: boolean; en?: boolean };
+        const v = JSON.parse(raw) as { ja?: boolean; romaji?: boolean; mn?: boolean; en?: boolean; size?: TextSize };
         if (typeof v.ja === "boolean") setShowJa(v.ja);
         if (typeof v.romaji === "boolean") setShowRomaji(v.romaji);
         if (typeof v.mn === "boolean") setShowMn(v.mn);
         if (typeof v.en === "boolean") setShowEn(v.en);
+        if (v.size && TEXT_SIZES.includes(v.size)) setTextSize(v.size);
       }
     } catch {
       /* storage unavailable: keep defaults */
@@ -32,11 +44,25 @@ export function useLangPrefs() {
   useEffect(() => {
     if (!loaded) return;
     try {
-      localStorage.setItem(KEY, JSON.stringify({ ja: showJa, romaji: showRomaji, mn: showMn, en: showEn }));
+      localStorage.setItem(KEY, JSON.stringify({ ja: showJa, romaji: showRomaji, mn: showMn, en: showEn, size: textSize }));
     } catch {
       /* ignore */
     }
-  }, [loaded, showJa, showRomaji, showMn, showEn]);
+  }, [loaded, showJa, showRomaji, showMn, showEn, textSize]);
 
-  return { showJa, setShowJa, showRomaji, setShowRomaji, showMn, setShowMn, showEn, setShowEn };
+  function stepTextSize(delta: -1 | 1) {
+    setTextSize((cur) => {
+      const i = TEXT_SIZES.indexOf(cur);
+      const next = Math.max(0, Math.min(TEXT_SIZES.length - 1, i + delta));
+      return TEXT_SIZES[next];
+    });
+  }
+
+  return {
+    showJa, setShowJa,
+    showRomaji, setShowRomaji,
+    showMn, setShowMn,
+    showEn, setShowEn,
+    textSize, setTextSize, stepTextSize,
+  };
 }

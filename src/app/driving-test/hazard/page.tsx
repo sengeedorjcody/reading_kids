@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useSpeech } from "@/hooks/useSpeech";
 import { hazardImageUrl } from "@/data/drivingTest";
 import { HAZARD, type HazardQuestion } from "@/data/driving/hazard";
-import { useLangPrefs } from "@/hooks/useLangPrefs";
+import { TEXT_SIZE_CLASSES, TEXT_SIZES, useLangPrefs } from "@/hooks/useLangPrefs";
 import QuitDialog, { useBackGuard } from "@/components/QuitDialog";
 import { LoaderOverlay } from "@/components/NavigationLoader";
 import QuestionImage from "@/components/QuestionImage";
@@ -36,7 +36,8 @@ export default function HazardPage() {
   const [picks, setPicks] = useState<Picks>([undefined, undefined, undefined]);
   const [checked, setChecked] = useState(false);
   const [results, setResults] = useState<Record<number, Picks>>({});
-  const { showJa, setShowJa, showRomaji, setShowRomaji, showMn, setShowMn, showEn, setShowEn } = useLangPrefs();
+  const { showJa, setShowJa, showRomaji, setShowRomaji, showMn, setShowMn, showEn, setShowEn, textSize, stepTextSize } = useLangPrefs();
+  const ts = TEXT_SIZE_CLASSES[textSize];
   const { speak, stop } = useSpeech();
   const topRef = useRef<HTMLDivElement>(null);
   const [quitOpen, setQuitOpen] = useState(false);
@@ -299,7 +300,23 @@ export default function HazardPage() {
           ✕ Гарах
         </button>
         <span className="text-white/60 text-sm font-black">{idx + 1} / {questions.length}</span>
-        <div className="flex gap-1">
+        <div className="flex gap-1 items-center">
+          <button
+            onClick={() => stepTextSize(-1)}
+            disabled={textSize === TEXT_SIZES[0]}
+            aria-label="Үсэг жижигрүүлэх"
+            className="text-xs font-black px-2 py-1 rounded-full bg-white/10 text-white/80 disabled:opacity-30 active:scale-95"
+          >
+            A-
+          </button>
+          <button
+            onClick={() => stepTextSize(1)}
+            disabled={textSize === TEXT_SIZES[TEXT_SIZES.length - 1]}
+            aria-label="Үсэг томруулах"
+            className="text-xs font-black px-2 py-1 rounded-full bg-white/10 text-white/80 disabled:opacity-30 active:scale-95 mr-1"
+          >
+            A+
+          </button>
           {([["JP", showJa, setShowJa], ["Romaji", showRomaji, setShowRomaji], ["MN", showMn, setShowMn], ["EN", showEn, setShowEn]] as const).map(([label, on, set]) => (
             <button
               key={label}
@@ -350,10 +367,10 @@ export default function HazardPage() {
               </button>
             </div>
             {img && <QuestionImage src={img} />}
-            {showJa && <p className="text-lg lg:text-base font-bold leading-relaxed">{q.ja}</p>}
-            {showRomaji && q.romaji && <p className="text-sm lg:text-xs text-sky-700 mt-2 lg:mt-1 leading-relaxed font-medium">{q.romaji}</p>}
-            {showMn && <p className="font-mn text-sm text-slate-500 mt-2 lg:mt-1 leading-relaxed">{q.mn}</p>}
-            {showEn && <p className="text-sm lg:text-xs text-slate-400 mt-1 leading-relaxed">{q.en}</p>}
+            {showJa && <p className={`${ts.ja} font-bold leading-relaxed`}>{q.ja}</p>}
+            {showRomaji && q.romaji && <p className={`${ts.sub} text-sky-700 mt-2 lg:mt-1 leading-relaxed font-medium`}>{q.romaji}</p>}
+            {showMn && <p className={`font-mn ${ts.sub} text-slate-500 mt-2 lg:mt-1 leading-relaxed`}>{q.mn}</p>}
+            {showEn && <p className={`${ts.sub} text-slate-400 mt-1 leading-relaxed`}>{q.en}</p>}
           </div>
 
           {checked && (
@@ -362,14 +379,14 @@ export default function HazardPage() {
                 {ok ? "✅ Бүгд зөв!" : "❌ Алдаа байна — ногоон нь зөв хариулт"}
               </div>
               {q.explainJa ? (
-                <p className="text-xs leading-relaxed">
+                <p className={`${ts.explain} leading-relaxed`}>
                   {showJa && q.explainJa}
                   {showRomaji && q.explainRomaji && <span className="block text-sky-200 mt-1">{q.explainRomaji}</span>}
                   {showMn && q.explainMn && <span className="font-mn block text-white/60 mt-1">{q.explainMn}</span>}
                   {showEn && q.explainEn && <span className="block text-white/50 mt-1">{q.explainEn}</span>}
                 </p>
               ) : (
-                <p className="text-xs text-white/50">Энэ асуултад тусгай тайлбар байхгүй.</p>
+                <p className={`${ts.explain} text-white/50`}>Энэ асуултад тусгай тайлбар байхгүй.</p>
               )}
             </div>
           )}
@@ -406,7 +423,7 @@ export default function HazardPage() {
                 >
                   <div className="flex gap-2">
                     <span className="font-black text-lg lg:text-base leading-snug">{MARKS[i]}</span>
-                    <div className="flex-1 text-sm lg:text-xs leading-relaxed">
+                    <div className={`flex-1 ${ts.sub} leading-relaxed`}>
                       {showJa && <p className="font-bold">{s.ja}</p>}
                       {showRomaji && s.romaji && <p className="text-sky-200 mt-1">{s.romaji}</p>}
                       {showMn && <p className="font-mn text-white/70 mt-1">{s.mn}</p>}
@@ -446,14 +463,14 @@ export default function HazardPage() {
                 {ok ? "✅ Бүгд зөв!" : "❌ Алдаа байна — ногоон нь зөв хариулт"}
               </div>
               {q.explainJa ? (
-                <p className="text-sm leading-relaxed">
+                <p className={`${ts.explain} leading-relaxed`}>
                   {showJa && q.explainJa}
                   {showRomaji && q.explainRomaji && <span className="block text-sky-200 mt-1">{q.explainRomaji}</span>}
                   {showMn && q.explainMn && <span className="font-mn block text-white/60 mt-1">{q.explainMn}</span>}
                   {showEn && q.explainEn && <span className="block text-white/50 mt-1">{q.explainEn}</span>}
                 </p>
               ) : (
-                <p className="text-sm text-white/50">Энэ асуултад тусгай тайлбар байхгүй.</p>
+                <p className={`${ts.explain} text-white/50`}>Энэ асуултад тусгай тайлбар байхгүй.</p>
               )}
             </div>
           )}

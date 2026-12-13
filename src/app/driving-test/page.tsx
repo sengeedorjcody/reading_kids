@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useSpeech } from "@/hooks/useSpeech";
 import { ITEMS, QUESTIONS, isNewItem, itemLabel, type DrivingQuestion } from "@/data/drivingTest";
 import { HAZARD } from "@/data/driving/hazard";
-import { useLangPrefs } from "@/hooks/useLangPrefs";
+import { TEXT_SIZE_CLASSES, TEXT_SIZES, useLangPrefs } from "@/hooks/useLangPrefs";
 import QuitDialog, { useBackGuard } from "@/components/QuitDialog";
 import { LoaderOverlay } from "@/components/NavigationLoader";
 import QuestionImage from "@/components/QuestionImage";
@@ -75,7 +75,8 @@ export default function DrivingTestPage() {
   const [questions, setQuestions] = useState<DrivingQuestion[]>([]);
   const [idx, setIdx] = useState(0);
   const [answers, setAnswers] = useState<Record<string, boolean>>({});
-  const { showJa, setShowJa, showRomaji, setShowRomaji, showMn, setShowMn, showEn, setShowEn } = useLangPrefs();
+  const { showJa, setShowJa, showRomaji, setShowRomaji, showMn, setShowMn, showEn, setShowEn, textSize, stepTextSize } = useLangPrefs();
+  const ts = TEXT_SIZE_CLASSES[textSize];
   const [wrongIds, setWrongIds] = useState<string[]>([]);
   const [elapsed, setElapsed] = useState(0);
   const startedAt = useRef(0);
@@ -501,7 +502,23 @@ export default function DrivingTestPage() {
         <span className="text-white/60 text-sm font-black">
           {idx + 1} / {questions.length} · ⏱ {fmtTime(elapsed)}
         </span>
-        <div className="flex gap-1">
+        <div className="flex gap-1 items-center">
+          <button
+            onClick={() => stepTextSize(-1)}
+            disabled={textSize === TEXT_SIZES[0]}
+            aria-label="Үсэг жижигрүүлэх"
+            className="text-xs font-black px-2 py-1 rounded-full bg-white/10 text-white/80 disabled:opacity-30 active:scale-95"
+          >
+            A-
+          </button>
+          <button
+            onClick={() => stepTextSize(1)}
+            disabled={textSize === TEXT_SIZES[TEXT_SIZES.length - 1]}
+            aria-label="Үсэг томруулах"
+            className="text-xs font-black px-2 py-1 rounded-full bg-white/10 text-white/80 disabled:opacity-30 active:scale-95 mr-1"
+          >
+            A+
+          </button>
           <button
             onClick={() => setShowJa((v) => !v)}
             className={`text-xs font-black px-2.5 py-1 rounded-full ${showJa ? "bg-white text-slate-800" : "bg-white/10 text-white/70"}`}
@@ -590,10 +607,10 @@ export default function DrivingTestPage() {
                 <QuestionImage src={q.image} />
               </div>
             )}
-            {showJa && <p className="text-lg lg:text-base font-bold leading-relaxed">{q.ja}</p>}
-            {showRomaji && q.romaji && <p className="text-sm lg:text-xs text-sky-700 mt-2 lg:mt-1.5 leading-relaxed font-medium">{q.romaji}</p>}
-            {showMn && <p className="font-mn text-sm text-slate-500 mt-3 lg:mt-2 leading-relaxed">{q.mn}</p>}
-            {showEn && <p className="text-sm lg:text-xs text-slate-400 mt-2 lg:mt-1.5 leading-relaxed">{q.en}</p>}
+            {showJa && <p className={`${ts.ja} font-bold leading-relaxed`}>{q.ja}</p>}
+            {showRomaji && q.romaji && <p className={`${ts.sub} text-sky-700 mt-2 lg:mt-1.5 leading-relaxed font-medium`}>{q.romaji}</p>}
+            {showMn && <p className={`font-mn ${ts.sub} text-slate-500 mt-3 lg:mt-2 leading-relaxed`}>{q.mn}</p>}
+            {showEn && <p className={`${ts.sub} text-slate-400 mt-2 lg:mt-1.5 leading-relaxed`}>{q.en}</p>}
           </div>
 
           <div className="grid grid-cols-2 gap-3 mt-4 lg:mt-3 shrink-0">
@@ -627,14 +644,14 @@ export default function DrivingTestPage() {
                   {isCorrect ? "✅ Зөв!" : `❌ Буруу — зөв хариулт ${q.answer ? "○" : "×"}`}
                 </div>
                 {q.explainJa ? (
-                  <p className="text-sm lg:text-xs leading-relaxed">
+                  <p className={`${ts.explain} leading-relaxed`}>
                     {showJa && q.explainJa}
                     {showRomaji && q.explainRomaji && <span className="block text-sky-200 mt-1">{q.explainRomaji}</span>}
                     {showMn && q.explainMn && <span className="font-mn block text-white/60 mt-1">{q.explainMn}</span>}
                     {showEn && q.explainEn && <span className="block text-white/50 mt-1">{q.explainEn}</span>}
                   </p>
                 ) : (
-                  <p className="text-sm lg:text-xs text-white/50">Энэ асуултад тусгай тайлбар байхгүй.</p>
+                  <p className={`${ts.explain} text-white/50`}>Энэ асуултад тусгай тайлбар байхгүй.</p>
                 )}
               </div>
               <button
