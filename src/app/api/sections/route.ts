@@ -6,6 +6,8 @@ import Section from "@/lib/db/models/Section";
 import HomeLayout, { type IHomeItem } from "@/lib/db/models/HomeLayout";
 import { resolveSectionsConfig, type RawSectionDoc } from "@/lib/sections/resolveSections";
 
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   await connectDB();
   const docs = await Section.find().lean<RawSectionDoc[]>();

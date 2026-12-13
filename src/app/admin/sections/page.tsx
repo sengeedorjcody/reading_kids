@@ -40,7 +40,7 @@ export default function AdminSectionsPage() {
   }, []);
 
   useEffect(() => {
-    fetch("/api/sections")
+    fetch("/api/sections", { cache: "no-store" })
       .then((r) => r.json())
       .then((data: ResolvedSectionsPayload) => applyPayload(data))
       .finally(() => setLoading(false));
@@ -107,54 +107,49 @@ export default function AdminSectionsPage() {
     toCatId: string,
     targetIndex?: number
   ) => {
-    setCategoriesMap((prev) => {
-      const next: Record<string, string[]> = {};
-      for (const k of Object.keys(prev)) next[k] = [...prev[k]];
+    const next: Record<string, string[]> = {};
+    for (const k of Object.keys(categoriesMap)) next[k] = [...categoriesMap[k]];
 
-      const fromList = next[fromCatId] ?? [];
-      const fromIdx = fromList.indexOf(href);
-      if (fromIdx === -1) return prev;
-      fromList.splice(fromIdx, 1);
+    const fromList = next[fromCatId] ?? [];
+    const fromIdx = fromList.indexOf(href);
+    if (fromIdx === -1) return;
+    fromList.splice(fromIdx, 1);
 
-      const toList = next[toCatId] ?? [];
-      let insertAt = targetIndex !== undefined ? targetIndex : toList.length;
-      if (fromCatId === toCatId && fromIdx < insertAt) {
-        insertAt = Math.max(0, insertAt - 1);
-      }
-      insertAt = Math.max(0, Math.min(insertAt, toList.length));
-      toList.splice(insertAt, 0, href);
-      next[fromCatId] = fromList;
-      next[toCatId] = toList;
+    const toList = next[toCatId] ?? [];
+    let insertAt = targetIndex !== undefined ? targetIndex : toList.length;
+    if (fromCatId === toCatId && fromIdx < insertAt) {
+      insertAt = Math.max(0, insertAt - 1);
+    }
+    insertAt = Math.max(0, Math.min(insertAt, toList.length));
+    toList.splice(insertAt, 0, href);
+    next[fromCatId] = fromList;
+    next[toCatId] = toList;
 
-      // Build bulk updates for affected categories
-      const affectedCats = fromCatId === toCatId ? [toCatId] : [fromCatId, toCatId];
-      const updates: Array<{ href: string; categoryId: string; categoryOrder: number }> = [];
-      for (const cid of affectedCats) {
-        (next[cid] ?? []).forEach((h, idx) => {
-          updates.push({ href: h, categoryId: cid, categoryOrder: idx });
-        });
-      }
-      persistUpdates(updates);
+    setCategoriesMap(next);
 
-      return next;
-    });
+    const affectedCats = fromCatId === toCatId ? [toCatId] : [fromCatId, toCatId];
+    const updates: Array<{ href: string; categoryId: string; categoryOrder: number }> = [];
+    for (const cid of affectedCats) {
+      (next[cid] ?? []).forEach((h, idx) => {
+        updates.push({ href: h, categoryId: cid, categoryOrder: idx });
+      });
+    }
+    persistUpdates(updates);
   };
 
   // ── Move section within Home sequence ──
   const moveInHome = (href: string, targetIndex: number) => {
-    setHomeOrder((prev) => {
-      const fromIdx = prev.indexOf(href);
-      if (fromIdx === -1) return prev;
-      const next = [...prev];
-      next.splice(fromIdx, 1);
-      let insertAt = targetIndex;
-      if (fromIdx < insertAt) insertAt = Math.max(0, insertAt - 1);
-      insertAt = Math.max(0, Math.min(insertAt, next.length));
-      next.splice(insertAt, 0, href);
+    const fromIdx = homeOrder.indexOf(href);
+    if (fromIdx === -1) return;
+    const next = [...homeOrder];
+    next.splice(fromIdx, 1);
+    let insertAt = targetIndex;
+    if (fromIdx < insertAt) insertAt = Math.max(0, insertAt - 1);
+    insertAt = Math.max(0, Math.min(insertAt, next.length));
+    next.splice(insertAt, 0, href);
 
-      persistUpdates(next.map((h, idx) => ({ href: h, homeOrder: idx })));
-      return next;
-    });
+    setHomeOrder(next);
+    persistUpdates(next.map((h, idx) => ({ href: h, homeOrder: idx })));
   };
 
   // Helper: find which category currently owns an href
