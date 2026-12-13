@@ -45,6 +45,8 @@ interface FacebookReelPlayerProps {
   title?: string;
   preferredMuted: boolean;
   isDragging?: boolean;
+  autoAdvance?: boolean;
+  onEnded?: () => void;
   onMutedStateChange?: (isMuted: boolean) => void;
 }
 
@@ -54,6 +56,8 @@ export default function FacebookReelPlayer({
   title,
   preferredMuted,
   isDragging = false,
+  autoAdvance = false,
+  onEnded,
   onMutedStateChange,
 }: FacebookReelPlayerProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -239,7 +243,7 @@ export default function FacebookReelPlayer({
           src={src}
           className="w-full h-full object-cover"
           playsInline
-          loop
+          loop={!autoAdvance}
           preload="auto"
           onCanPlay={() => setLoading(false)}
           onPlaying={() => {
@@ -247,6 +251,9 @@ export default function FacebookReelPlayer({
             setIsPaused(false);
           }}
           onPause={() => setIsPaused(true)}
+          onEnded={() => {
+            if (autoAdvance) onEnded?.();
+          }}
           onTimeUpdate={(e) => {
             const v = e.currentTarget;
             if (v.duration > 0) {

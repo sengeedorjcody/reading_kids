@@ -10,6 +10,7 @@ const SWIPE_DISTANCE_THRESHOLD = 65;
 const FLICK_DISTANCE_THRESHOLD = 28;
 const FLICK_TIME_THRESHOLD_MS = 220;
 const WHEEL_LOCK_MS = 480;
+const AUTOPLAY_NEXT_KEY = "reels-autoplay-next";
 
 export default function ReelsPage() {
   const [reels, setReels] = useState<IReel[]>([]);
@@ -18,6 +19,28 @@ export default function ReelsPage() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [preferredMuted, setPreferredMuted] = useState(false);
   const [actualMuted, setActualMuted] = useState(false);
+  const [autoPlayNext, setAutoPlayNext] = useState(false);
+
+  useEffect(() => {
+    try {
+      setAutoPlayNext(localStorage.getItem(AUTOPLAY_NEXT_KEY) === "true");
+    } catch {}
+  }, []);
+
+  const toggleAutoPlayNext = () => {
+    setAutoPlayNext((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(AUTOPLAY_NEXT_KEY, String(next));
+      } catch {}
+      showToast(
+        next
+          ? "Auto Play: Асаалаа — дуусахад дараагийн Reel рүү шилжинэ"
+          : "Auto Play: Унтраалаа — давтаж тоглоно"
+      );
+      return next;
+    });
+  };
 
   // Drag / swipe state
   const [dragOffsetY, setDragOffsetY] = useState(0);
@@ -85,6 +108,14 @@ export default function ReelsPage() {
     setActiveIndex((i) => {
       if (i === null) return null;
       return Math.min(i + 1, Math.max(reels.length - 1, 0));
+    });
+  }, [reels.length]);
+
+  const handleAutoAdvance = useCallback(() => {
+    if (reels.length <= 1) return;
+    setActiveIndex((i) => {
+      if (i === null) return null;
+      return i + 1 < reels.length ? i + 1 : 0;
     });
   }, [reels.length]);
 
@@ -430,6 +461,8 @@ export default function ReelsPage() {
                         title={reel.title}
                         preferredMuted={preferredMuted}
                         isDragging={isDragging}
+                        autoAdvance={autoPlayNext && reels.length > 1}
+                        onEnded={handleAutoAdvance}
                         onMutedStateChange={setActualMuted}
                       />
                     ) : (
@@ -485,6 +518,23 @@ export default function ReelsPage() {
               className="w-12 h-12 rounded-full bg-black/55 backdrop-blur-md border border-white/20 flex items-center justify-center text-lg shadow-lg active:scale-90 transition-all"
             >
               {actualMuted ? "🔇" : "🔊"}
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleAutoPlayNext}
+              aria-label={autoPlayNext ? "Auto Play On" : "Auto Play Off"}
+              title={autoPlayNext ? "Auto Play асаалттай" : "Auto Play унтраалттай"}
+              className={`w-12 h-12 rounded-full backdrop-blur-md border flex flex-col items-center justify-center shadow-lg active:scale-90 transition-all ${
+                autoPlayNext
+                  ? "bg-gradient-to-br from-fuchsia-500 to-rose-500 border-fuchsia-300/70 text-white shadow-rose-500/35"
+                  : "bg-black/55 border-white/20 text-white/75"
+              }`}
+            >
+              <span className="text-sm leading-none">⏭️</span>
+              <span className="text-[9px] font-black mt-0.5 leading-none">
+                {autoPlayNext ? "AUTO" : "Auto"}
+              </span>
             </button>
 
             <button
