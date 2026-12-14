@@ -3,21 +3,24 @@ export type SakuranboLocale = "ja" | "en" | "mn";
 
 export interface AdditionProblem {
   mode: "addition";
-  a: number; // 2..9
-  b: number; // 2..9, with a + b > 10
-  neededToMake10: number; // 10 - a
+  a: number;
+  b: number;
+  targetTen: number; // e.g. 10 for 8+5, 20 for 17+5
+  neededToMake10: number; // targetTen - a
   remainder: number; // b - neededToMake10
-  answer: number; // a + b (11..18)
+  canSplit: boolean; // true when a + b crosses a ten boundary
+  answer: number; // a + b
 }
 
 export interface SubtractionProblem {
   mode: "subtraction";
-  a: number; // 11..18 (11 <= a <= 19, b < 10, a - b < 10)
-  b: number; // 2..9
+  a: number;
+  b: number;
   tens: 10;
   ones: number; // a - 10
   tenMinusB: number; // 10 - b
-  answer: number; // a - b (2..9)
+  canSplit: boolean; // true when a >= 11, 1 <= b <= 9, and (a % 10) < b
+  answer: number; // a - b
 }
 
 export type SakuranboProblem = AdditionProblem | SubtractionProblem;
@@ -46,14 +49,19 @@ export type SakuranboStep =
   | "complete";
 
 export function createAdditionProblem(a: number, b: number): AdditionProblem {
-  const neededToMake10 = 10 - a;
+  const onesA = a % 10;
+  const targetTen = Math.floor(a / 10) * 10 + 10;
+  const neededToMake10 = onesA === 0 ? 0 : targetTen - a;
   const remainder = b - neededToMake10;
+  const canSplit = onesA > 0 && neededToMake10 > 0 && remainder > 0;
   return {
     mode: "addition",
     a,
     b,
+    targetTen,
     neededToMake10,
     remainder,
+    canSplit,
     answer: a + b,
   };
 }
@@ -62,6 +70,7 @@ export function createSubtractionProblem(
   a: number,
   b: number
 ): SubtractionProblem {
+  const canSplit = a >= 11 && b >= 1 && b <= 9 && a % 10 < b;
   const ones = a - 10;
   const tenMinusB = 10 - b;
   return {
@@ -71,6 +80,7 @@ export function createSubtractionProblem(
     tens: 10,
     ones,
     tenMinusB,
+    canSplit,
     answer: a - b,
   };
 }
@@ -141,7 +151,7 @@ export function getNextStep(
   currentStep: SakuranboStep,
   helperOn: boolean
 ): SakuranboStep {
-  if (!helperOn) {
+  if (!helperOn || !problem.canSplit) {
     return currentStep === "finalAnswer" ? "complete" : "finalAnswer";
   }
 
@@ -189,19 +199,26 @@ export interface SakuranboStrings {
   mentalPrompt: string;
   celebrations: string[];
   steps: {
-    addSplitLeft: (a: number, b: number) => string;
+    addSplitLeft: (a: number, b: number, targetTen: number) => string;
     addSplitRight: (b: number, left: number) => string;
-    addFinal: (rem: number) => string;
+    addFinal: (targetTen: number, rem: number) => string;
     subSplitLeft: (a: number) => string;
     subSplitRight: (a: number) => string;
     subIntermediate: (b: number) => string;
     subFinal: (inter: number, ones: number) => string;
   };
-  makeTenBadge: string;
+  makeTenBadge: (targetTen: number) => string;
   tenFrameTitleAdd: string;
   tenFrameTitleSub: string;
   tenFrameAddMove: (move: number, rem: number) => string;
   tenFrameSubTake: (b: number, left: number, ones: number) => string;
+  customBtn: string;
+  customStart: string;
+  customNext: string;
+  customPromptEmpty: string;
+  customInvalidSub: string;
+  customToggleOpHint: string;
+  homeLabel: string;
 }
 
 export const SAKURANBO_STRINGS: Record<SakuranboLocale, SakuranboStrings> = {
@@ -227,21 +244,30 @@ export const SAKURANBO_STRINGS: Record<SakuranboLocale, SakuranboStrings> = {
       "Super star! ✨",
     ],
     steps: {
-      addSplitLeft: (a, b) => `How much does ${a} need to make 10? (from ${b})`,
+      addSplitLeft: (a, b, targetTen) =>
+        `How much does ${a} need to make ${targetTen}? (from ${b})`,
       addSplitRight: (b, left) => `${b} splits into ${left} and ...?`,
-      addFinal: (rem) => `Now add 10 + ${rem} = ?`,
-      subSplitLeft: (a) => `Split ${a} into 10 and ones — put 10 first!`,
+      addFinal: (targetTen, rem) => `Now add ${targetTen} + ${rem} = ?`,
+      subSplitLeft: (a) => `Split ${a} into 10 and the rest — put 10 first!`,
       subSplitRight: (a) => `${a} splits into 10 and ...?`,
       subIntermediate: (b) => `Take ${b} from 10:  10 − ${b} = ?`,
-      subFinal: (inter, ones) => `Add the ones back:  ${inter} + ${ones} = ?`,
+      subFinal: (inter, ones) => `Add the rest back:  ${inter} + ${ones} = ?`,
     },
-    makeTenBadge: "Makes 10!",
+    makeTenBadge: (targetTen) => `Makes ${targetTen}!`,
     tenFrameTitleAdd: "10-Frame Visual",
     tenFrameTitleSub: "10-Frame Visual",
     tenFrameAddMove: (move, rem) =>
       `Move ${move} dot${move === 1 ? "" : "s"} to make 10, with ${rem} left over!`,
     tenFrameSubTake: (b, left, ones) =>
       `Take ${b} away from 10 (${left} left), then add ${ones}!`,
+    customBtn: "Custom",
+    customStart: "Solve It →",
+    customNext: "Make Another",
+    customPromptEmpty: "Tap a box to enter numbers, tap + / − to switch!",
+    customInvalidSub:
+      "For subtraction, the first number should be bigger than or equal to the second!",
+    customToggleOpHint: "Tap to switch + / −",
+    homeLabel: "Home",
   },
   ja: {
     title: "さくらんぼ計算",
@@ -265,21 +291,29 @@ export const SAKURANBO_STRINGS: Record<SakuranboLocale, SakuranboStrings> = {
       "ばっちり！✨",
     ],
     steps: {
-      addSplitLeft: (a, b) => `${a}は あと いくつで 10？ (${b}を わけよう)`,
+      addSplitLeft: (a, b, targetTen) =>
+        `${a}は あと いくつで ${targetTen}？ (${b}を わけよう)`,
       addSplitRight: (b, left) => `${b}は ${left}と いくつ？`,
-      addFinal: (rem) => `10 と ${rem} で いくつ？`,
+      addFinal: (targetTen, rem) => `${targetTen} と ${rem} で いくつ？`,
       subSplitLeft: (a) => `${a}を 10と いくつに わけよう (まずは 10)`,
       subSplitRight: (a) => `${a}は 10と いくつ？`,
       subIntermediate: (b) => `10 から ${b} を ひくと？ (10 − ${b})`,
       subFinal: (inter, ones) => `${inter} と ${ones} を たすと？`,
     },
-    makeTenBadge: "10になるよ！",
+    makeTenBadge: (targetTen) => `${targetTen}になるよ！`,
     tenFrameTitleAdd: "10のまとまり ヒント",
     tenFrameTitleSub: "10のまとまり ヒント",
     tenFrameAddMove: (move, rem) =>
       `${move}こ うつして 10をつくるよ！ のこりは ${rem}こ`,
     tenFrameSubTake: (b, left, ones) =>
       `10から ${b}こ とると ${left}こ。あと ${ones}こ たそう！`,
+    customBtn: "じぶんでつくる",
+    customStart: "はじめる →",
+    customNext: "つぎのもんだいを つくる",
+    customPromptEmpty: "？を タップして かずを いれよう（＋/− は タップで きりかえ）",
+    customInvalidSub: "ひきざんは はじめの かずを おおきく してね！",
+    customToggleOpHint: "タップで ＋ / − きりかえ",
+    homeLabel: "ホーム",
   },
   mn: {
     title: "Интоорын тооцоо",
@@ -303,24 +337,33 @@ export const SAKURANBO_STRINGS: Record<SakuranboLocale, SakuranboStrings> = {
       "Гайхалтай! ✨",
     ],
     steps: {
-      addSplitLeft: (a, b) =>
-        `${a}-г 10 болгоход хэд хэрэгтэй вэ? (${b}-аас авъя)`,
+      addSplitLeft: (a, b, targetTen) =>
+        `${a}-г ${targetTen} болгоход хэд хэрэгтэй вэ? (${b}-аас авъя)`,
       addSplitRight: (b, left) => `${b}-г ${left} ба хэд болгож задлах вэ?`,
-      addFinal: (rem) => `Одоо 10 + ${rem} = хэд болох вэ?`,
+      addFinal: (targetTen, rem) => `Одоо ${targetTen} + ${rem} = хэд болох вэ?`,
       subSplitLeft: (a) =>
-        `${a}-г 10 ба нэгжээр задлаарай (эхлээд 10 гэж бичээрэй)`,
+        `${a}-г 10 ба үлдсэнээр нь задлаарай (эхлээд 10 гэж бичээрэй)`,
       subSplitRight: (a) => `${a} нь 10 ба хэд вэ?`,
       subIntermediate: (b) =>
         `10-аас ${b}-г хасвал хэд үлдэх вэ? (10 − ${b})`,
       subFinal: (inter, ones) =>
         `Үлдсэн ${inter} дээр ${ones}-г нэмээрэй (${inter} + ${ones})`,
     },
-    makeTenBadge: "10 боллоо!",
+    makeTenBadge: (targetTen) => `${targetTen} боллоо!`,
     tenFrameTitleAdd: "10-н хүрээний тайлбар",
     tenFrameTitleSub: "10-н хүрээний тайлбар",
     tenFrameAddMove: (move, rem) =>
       `${move} цэгийг зөөж 10 болгоод, ${rem} цэг үлдэнэ!`,
     tenFrameSubTake: (b, left, ones) =>
       `10-аас ${b} цэгийг хасвал ${left} үлдэнэ, дээр нь ${ones}-г нэмнэ!`,
+    customBtn: "Өөрөө зохиох",
+    customStart: "Бодох →",
+    customNext: "Шинэ бодлого зохиох",
+    customPromptEmpty:
+      "Хоосон ? дээр дарж тоогоо оруулаарай (+ / − дээр дарж тэмдгээ солино)",
+    customInvalidSub:
+      "Хасах үед эхний тоо нь хоёр дахь тооноос их эсвэл тэнцүү байх ёстой!",
+    customToggleOpHint: "Дарж + / − солино",
+    homeLabel: "Нүүр",
   },
 };

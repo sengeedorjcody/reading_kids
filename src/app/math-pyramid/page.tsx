@@ -379,107 +379,93 @@ export default function MathPyramidPage() {
   const accentColor = mode === "practice" ? cfg.color : "#f59e0b";
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-6 pb-28">
-      {/* Header */}
-      <div className="flex items-start justify-between gap-3 mb-3">
-        <div>
-          <div className="flex items-center gap-2 flex-wrap">
-            <h1 className="text-2xl sm:text-3xl font-black text-white">
-              🔺 Тоон Пирамид
-            </h1>
-            <span className="text-xs font-bold text-white/50">
-              けいさんピラミッド
-            </span>
-          </div>
-          <p className="text-xs sm:text-sm text-white/75 mt-0.5">
-            Доод 2 тооны нийлбэр нь дээд нүдний тоо болно!
-          </p>
+    <div className="max-w-5xl mx-auto px-3 sm:px-5 pt-3 pb-24">
+      {/* Compact Top Bar: Title + Mode Switcher + Score */}
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <div className="flex items-center gap-2">
+          <h1 className="text-lg sm:text-xl font-black text-white leading-tight">
+            🔺 Тоон Пирамид
+          </h1>
+          <button
+            type="button"
+            onClick={() => setShowRules((r) => !r)}
+            className={`px-2.5 py-1 rounded-xl text-[11px] font-black border transition-all ${
+              showRules
+                ? "bg-white/25 border-white/40 text-white"
+                : "bg-white/10 border-white/15 text-white/80 hover:bg-white/15"
+            }`}
+          >
+            📖 Дүрэм
+          </button>
+          <Link
+            href="/math"
+            className="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-xl bg-white/5 hover:bg-white/10 text-[11px] font-bold text-white/60 hover:text-white/90 transition-colors"
+          >
+            🧮 Math
+          </Link>
         </div>
 
-        {/* Score badge */}
-        <div
-          className="flex flex-col items-center px-3.5 py-2 rounded-2xl shrink-0"
-          style={{
-            backgroundColor: `${accentColor}20`,
-            border: `2px solid ${accentColor}55`,
-          }}
-        >
-          <span className="text-xl font-black" style={{ color: accentColor }}>
-            ⭐ {clearedCount}
-          </span>
-          {streak >= 2 ? (
-            <span className="text-[11px] font-black text-orange-300">
-              🔥 {streak} дараалсан
+        {/* Mode Switcher + Score */}
+        <div className="flex items-center gap-2">
+          <div className="flex bg-white/10 p-1 rounded-2xl border border-white/15">
+            <button
+              type="button"
+              onClick={() => switchMode("practice")}
+              className={`px-3 py-1.5 rounded-xl font-black text-xs transition-all ${
+                mode === "practice"
+                  ? "bg-teal-500 text-white shadow"
+                  : "text-white/75 hover:text-white"
+              }`}
+            >
+              🎯 Дасгал
+            </button>
+            <button
+              type="button"
+              onClick={() => switchMode("homework")}
+              className={`px-3 py-1.5 rounded-xl font-black text-xs transition-all ${
+                mode === "homework"
+                  ? "bg-amber-500 text-white shadow"
+                  : "text-white/75 hover:text-white"
+              }`}
+            >
+              📝 Даалгавар
+            </button>
+          </div>
+
+          <div
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-2xl shrink-0"
+            style={{
+              backgroundColor: `${accentColor}22`,
+              border: `2px solid ${accentColor}55`,
+            }}
+          >
+            <span className="text-sm font-black" style={{ color: accentColor }}>
+              ⭐ {clearedCount}
             </span>
-          ) : (
-            <span className="text-[10px] font-bold text-white/60">Бодсон</span>
-          )}
+            {streak >= 2 && (
+              <span className="text-[11px] font-black text-orange-300">
+                🔥{streak}
+              </span>
+            )}
+          </div>
         </div>
       </div>
 
       {/* Collapsible Mongolian Rule Explanation */}
-      <div className="mb-4">
-        <button
-          type="button"
-          onClick={() => setShowRules((r) => !r)}
-          className="w-full flex items-center justify-between px-3.5 py-2 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-black text-white/90 transition-all"
-        >
-          <span>📖 Хэрхэн бодох вэ? (Бодох дүрэм)</span>
-          <span className="text-white/60">{showRules ? "▲ Хаах" : "▼ Харах"}</span>
-        </button>
+      {showRules && (
+        <div className="mb-2.5 rounded-2xl bg-white/10 border border-white/15 px-3.5 py-2.5 text-xs text-white/90 grid sm:grid-cols-2 gap-1.5">
+          <p className="font-bold">
+            ➕ <span className="text-emerald-300">Нэмэх:</span> Доод 2 тоо мэдэгдэж байвал <strong>нэмж</strong> дээд тоог олно (2 + 3 = 5).
+          </p>
+          <p className="font-bold">
+            ➖ <span className="text-amber-300">Хасах:</span> Дээд ба доод нэг тоо мэдэгдэж байвал <strong>хасаж</strong> нөгөөг нь олно (13 − 5 = 8).
+          </p>
+        </div>
+      )}
 
-        {showRules && (
-          <div className="mt-2 rounded-2xl bg-white/10 border border-white/15 px-4 py-3 text-xs text-white/90 space-y-1.5">
-            <p className="font-bold">
-              ➕ <span className="text-emerald-300">Нэмэх үед:</span> Доод 2 нүдний тоо мэдэгдэж байвал тэр хоёрыг <strong>нэмж</strong> дээд нүдний тоог олно. (Жишээ нь: 2 + 3 = 5)
-            </p>
-            <p className="font-bold">
-              ➖ <span className="text-amber-300">Хасах үед:</span> Дээд нүд ба доод нэг нүдний тоо мэдэгдэж байвал дээд тооноос нөгөөг нь <strong>хасаж</strong> олно. (Жишээ нь: 13 − 5 = 8)
-            </p>
-            <p className="font-bold text-white/75">
-              💡 Зураг дээрх даалгавраа бодох бол <strong>「📝 Гэрийн даалгавар」</strong> руу ороод цаасан дээрх тоонуудаа оруулаарай!
-            </p>
-          </div>
-        )}
-      </div>
-
-      {/* Mode Switcher */}
-      <div className="grid grid-cols-2 gap-2 mb-4">
-        <button
-          type="button"
-          onClick={() => switchMode("practice")}
-          className={`py-3 px-3 rounded-2xl font-black text-sm transition-all active:scale-95 flex flex-col items-center justify-center ${
-            mode === "practice"
-              ? "bg-teal-500 text-white shadow-lg shadow-teal-500/30"
-              : "bg-white/10 text-white/75 hover:bg-white/15"
-          }`}
-        >
-          <span className="flex items-center gap-1.5">
-            <span>🎯</span>
-            <span>Дасгал хийх</span>
-          </span>
-          <span className="text-[10px] font-bold opacity-75">れんしゅう</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => switchMode("homework")}
-          className={`py-3 px-3 rounded-2xl font-black text-sm transition-all active:scale-95 flex flex-col items-center justify-center ${
-            mode === "homework"
-              ? "bg-amber-500 text-white shadow-lg shadow-amber-500/30"
-              : "bg-white/10 text-white/75 hover:bg-white/15"
-          }`}
-        >
-          <span className="flex items-center gap-1.5">
-            <span>📝</span>
-            <span>Гэрийн даалгавар</span>
-          </span>
-          <span className="text-[10px] font-bold opacity-75">プリント・しゅくだい</span>
-        </button>
-      </div>
-
-      {/* Practice Level Selector */}
+      {/* Compact Sub-bar: Levels (Practice) or Setup Controls (Homework) */}
       {mode === "practice" && (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 mb-2.5">
           {([1, 2, 3, 4] as PyramidLevel[]).map((lvl) => {
             const c = PYRAMID_LEVELS[lvl];
             const active = level === lvl;
@@ -488,13 +474,13 @@ export default function MathPyramidPage() {
                 key={lvl}
                 type="button"
                 onClick={() => switchLevel(lvl)}
-                className="py-2.5 px-2 rounded-2xl font-black text-xs transition-all active:scale-95 flex flex-col items-center gap-0.5"
+                className="py-1.5 px-2 rounded-xl font-black text-xs transition-all active:scale-95 flex items-center justify-center gap-1.5"
                 style={
                   active
                     ? {
                         backgroundColor: c.color,
                         color: "#ffffff",
-                        boxShadow: `0 4px 12px ${c.color}55`,
+                        boxShadow: `0 3px 10px ${c.color}55`,
                       }
                     : {
                         backgroundColor: "rgba(255,255,255,0.92)",
@@ -502,288 +488,292 @@ export default function MathPyramidPage() {
                       }
                 }
               >
-                <span className="text-base">{c.icon}</span>
-                <span className="leading-tight">{c.label}</span>
-                <span className="text-[10px] font-bold opacity-75">{c.sublabel}</span>
+                <span className="text-sm">{c.icon}</span>
+                <span className="truncate">{c.label}</span>
               </button>
             );
           })}
         </div>
       )}
 
-      {/* Homework Setup Controls */}
       {isSetupMode && (
-        <div className="rounded-2xl bg-white/10 border border-white/15 p-3 mb-4 space-y-2.5">
-          <div className="flex items-center justify-between gap-2 flex-wrap">
-            <span className="text-xs font-black text-white/90">
-              📏 Давхрын тоо:
-            </span>
-            <div className="flex gap-2">
-              {([3, 4] as const).map((r) => (
-                <button
-                  key={r}
-                  type="button"
-                  onClick={() => changeHomeworkRows(r)}
-                  className={`px-3.5 py-1.5 rounded-xl font-black text-xs transition-all active:scale-95 ${
-                    homeworkRows === r
-                      ? "bg-amber-500 text-white shadow"
-                      : "bg-white/15 text-white/80"
-                  }`}
-                >
-                  {r} давхар
-                </button>
-              ))}
+        <div className="rounded-2xl bg-white/10 border border-white/15 px-3 py-2 mb-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5">
+            <span className="text-xs font-black text-white/85">📏 Давхар:</span>
+            {([3, 4] as const).map((r) => (
               <button
+                key={r}
                 type="button"
-                onClick={() => {
-                  setGrid(createEmptyGrid(homeworkRows));
-                  setInputBuffer("");
-                  setSetupError(null);
-                  setSelected({ r: 0, c: 0 });
-                }}
-                className="px-3 py-1.5 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-200 font-black text-xs active:scale-95"
+                onClick={() => changeHomeworkRows(r)}
+                className={`px-2.5 py-1 rounded-lg font-black text-xs transition-all active:scale-95 ${
+                  homeworkRows === r
+                    ? "bg-amber-500 text-white shadow"
+                    : "bg-white/15 text-white/80"
+                }`}
               >
-                Бүгдийг арилгах
+                {r} давхар
               </button>
-            </div>
+            ))}
+            <button
+              type="button"
+              onClick={() => {
+                setGrid(createEmptyGrid(homeworkRows));
+                setInputBuffer("");
+                setSetupError(null);
+                setSelected({ r: 0, c: 0 });
+              }}
+              className="px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-400/40 text-rose-200 font-black text-xs active:scale-95"
+            >
+              Арилгах
+            </button>
           </div>
 
-          <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-[11px] font-bold text-white/70">Даалгаврын жишээ:</span>
-            {WORKSHEET_PRESETS.map((preset) => (
+          <div className="flex items-center gap-1 flex-wrap">
+            <span className="text-[11px] font-bold text-white/65">Жишээ:</span>
+            {WORKSHEET_PRESETS.map((preset, idx) => (
               <button
                 key={preset.name}
                 type="button"
                 onClick={() => loadPreset(preset)}
-                className="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold active:scale-95 transition-all"
+                className="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold active:scale-95 transition-all"
               >
-                {preset.name}
+                #{idx + 1} ({preset.rows}д)
               </button>
             ))}
           </div>
         </div>
       )}
 
-      {/* Main White Card: Pyramid + Helper */}
-      <div
-        className="rounded-3xl bg-white px-4 py-5 mb-4 shadow-xl"
-        style={{ border: `3px solid ${accentColor}44` }}
-      >
-        {/* Top info bar inside card */}
-        <div className="flex items-center justify-between gap-2 mb-2">
-          <span className="text-xs font-black text-slate-500">
-            {isSetupMode
-              ? "✏️ Цаасан даалгавар дээрх тоонуудыг оруулаарай"
-              : completed
-                ? "🎉 Бүрэн бодлоо!"
-                : "🔺 Доод 2 тооны нийлбэр ＝ Дээд тоо"}
-          </span>
+      {/* Main Side-by-Side Area: Pyramid + Helper on Left, Numpad + Actions on Right */}
+      <div className="grid grid-cols-1 sm:grid-cols-[1fr_230px] md:grid-cols-[1fr_260px] gap-3 items-start">
+        {/* LEFT COLUMN: Pyramid Card + Visual Helper */}
+        <div
+          className="rounded-3xl bg-white px-3.5 py-3.5 shadow-xl"
+          style={{ border: `3px solid ${accentColor}44` }}
+        >
+          {/* Card top bar */}
+          <div className="flex items-center justify-between gap-2 mb-1.5">
+            <span className="text-xs font-black text-slate-500">
+              {isSetupMode
+                ? "✏️ Даалгаврын тоонуудыг оруулаарай"
+                : completed
+                  ? "🎉 Бүрэн бодлоо!"
+                  : "🔺 Доод 2 тооны нийлбэр ＝ Дээд тоо"}
+            </span>
 
-          {!isSetupMode && !completed && (
-            <button
-              type="button"
-              onClick={() => setShowHintPanel((h) => !h)}
-              className={`px-2.5 py-1 rounded-xl text-xs font-black transition-all active:scale-95 shrink-0 ${
-                showHintPanel
-                  ? "bg-amber-100 text-amber-800 border border-amber-300"
-                  : "bg-slate-100 text-slate-500 border border-slate-200"
-              }`}
-            >
-              💡 Тусламж {showHintPanel ? "ON" : "OFF"}
-            </button>
-          )}
-        </div>
-
-        {/* Pyramid Bricks */}
-        <PyramidBoard
-          grid={grid}
-          clues={clues}
-          selected={selected}
-          inputBuffer={inputBuffer}
-          activeHint={activeHint}
-          suggestedTarget={suggestedTarget}
-          wrongCell={wrongCell}
-          justSolvedCell={justSolvedCell}
-          isSetupMode={isSetupMode}
-          onSelectCell={handleSelectCell}
-        />
-
-        {/* Feedback / Error banner */}
-        {setupError && (
-          <div className="mt-3 rounded-2xl bg-rose-50 border-2 border-rose-200 px-3 py-2 text-center text-xs sm:text-sm font-black text-rose-600">
-            ⚠️ {setupError}
-          </div>
-        )}
-
-        {feedbackMsg && !isSetupMode && (
-          <div
-            className={`mt-3 rounded-2xl px-3 py-2 text-center text-xs sm:text-sm font-black ${
-              wrongCell
-                ? "bg-rose-50 border-2 border-rose-200 text-rose-600"
-                : "bg-emerald-50 border-2 border-emerald-200 text-emerald-700"
-            }`}
-          >
-            {feedbackMsg}
-          </div>
-        )}
-
-        {/* Visual Helper Panel (solving mode) */}
-        {!isSetupMode && !completed && showHintPanel && (
-          <div className="mt-3">
-            <VisualHelper
-              activeHint={activeHint}
-              showVisualBlocks={showVisualBlocks}
-              onToggleVisualBlocks={() => setShowVisualBlocks((v) => !v)}
-              hasSelectedCell={selected !== null}
-              hasAnySolvable={solvableHints.length > 0}
-              onJumpToSolvable={() => {
-                if (solvableHints[0]) {
-                  setSelected(solvableHints[0].target);
-                  setInputBuffer("");
-                  setWrongCell(null);
-                }
-              }}
-              onSpeak={(text) => speak(text)}
-            />
-          </div>
-        )}
-
-        {/* Homework Start Solving Button */}
-        {isSetupMode && (
-          <button
-            type="button"
-            onClick={startHomeworkSolving}
-            className="mt-4 w-full py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black text-base shadow-lg shadow-amber-500/30 active:scale-95 transition-all"
-          >
-            🚀 Эхлэх! (Хамтдаа бодъё)
-          </button>
-        )}
-
-        {/* Completion Action Buttons */}
-        {completed && !isSetupMode && (
-          <div className="mt-4 flex flex-col sm:flex-row gap-2">
-            {mode === "practice" ? (
+            {!isSetupMode && !completed && (
               <button
                 type="button"
-                onClick={() => startPracticePuzzle(level)}
-                className="w-full py-3.5 rounded-2xl font-black text-base text-white shadow-lg active:scale-95 transition-all"
-                style={{ backgroundColor: cfg.color }}
+                onClick={() => setShowHintPanel((h) => !h)}
+                className={`px-2 py-0.5 rounded-lg text-[11px] font-black transition-all active:scale-95 shrink-0 ${
+                  showHintPanel
+                    ? "bg-amber-100 text-amber-800 border border-amber-300"
+                    : "bg-slate-100 text-slate-500 border border-slate-200"
+                }`}
               >
-                Дараагийн бодлого ▶
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => {
-                  setHomeworkPhase("setup");
-                  setGrid(createEmptyGrid(homeworkRows));
-                  setClues(createEmptyGrid(homeworkRows));
-                  setCompleted(false);
-                  setSelected({ r: 0, c: 0 });
-                  setFeedbackMsg(null);
-                }}
-                className="w-full py-3.5 rounded-2xl bg-amber-500 text-white font-black text-base shadow-lg active:scale-95 transition-all"
-              >
-                📝 Шинэ даалгавар оруулах
+                💡 Тусламж {showHintPanel ? "ON" : "OFF"}
               </button>
             )}
           </div>
-        )}
-      </div>
 
-      {/* Kid-Friendly Number Keypad */}
-      {!completed && (
-        <div className="rounded-3xl bg-white/10 border border-white/15 p-3 mb-4">
-          <div className="grid grid-cols-5 gap-2 mb-2">
-            {["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"].map((d) => (
-              <button
-                key={d}
-                type="button"
-                onClick={() => handleDigit(d)}
-                className="h-13 sm:h-14 py-2.5 rounded-2xl bg-white text-slate-800 font-black text-2xl shadow active:scale-95 transition-transform"
-              >
-                {d}
-              </button>
-            ))}
-          </div>
+          {/* Pyramid Bricks */}
+          <PyramidBoard
+            grid={grid}
+            clues={clues}
+            selected={selected}
+            inputBuffer={inputBuffer}
+            activeHint={activeHint}
+            suggestedTarget={suggestedTarget}
+            wrongCell={wrongCell}
+            justSolvedCell={justSolvedCell}
+            isSetupMode={isSetupMode}
+            onSelectCell={handleSelectCell}
+          />
 
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={handleBackspace}
-              className="py-3 rounded-2xl bg-slate-200 text-slate-700 font-black text-base active:scale-95 transition-transform"
+          {/* Feedback / Error banner */}
+          {setupError && (
+            <div className="mt-2 rounded-xl bg-rose-50 border-2 border-rose-200 px-3 py-1.5 text-center text-xs font-black text-rose-600">
+              ⚠️ {setupError}
+            </div>
+          )}
+
+          {feedbackMsg && !isSetupMode && (
+            <div
+              className={`mt-2 rounded-xl px-3 py-1.5 text-center text-xs font-black ${
+                wrongCell
+                  ? "bg-rose-50 border-2 border-rose-200 text-rose-600"
+                  : "bg-emerald-50 border-2 border-emerald-200 text-emerald-700"
+              }`}
             >
-              ⌫ Арилгах
-            </button>
-            <button
-              type="button"
-              onClick={handleConfirm}
-              className="py-3 rounded-2xl font-black text-base text-white shadow active:scale-95 transition-transform"
-              style={{ backgroundColor: accentColor }}
-            >
-              {isSetupMode ? "✓ Дараагийн нүд" : "✅ Шалгах"}
-            </button>
-          </div>
+              {feedbackMsg}
+            </div>
+          )}
+
+          {/* Visual Helper Panel (solving mode) */}
+          {!isSetupMode && !completed && showHintPanel && (
+            <div className="mt-2.5">
+              <VisualHelper
+                activeHint={activeHint}
+                showVisualBlocks={showVisualBlocks}
+                onToggleVisualBlocks={() => setShowVisualBlocks((v) => !v)}
+                hasSelectedCell={selected !== null}
+                hasAnySolvable={solvableHints.length > 0}
+                onJumpToSolvable={() => {
+                  if (solvableHints[0]) {
+                    setSelected(solvableHints[0].target);
+                    setInputBuffer("");
+                    setWrongCell(null);
+                  }
+                }}
+                onSpeak={(text) => speak(text)}
+              />
+            </div>
+          )}
+
+          {/* Completion Action Button */}
+          {completed && !isSetupMode && (
+            <div className="mt-3">
+              {mode === "practice" ? (
+                <button
+                  type="button"
+                  onClick={() => startPracticePuzzle(level)}
+                  className="w-full py-3 rounded-2xl font-black text-base text-white shadow-lg active:scale-95 transition-all"
+                  style={{ backgroundColor: cfg.color }}
+                >
+                  Дараагийн бодлого ▶
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setHomeworkPhase("setup");
+                    setGrid(createEmptyGrid(homeworkRows));
+                    setClues(createEmptyGrid(homeworkRows));
+                    setCompleted(false);
+                    setSelected({ r: 0, c: 0 });
+                    setFeedbackMsg(null);
+                  }}
+                  className="w-full py-3 rounded-2xl bg-amber-500 text-white font-black text-base shadow-lg active:scale-95 transition-all"
+                >
+                  📝 Шинэ даалгавар оруулах
+                </button>
+              )}
+            </div>
+          )}
         </div>
-      )}
 
-      {/* Extra Helper Actions Bar */}
-      {!isSetupMode && (
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-4">
+        {/* RIGHT COLUMN: Side Numpad + Quick Actions */}
+        <div className="flex flex-col gap-2.5">
+          {/* 3x4 Calculator-style Numpad */}
           {!completed && (
-            <>
+            <div className="rounded-3xl bg-white/10 border border-white/15 p-2.5">
+              <div className="grid grid-cols-3 gap-1.5 mb-2">
+                {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((d) => (
+                  <button
+                    key={d}
+                    type="button"
+                    onClick={() => handleDigit(d)}
+                    className="h-12 sm:h-13 rounded-2xl bg-white text-slate-800 font-black text-2xl shadow active:scale-95 transition-transform"
+                  >
+                    {d}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={handleBackspace}
+                  aria-label="Арилгах"
+                  className="h-12 sm:h-13 rounded-2xl bg-slate-200 text-slate-700 font-black text-lg active:scale-95 transition-transform"
+                >
+                  ⌫
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDigit("0")}
+                  className="h-12 sm:h-13 rounded-2xl bg-white text-slate-800 font-black text-2xl shadow active:scale-95 transition-transform"
+                >
+                  0
+                </button>
+                <button
+                  type="button"
+                  onClick={handleConfirm}
+                  aria-label={isSetupMode ? "Дараагийн нүд" : "Шалгах"}
+                  className="h-12 sm:h-13 rounded-2xl font-black text-lg text-white shadow active:scale-95 transition-transform"
+                  style={{ backgroundColor: accentColor }}
+                >
+                  {isSetupMode ? "✓" : "OK"}
+                </button>
+              </div>
+
               <button
                 type="button"
-                onClick={revealOneStep}
-                className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white/90 text-xs font-black active:scale-95 transition-all"
+                onClick={handleConfirm}
+                className="w-full py-2.5 rounded-2xl font-black text-sm text-white shadow active:scale-95 transition-transform"
+                style={{ backgroundColor: accentColor }}
               >
-                🔓 1 нүдний хариу харах
+                {isSetupMode ? "✓ Дараагийн нүд рүү" : "✅ Шалгах"}
               </button>
-              <button
-                type="button"
-                onClick={revealAllAnswers}
-                className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white/75 text-xs font-bold active:scale-95 transition-all"
-              >
-                👀 Бүх хариуг харах
-              </button>
-            </>
+            </div>
           )}
-          {mode === "homework" && (
+
+          {/* Setup Start Button on Right */}
+          {isSetupMode && (
             <button
               type="button"
-              onClick={() => {
-                setHomeworkPhase("setup");
-                setGrid(cloneGrid(clues));
-                setCompleted(false);
-                setFeedbackMsg(null);
-                setSelected({ r: 0, c: 0 });
-              }}
-              className="px-3.5 py-2 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs font-black active:scale-95 transition-all"
+              onClick={startHomeworkSolving}
+              className="w-full py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black text-sm shadow-lg shadow-amber-500/30 active:scale-95 transition-all"
             >
-              ✏️ Тоонуудаа засах
+              🚀 Эхлэх! (Хамтдаа бодъё)
             </button>
           )}
-          {mode === "practice" && !completed && (
-            <button
-              type="button"
-              onClick={() => startPracticePuzzle(level)}
-              className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white/75 text-xs font-bold active:scale-95 transition-all"
-            >
-              🔀 Өөр бодлого
-            </button>
+
+          {/* Extra Helper Actions on Right */}
+          {!isSetupMode && (
+            <div className="flex flex-col gap-1.5">
+              {!completed && (
+                <>
+                  <button
+                    type="button"
+                    onClick={revealOneStep}
+                    className="w-full py-2 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white/90 text-xs font-black active:scale-95 transition-all"
+                  >
+                    🔓 1 нүдний хариу харах
+                  </button>
+                  <button
+                    type="button"
+                    onClick={revealAllAnswers}
+                    className="w-full py-2 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white/75 text-xs font-bold active:scale-95 transition-all"
+                  >
+                    👀 Бүх хариуг харах
+                  </button>
+                </>
+              )}
+              {mode === "homework" && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setHomeworkPhase("setup");
+                    setGrid(cloneGrid(clues));
+                    setCompleted(false);
+                    setFeedbackMsg(null);
+                    setSelected({ r: 0, c: 0 });
+                  }}
+                  className="w-full py-2 px-3 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs font-black active:scale-95 transition-all"
+                >
+                  ✏️ Тоонуудаа засах
+                </button>
+              )}
+              {mode === "practice" && !completed && (
+                <button
+                  type="button"
+                  onClick={() => startPracticePuzzle(level)}
+                  className="w-full py-2 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white/75 text-xs font-bold active:scale-95 transition-all"
+                >
+                  🔀 Өөр бодлого
+                </button>
+              )}
+            </div>
           )}
         </div>
-      )}
-
-      {/* Back to Math link */}
-      <div className="text-center">
-        <Link
-          href="/math"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-white/50 hover:text-white/80 transition-colors"
-        >
-          <span>🧮</span>
-          <span>Энгийн бодлого (Math) руу буцах</span>
-        </Link>
       </div>
     </div>
   );

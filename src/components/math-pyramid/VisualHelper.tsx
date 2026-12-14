@@ -126,80 +126,79 @@ export default function VisualHelper({
 
   return (
     <div
-      className="rounded-2xl px-4 py-3 border-2 transition-all"
+      className="rounded-2xl px-3 py-2.5 border-2 transition-all"
       style={{
         backgroundColor: isAdd ? "#f0fdf4" : "#fff7ed",
         borderColor: isAdd ? "#86efac" : "#fdba74",
       }}
     >
-      {/* Top row: guidance + speak button */}
-      <div className="flex items-center justify-between gap-2 mb-2">
-        <div className="flex items-center gap-1.5">
-          <span className="text-base">{isAdd ? "➕" : "➖"}</span>
-          <div className="text-left">
-            <span
-              className="block text-xs sm:text-sm font-black leading-tight"
-              style={{ color: isAdd ? "#15803d" : "#c2410c" }}
-            >
-              {isAdd
-                ? "Доод 2 тоог нэмээрэй!"
-                : "Дээд тооноос хажуугийн тоог хасаарай!"}
-            </span>
-            <span className="block text-[10px] font-bold text-slate-500">
-              {isAdd ? "したの 2つを たそう！" : "うえから となりを ひこう！"}
-            </span>
-          </div>
+      {/* Top row: guidance + speak + toggle */}
+      <div className="flex items-center justify-between gap-2 mb-1.5">
+        <div className="flex items-center gap-1.5 min-w-0">
+          <span className="text-sm">{isAdd ? "➕" : "➖"}</span>
+          <span
+            className="text-xs font-black truncate"
+            style={{ color: isAdd ? "#15803d" : "#c2410c" }}
+          >
+            {isAdd
+              ? "Доод 2 тоог нэмээрэй!"
+              : "Дээд тооноос хажуугийн тоог хасаарай!"}
+          </span>
         </div>
-        <button
-          type="button"
-          onClick={() => onSpeak(speakText)}
-          className="px-2.5 py-1 rounded-xl bg-white/90 border border-slate-200 text-xs font-black text-slate-700 active:scale-95 transition-transform flex items-center gap-1 shrink-0"
-        >
-          <span>🔊</span>
-          <span>Сонсох</span>
-        </button>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={onToggleVisualBlocks}
+            className="px-2 py-0.5 rounded-lg bg-white/80 border border-slate-200 text-[10px] font-bold text-slate-500 hover:text-slate-700"
+          >
+            {showVisualBlocks ? "Блок нуух" : "Блок харах"}
+          </button>
+          <button
+            type="button"
+            onClick={() => onSpeak(speakText)}
+            className="px-2 py-0.5 rounded-lg bg-white/90 border border-slate-200 text-[11px] font-black text-slate-700 active:scale-95 transition-transform flex items-center gap-1"
+          >
+            <span>🔊</span>
+            <span>Сонсох</span>
+          </button>
+        </div>
       </div>
 
-      {/* Big equation */}
-      <div className="flex items-center justify-center gap-2 sm:gap-3 my-1">
-        <span className="text-3xl sm:text-4xl font-black text-amber-700">
+      {/* Equation */}
+      <div className="flex items-center justify-center gap-2 my-0.5">
+        <span className="text-2xl sm:text-3xl font-black text-amber-700">
           {activeHint.a}
         </span>
         <span
-          className="text-2xl sm:text-3xl font-black"
+          className="text-xl sm:text-2xl font-black"
           style={{ color: isAdd ? "#16a34a" : "#ea580c" }}
         >
           {activeHint.operation}
         </span>
-        <span className="text-3xl sm:text-4xl font-black text-amber-700">
+        <span className="text-2xl sm:text-3xl font-black text-amber-700">
           {activeHint.b}
         </span>
-        <span className="text-2xl sm:text-3xl font-black text-slate-400">=</span>
-        <span className="px-3 py-0.5 rounded-xl bg-blue-100 border-2 border-blue-400 text-3xl sm:text-4xl font-black text-blue-600">
+        <span className="text-xl sm:text-2xl font-black text-slate-400">=</span>
+        <span className="px-2.5 py-0.5 rounded-xl bg-blue-100 border-2 border-blue-400 text-2xl sm:text-3xl font-black text-blue-600">
           ?
         </span>
       </div>
 
       {/* Alternative phrasing for subtraction */}
       {!isAdd && (
-        <p className="text-center text-[11px] font-bold text-orange-700/80 mb-2">
+        <p className="text-center text-[11px] font-bold text-orange-700/80">
           ({activeHint.b} дээр хэд нэмбэл {activeHint.a} болох вэ?)
         </p>
       )}
 
       {/* Visual counting blocks */}
       {showVisualBlocks && activeHint.a <= 30 && activeHint.b <= 30 && (
-        <div className="mt-2.5 pt-2.5 border-t border-slate-200/70">
+        <div className="mt-2 pt-2 border-t border-slate-200/70">
           {isAdd ? (
-            <div className="flex flex-col items-center gap-1.5">
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-2">
-                <CountingBlocks count={activeHint.a} color="#3b82f6" />
-                <span className="text-lg font-black text-emerald-600">+</span>
-                <CountingBlocks count={activeHint.b} color="#f59e0b" />
-              </div>
-              <span className="text-[11px] font-bold text-slate-500">
-                Бүх блокуудыг хамтад нь тоолоорой!
-              </span>
+            <div className="flex flex-wrap items-center justify-center gap-1.5">
+              <CountingBlocks count={activeHint.a} color="#3b82f6" />
+              <span className="text-base font-black text-emerald-600">+</span>
+              <CountingBlocks count={activeHint.b} color="#f59e0b" />
             </div>
           ) : (
             <div className="flex flex-col items-center gap-1">
@@ -208,24 +207,13 @@ export default function VisualHelper({
                 color="#3b82f6"
                 crossedCount={activeHint.b}
               />
-              <span className="text-[11px] font-bold text-slate-500">
-                Үлдсэн цэнхэр блокуудыг тоолоод үзээрэй!
+              <span className="text-[10px] font-bold text-slate-500">
+                Үлдсэн цэнхэр блокуудыг тоолоорой!
               </span>
             </div>
           )}
         </div>
       )}
-
-      {/* Toggle blocks visibility */}
-      <div className="mt-2 text-center">
-        <button
-          type="button"
-          onClick={onToggleVisualBlocks}
-          className="text-[11px] font-bold text-slate-400 hover:text-slate-600"
-        >
-          {showVisualBlocks ? "Блок нуух" : "Блок харах"}
-        </button>
-      </div>
     </div>
   );
 }

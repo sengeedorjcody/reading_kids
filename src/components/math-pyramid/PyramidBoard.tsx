@@ -34,7 +34,7 @@ export default function PyramidBoard({
   const rows = grid.length;
 
   return (
-    <div className="flex flex-col items-center gap-1.5 sm:gap-2 select-none py-2">
+    <div className="flex flex-col items-center gap-1.5 select-none py-1">
       {grid.map((row, r) => (
         <div key={r} className="flex items-center justify-center gap-1.5 sm:gap-2">
           {row.map((val, c) => {
@@ -124,8 +124,8 @@ export default function PyramidBoard({
 
             const sizeClass =
               rows === 4
-                ? "w-[68px] h-[54px] sm:w-[82px] sm:h-[64px] text-2xl sm:text-3xl"
-                : "w-[82px] h-[62px] sm:w-[96px] sm:h-[72px] text-3xl sm:text-4xl";
+                ? "w-[62px] h-[46px] sm:w-[74px] sm:h-[52px] text-xl sm:text-2xl"
+                : "w-[76px] h-[54px] sm:w-[88px] sm:h-[60px] text-2xl sm:text-3xl";
 
             return (
               <button

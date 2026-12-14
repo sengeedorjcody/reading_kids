@@ -1,11 +1,14 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   DEFAULT_ADDITION_PROBLEM,
   DEFAULT_SUBTRACTION_PROBLEM,
   SAKURANBO_STRINGS,
+  createAdditionProblem,
+  createSubtractionProblem,
   generateProblem,
   getExpectedValueForStep,
   getNextStep,
@@ -158,6 +161,16 @@ export default function SakuranboPractice({
   const [helperOn, setHelperOn] = useState<boolean>(true);
   const [showHint, setShowHint] = useState<boolean>(false);
 
+  // Numberblocks-style inline custom problem mode
+  const [isCustomMode, setIsCustomMode] = useState<boolean>(false);
+  const [customPhase, setCustomPhase] = useState<"editing" | "solving">(
+    "editing"
+  );
+  const [customOp, setCustomOp] = useState<SakuranboMode>("addition");
+  const [customA, setCustomA] = useState<string>("");
+  const [customB, setCustomB] = useState<string>("");
+  const [customActiveSlot, setCustomActiveSlot] = useState<"a" | "b">("a");
+
   const [problem, setProblem] = useState<SakuranboProblem>(() =>
     initialMode === "addition"
       ? DEFAULT_ADDITION_PROBLEM
@@ -177,6 +190,7 @@ export default function SakuranboPractice({
   const shakeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const t = SAKURANBO_STRINGS[locale];
+  const isEditingCustom = isCustomMode && customPhase === "editing";
 
   // Hydrate saved stars and language preference safely on client
   useEffect(() => {
@@ -233,7 +247,8 @@ export default function SakuranboPractice({
   );
 
   const handleModeChange = (nextMode: SakuranboMode) => {
-    if (nextMode === mode) return;
+    setIsCustomMode(false);
+    if (nextMode === mode && !isCustomMode) return;
     setMode(nextMode);
     clearShakeTimer();
     const nextProblem =
@@ -247,20 +262,78 @@ export default function SakuranboPractice({
     setShaking(false);
   };
 
+  const handleEnterCustomMode = () => {
+    clearShakeTimer();
+    setIsCustomMode(true);
+    setCustomPhase("editing");
+    setCustomOp(mode);
+    setCustomA("");
+    setCustomB("");
+    setCustomActiveSlot("a");
+    setInputBuffer("");
+    setShaking(false);
+  };
+
+  const handleToggleCustomOp = () => {
+    setCustomOp((prev) => (prev === "addition" ? "subtraction" : "addition"));
+  };
+
+  const handleResetCustom = () => {
+    setCustomA("");
+    setCustomB("");
+    setCustomActiveSlot("a");
+  };
+
+  // Validate custom inputs (no upper/lower restriction; only prevent negative subtraction)
+  const parsedA = customA !== "" ? Number(customA) : null;
+  const parsedB = customB !== "" ? Number(customB) : null;
+  const isCustomBothFilled = parsedA !== null && parsedB !== null;
+  const isCustomValid =
+    parsedA !== null &&
+    parsedB !== null &&
+    (customOp === "addition" ? true : parsedA >= parsedB);
+
+  const handleStartCustomSolve = useCallback(() => {
+    if (!isCustomValid || parsedA === null || parsedB === null) return;
+    clearShakeTimer();
+    const customProblem =
+      customOp === "addition"
+        ? createAdditionProblem(parsedA, parsedB)
+        : createSubtractionProblem(parsedA, parsedB);
+    setMode(customOp);
+    setProblem(customProblem);
+    setProblemKey((k) => k + 1);
+    setStep(helperOn && customProblem.canSplit ? "splitLeft" : "finalAnswer");
+    setInputBuffer("");
+    setShaking(false);
+    setCustomPhase("solving");
+  }, [isCustomValid, parsedA, parsedB, customOp, helperOn, clearShakeTimer]);
+
   const handleToggleHelper = () => {
     const nextHelper = !helperOn;
     setHelperOn(nextHelper);
     clearShakeTimer();
     setInputBuffer("");
     setShaking(false);
-    if (step !== "complete") {
-      setStep(nextHelper ? "splitLeft" : "finalAnswer");
+    if (!isEditingCustom && step !== "complete") {
+      setStep(nextHelper && problem.canSplit ? "splitLeft" : "finalAnswer");
     }
   };
 
   const handleNext = useCallback(() => {
+    if (isCustomMode) {
+      // Return to empty ? ± ? = ? custom builder
+      clearShakeTimer();
+      setCustomPhase("editing");
+      setCustomA("");
+      setCustomB("");
+      setCustomActiveSlot("a");
+      setInputBuffer("");
+      setShaking(false);
+      return;
+    }
     startNewProblem(mode, helperOn, problem);
-  }, [mode, helperOn, problem, startNewProblem]);
+  }, [isCustomMode, clearShakeTimer, mode, helperOn, problem, startNewProblem]);
 
   const triggerGentleError = useCallback(
     (wrongDisplay: string) => {
@@ -277,6 +350,22 @@ export default function SakuranboPractice({
 
   const handleDigit = useCallback(
     (digit: number) => {
+      // Inline Custom Problem Editing using the existing numpad (up to 2 digits, manual slot switch)
+      if (isEditingCustom) {
+        const dStr = String(digit);
+        const appendDigit = (prev: string) => {
+          if (prev === "" || prev === "0") return dStr;
+          if (prev.length >= 2) return prev;
+          return prev + dStr;
+        };
+        if (customActiveSlot === "a") {
+          setCustomA(appendDigit);
+        } else {
+          setCustomB(appendDigit);
+        }
+        return;
+      }
+
       if (step === "complete") return;
       const expected = getExpectedValueForStep(problem, step);
       if (expected === null) return;
@@ -322,22 +411,45 @@ export default function SakuranboPractice({
       // Otherwise wrong digit -> gentle shake & clear
       triggerGentleError(nextBuffer);
     },
-    [step, problem, shaking, inputBuffer, clearShakeTimer, helperOn, triggerGentleError]
+    [
+      isEditingCustom,
+      customActiveSlot,
+      step,
+      problem,
+      shaking,
+      inputBuffer,
+      clearShakeTimer,
+      helperOn,
+      triggerGentleError,
+    ]
   );
 
   const handleBackspace = useCallback(() => {
+    if (isEditingCustom) {
+      if (customActiveSlot === "a") {
+        setCustomA((prev) => prev.slice(0, -1));
+      } else {
+        setCustomB((prev) => prev.slice(0, -1));
+      }
+      return;
+    }
     if (step === "complete") return;
     clearShakeTimer();
     setShaking(false);
     setInputBuffer((prev) => prev.slice(0, -1));
-  }, [step, clearShakeTimer]);
+  }, [isEditingCustom, customActiveSlot, step, clearShakeTimer]);
 
   const handleClear = useCallback(() => {
+    if (isEditingCustom) {
+      if (customActiveSlot === "a") setCustomA("");
+      else setCustomB("");
+      return;
+    }
     if (step === "complete") return;
     clearShakeTimer();
     setShaking(false);
     setInputBuffer("");
-  }, [step, clearShakeTimer]);
+  }, [isEditingCustom, customActiveSlot, step, clearShakeTimer]);
 
   // Support physical keyboard on desktop without needing an <input>
   useEffect(() => {
@@ -352,41 +464,71 @@ export default function SakuranboPractice({
       } else if (e.key === "Escape") {
         e.preventDefault();
         handleClear();
-      } else if ((e.key === "Enter" || e.key === " ") && step === "complete") {
+      } else if (e.key === "Enter" && isEditingCustom && isCustomValid) {
+        e.preventDefault();
+        handleStartCustomSolve();
+      } else if (
+        (e.key === "Enter" || e.key === " ") &&
+        !isEditingCustom &&
+        step === "complete"
+      ) {
         e.preventDefault();
         handleNext();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [handleDigit, handleBackspace, handleClear, handleNext, step]);
+  }, [
+    handleDigit,
+    handleBackspace,
+    handleClear,
+    handleStartCustomSolve,
+    handleNext,
+    isEditingCustom,
+    isCustomValid,
+    step,
+  ]);
 
   // Derived visibility flags for guided steps
+  const useGuidedSplit = helperOn && problem.canSplit;
+  const canShowTenFrame =
+    problem.mode === "addition"
+      ? problem.a < 10 && problem.b < 10 && problem.answer <= 20 && problem.canSplit
+      : problem.a >= 11 && problem.a <= 20 && problem.b < 10 && problem.canSplit;
+
   const splitLeftSolved =
-    helperOn &&
+    useGuidedSplit &&
     (step === "splitRight" ||
       step === "intermediate" ||
       step === "finalAnswer" ||
       step === "complete");
   const splitRightSolved =
-    helperOn &&
+    useGuidedSplit &&
     (step === "intermediate" || step === "finalAnswer" || step === "complete");
   const intermediateSolved =
-    helperOn &&
+    useGuidedSplit &&
     problem.mode === "subtraction" &&
     (step === "finalAnswer" || step === "complete");
-  const isComplete = step === "complete";
+  const isComplete = !isEditingCustom && step === "complete";
 
   // Helper instruction prompt for the active step
   const getStepPrompt = (): string => {
+    if (isEditingCustom) {
+      if (isCustomBothFilled && !isCustomValid) {
+        return t.customInvalidSub;
+      }
+      return t.customPromptEmpty;
+    }
+
     if (isComplete) return t.celebrations[celebrationIndex % t.celebrations.length];
-    if (!helperOn) return t.mentalPrompt;
+    if (!useGuidedSplit) return t.mentalPrompt;
 
     if (problem.mode === "addition") {
-      if (step === "splitLeft") return t.steps.addSplitLeft(problem.a, problem.b);
+      if (step === "splitLeft")
+        return t.steps.addSplitLeft(problem.a, problem.b, problem.targetTen);
       if (step === "splitRight")
         return t.steps.addSplitRight(problem.b, problem.neededToMake10);
-      return t.steps.addFinal(problem.remainder);
+      return t.steps.addFinal(problem.targetTen, problem.remainder);
     } else {
       if (step === "splitLeft") return t.steps.subSplitLeft(problem.a);
       if (step === "splitRight") return t.steps.subSplitRight(problem.a);
@@ -432,42 +574,69 @@ export default function SakuranboPractice({
 
   // Highlight states for teaching visual connections
   const highlightMake10 =
-    helperOn &&
+    useGuidedSplit &&
     problem.mode === "addition" &&
     (step === "finalAnswer" || step === "complete");
   const highlightSubTenMinusB =
-    helperOn && problem.mode === "subtraction" && step === "intermediate";
+    useGuidedSplit && problem.mode === "subtraction" && step === "intermediate";
   const highlightSubAddOnes =
-    helperOn &&
+    useGuidedSplit &&
     problem.mode === "subtraction" &&
     (step === "finalAnswer" || step === "complete");
 
   return (
-    <div className="w-full max-w-2xl mx-auto">
+    <div className="w-full max-w-5xl mx-auto">
       {/* Main pastel card */}
-      <div className="relative rounded-[2rem] bg-[#fffaf5] text-slate-800 shadow-2xl border-4 border-rose-200/80 overflow-hidden p-4 sm:p-6 space-y-4 sm:space-y-5">
+      <div className="relative rounded-[1.75rem] bg-[#fffaf5] text-slate-800 shadow-2xl border-4 border-rose-200/80 overflow-hidden p-3.5 sm:p-5 space-y-3">
         {/* Confetti overlay on completion */}
         <AnimatePresence>
           {isComplete && <ConfettiBurst key={`confetti-${problemKey}`} />}
         </AnimatePresence>
 
-        {/* Top header: Title + Locale + Score Badges */}
+        {/* Compact Top Header: Home + Title + Score Badges + Language */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
-            <span className="text-3xl sm:text-4xl" aria-hidden="true">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white hover:bg-rose-50 text-slate-600 text-xs sm:text-sm font-extrabold border-2 border-rose-200/80 shadow-sm transition-colors"
+            >
+              <span>←</span>
+              <span>{t.homeLabel}</span>
+            </Link>
+            <span className="text-2xl sm:text-3xl" aria-hidden="true">
               🍒
             </span>
             <div>
-              <h1 className="text-lg sm:text-2xl font-black text-rose-600 leading-tight">
+              <h1 className="text-base sm:text-xl font-black text-rose-600 leading-tight">
                 {t.title}
               </h1>
-              <p className="text-xs sm:text-sm font-semibold text-slate-500">
+              <p className="hidden sm:block text-xs font-semibold text-slate-500">
                 {t.subtitle}
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
+            {/* Star & Streak badges */}
+            <motion.div
+              key={`stars-${stars}`}
+              initial={{ scale: 0.9 }}
+              animate={{ scale: 1 }}
+              className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 border-2 border-amber-200 text-amber-800 font-black text-xs sm:text-sm"
+            >
+              <span>⭐</span>
+              <span>{stars}</span>
+            </motion.div>
+            <motion.div
+              key={`streak-${streak}`}
+              initial={{ scale: 0.9 }}
+              animate={{ scale: 1 }}
+              className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-orange-100 border-2 border-orange-200 text-orange-700 font-black text-xs sm:text-sm"
+            >
+              <span>🔥</span>
+              <span>{streak}</span>
+            </motion.div>
+
             {/* Language switcher */}
             <div
               className="flex rounded-full bg-rose-100/80 p-0.5 text-xs font-bold"
@@ -492,17 +661,17 @@ export default function SakuranboPractice({
           </div>
         </div>
 
-        {/* Gamification + Mode Tabs row */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5">
-          {/* Mode Tabs */}
-          <div className="flex rounded-2xl bg-slate-100 p-1 gap-1 flex-1 sm:flex-initial">
+        {/* Unified Controls Row: Mode Tabs (Addition / Subtraction / Custom) + Helper + Hint */}
+        <div className="flex flex-wrap items-center justify-between gap-2 bg-rose-50/70 rounded-2xl px-3 py-2 border border-rose-100">
+          {/* 3 Mode Tabs */}
+          <div className="flex rounded-xl bg-white p-0.5 gap-1 border border-rose-100">
             <button
               type="button"
               onClick={() => handleModeChange("addition")}
-              className={`flex-1 sm:flex-initial px-4 py-2 rounded-xl text-sm sm:text-base font-extrabold transition-all ${
-                mode === "addition"
+              className={`px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold transition-all ${
+                !isCustomMode && mode === "addition"
                   ? "bg-rose-500 text-white shadow-sm"
-                  : "text-slate-600 hover:bg-white/70"
+                  : "text-slate-600 hover:bg-rose-50"
               }`}
             >
               {t.additionTab}
@@ -510,420 +679,366 @@ export default function SakuranboPractice({
             <button
               type="button"
               onClick={() => handleModeChange("subtraction")}
-              className={`flex-1 sm:flex-initial px-4 py-2 rounded-xl text-sm sm:text-base font-extrabold transition-all ${
-                mode === "subtraction"
+              className={`px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold transition-all ${
+                !isCustomMode && mode === "subtraction"
                   ? "bg-sky-500 text-white shadow-sm"
-                  : "text-slate-600 hover:bg-white/70"
+                  : "text-slate-600 hover:bg-sky-50"
               }`}
             >
               {t.subtractionTab}
             </button>
-          </div>
-
-          {/* Star & Streak badges */}
-          <div className="flex items-center gap-2">
-            <motion.div
-              key={`stars-${stars}`}
-              initial={{ scale: 0.9 }}
-              animate={{ scale: 1 }}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-100 border-2 border-amber-200 text-amber-800 font-black text-sm"
-            >
-              <span>⭐</span>
-              <span>{stars}</span>
-            </motion.div>
-            <motion.div
-              key={`streak-${streak}`}
-              initial={{ scale: 0.9 }}
-              animate={{ scale: 1 }}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-orange-100 border-2 border-orange-200 text-orange-700 font-black text-sm"
-            >
-              <span>🔥</span>
-              <span>{streak}</span>
-            </motion.div>
-          </div>
-        </div>
-
-        {/* Controls row: Sakuranbo Helper Toggle + 10-Frame Hint Toggle */}
-        <div className="flex flex-wrap items-center justify-between gap-2 bg-rose-50/70 rounded-2xl px-3.5 py-2.5 border border-rose-100">
-          {/* Sakuranbo Helper Toggle */}
-          <button
-            type="button"
-            onClick={handleToggleHelper}
-            className="flex items-center gap-2.5 text-sm font-bold text-slate-700"
-            aria-pressed={helperOn}
-          >
-            <span>🍒 {t.helperLabel}</span>
-            <span
-              className={`relative inline-flex h-7 w-14 items-center rounded-full transition-colors ${
-                helperOn ? "bg-emerald-400" : "bg-slate-300"
+            <button
+              type="button"
+              onClick={handleEnterCustomMode}
+              className={`px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold transition-all flex items-center gap-1 ${
+                isCustomMode
+                  ? "bg-violet-500 text-white shadow-sm"
+                  : "text-violet-700 hover:bg-violet-50"
               }`}
             >
-              <motion.span
-                layout
-                transition={{ type: "spring", stiffness: 500, damping: 32 }}
-                className={`inline-block h-5 w-5 rounded-full bg-white shadow-sm ${
-                  helperOn ? "translate-x-8" : "translate-x-1"
+              <span>✏️</span>
+              <span>{t.customBtn}</span>
+            </button>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Sakuranbo Helper Toggle */}
+            <button
+              type="button"
+              onClick={handleToggleHelper}
+              className="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-700 bg-white px-2.5 py-1 rounded-xl border border-rose-100"
+              aria-pressed={helperOn}
+            >
+              <span>🍒 {t.helperLabel}</span>
+              <span
+                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
+                  helperOn ? "bg-emerald-400" : "bg-slate-300"
                 }`}
-              />
-            </span>
-            <span
-              className={`text-xs font-black ${
-                helperOn ? "text-emerald-600" : "text-slate-400"
-              }`}
-            >
-              {helperOn ? t.helperOn : t.helperOff}
-            </span>
-          </button>
+              >
+                <motion.span
+                  layout
+                  transition={{ type: "spring", stiffness: 500, damping: 32 }}
+                  className={`inline-block h-4 w-4 rounded-full bg-white shadow-sm ${
+                    helperOn ? "translate-x-6" : "translate-x-1"
+                  }`}
+                />
+              </span>
+              <span
+                className={`text-xs font-black ${
+                  helperOn ? "text-emerald-600" : "text-slate-400"
+                }`}
+              >
+                {helperOn ? t.helperOn : t.helperOff}
+              </span>
+            </button>
 
-          {/* 10-Frame Hint Toggle */}
-          <button
-            type="button"
-            onClick={() => setShowHint((v) => !v)}
-            className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 transition-colors flex items-center gap-1.5 ${
-              showHint
-                ? "bg-amber-200 border-amber-300 text-amber-900"
-                : "bg-white border-amber-200 text-amber-700 hover:bg-amber-50"
-            }`}
-          >
-            <span>💡</span>
-            <span>{showHint ? t.hintHide : t.hintShow}</span>
-          </button>
+            {/* 10-Frame Hint Toggle (only when problem fits within 20) */}
+            {!isEditingCustom && canShowTenFrame && (
+              <button
+                type="button"
+                onClick={() => setShowHint((v) => !v)}
+                className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 transition-colors flex items-center gap-1.5 ${
+                  showHint
+                    ? "bg-amber-200 border-amber-300 text-amber-900"
+                    : "bg-white border-amber-200 text-amber-700 hover:bg-amber-50"
+                }`}
+              >
+                <span>💡</span>
+                <span>{showHint ? t.hintHide : t.hintShow}</span>
+              </button>
+            )}
+          </div>
         </div>
 
-        {/* Active Step Prompt Pill */}
-        <motion.div
-          key={`${problemKey}-${step}-${helperOn}`}
-          initial={{ opacity: 0, y: -4 }}
-          animate={{ opacity: 1, y: 0 }}
-          className={`text-center py-2 px-4 rounded-2xl font-extrabold text-sm sm:text-base transition-colors ${
-            isComplete
-              ? "bg-emerald-100 text-emerald-700 border-2 border-emerald-300"
-              : "bg-sky-50 text-sky-800 border-2 border-sky-200/80"
-          }`}
-        >
-          {getStepPrompt()}
-        </motion.div>
+        {/* Main 2-Column Workspace: Left = Prompt + Board + Hint, Right = Numpad (side-by-side on iPad/Desktop!) */}
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_272px] lg:grid-cols-[1fr_304px] gap-4 items-start">
+          {/* LEFT COLUMN: Prompt + Board + Optional 10-Frame Hint */}
+          <div className="min-w-0 space-y-3">
+            {/* Active Step Prompt Pill */}
+            <motion.div
+              key={`${problemKey}-${step}-${helperOn}-${isEditingCustom}-${isCustomValid}`}
+              initial={{ opacity: 0, y: -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              className={`text-center py-2 px-4 rounded-2xl font-extrabold text-sm sm:text-base transition-colors ${
+                isComplete
+                  ? "bg-emerald-100 text-emerald-700 border-2 border-emerald-300"
+                  : isEditingCustom && isCustomBothFilled && !isCustomValid
+                    ? "bg-amber-100 text-amber-800 border-2 border-amber-300"
+                    : isEditingCustom
+                      ? "bg-violet-50 text-violet-800 border-2 border-violet-200"
+                      : "bg-sky-50 text-sky-800 border-2 border-sky-200/80"
+              }`}
+            >
+              {getStepPrompt()}
+            </motion.div>
 
-        {/* Visual Ten-Frame Hint (Collapsible) */}
-        <AnimatePresence initial={false}>
-          {showHint && (
-            <TenFrameHint
-              problem={problem}
-              step={step}
-              helperOn={helperOn}
-              t={t}
-            />
-          )}
-        </AnimatePresence>
+            {/* Main Interactive Board */}
+            <motion.div
+              key={`board-${problemKey}-${isEditingCustom}`}
+              initial={{ opacity: 0, scale: 0.97 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.22 }}
+              className="rounded-3xl bg-white border-2 border-rose-100 shadow-inner p-4 sm:p-6 flex flex-col items-center justify-center gap-5 min-h-[240px] sm:min-h-[268px]"
+            >
+              {isEditingCustom ? (
+                /* ================= NUMBERBLOCKS-STYLE INLINE CUSTOM BUILDER ================= */
+                <div className="flex flex-col items-center gap-5 w-full">
+                  <div className="flex items-center justify-center gap-2.5 sm:gap-4 flex-wrap">
+                    {/* Editable Slot A */}
+                    <button
+                      type="button"
+                      onClick={() => setCustomActiveSlot("a")}
+                      className={`h-20 sm:h-24 min-w-[4.75rem] sm:min-w-[5.5rem] px-3 rounded-2xl flex items-center justify-center text-4xl sm:text-5xl font-black transition-all select-none ${
+                        customActiveSlot === "a"
+                          ? "bg-violet-100/90 border-[3px] border-dashed border-violet-500 text-violet-700 ring-4 ring-violet-200/70 scale-[1.03]"
+                          : "bg-rose-50/70 border-[3px] border-dashed border-slate-300 text-slate-700 hover:border-violet-300"
+                      }`}
+                    >
+                      {customA || (
+                        <span
+                          className={
+                            customActiveSlot === "a"
+                              ? "text-violet-400"
+                              : "text-slate-300"
+                          }
+                        >
+                          ?
+                        </span>
+                      )}
+                    </button>
 
-        {/* Main Interactive Sakuranbo Board */}
-        <motion.div
-          key={`board-${problemKey}`}
-          initial={{ opacity: 0, scale: 0.97 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.22 }}
-          className="rounded-3xl bg-white border-2 border-rose-100 shadow-inner p-4 sm:p-6 flex flex-col items-center gap-5"
-        >
-          {problem.mode === "addition" ? (
-            /* ================= ADDITION DIAGRAM ================= */
-            <>
-              <div className="flex items-start justify-center gap-2 sm:gap-4">
-                {/* Number A */}
-                <motion.div
-                  animate={
-                    highlightMake10
-                      ? { scale: [1, 1.08, 1] }
-                      : { scale: 1 }
-                  }
-                  transition={{ duration: 0.45 }}
-                  className={`h-16 sm:h-20 w-16 sm:w-20 rounded-2xl flex items-center justify-center text-4xl sm:text-5xl font-black border-[3px] transition-colors ${
-                    highlightMake10
-                      ? "bg-emerald-100 border-emerald-400 text-emerald-700 ring-4 ring-emerald-200/70"
-                      : "bg-rose-50 border-rose-200 text-slate-800"
-                  }`}
-                >
-                  {problem.a}
-                </motion.div>
+                    {/* Tappable + / − Operator Toggle */}
+                    <motion.button
+                      type="button"
+                      whileTap={{ scale: 0.9 }}
+                      onClick={handleToggleCustomOp}
+                      title={t.customToggleOpHint}
+                      className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center text-3xl sm:text-4xl font-black border-[3px] shadow-sm transition-colors ${
+                        customOp === "addition"
+                          ? "bg-rose-100 border-rose-300 text-rose-600 hover:bg-rose-200/80"
+                          : "bg-sky-100 border-sky-300 text-sky-600 hover:bg-sky-200/80"
+                      }`}
+                    >
+                      {customOp === "addition" ? "+" : "−"}
+                    </motion.button>
 
-                {/* Plus sign */}
-                <div className="h-16 sm:h-20 flex items-center text-3xl sm:text-4xl font-black text-rose-400">
-                  +
-                </div>
+                    {/* Editable Slot B */}
+                    <button
+                      type="button"
+                      onClick={() => setCustomActiveSlot("b")}
+                      className={`h-20 sm:h-24 min-w-[4.75rem] sm:min-w-[5.5rem] px-3 rounded-2xl flex items-center justify-center text-4xl sm:text-5xl font-black transition-all select-none ${
+                        customActiveSlot === "b"
+                          ? "bg-violet-100/90 border-[3px] border-dashed border-violet-500 text-violet-700 ring-4 ring-violet-200/70 scale-[1.03]"
+                          : "bg-sky-50/70 border-[3px] border-dashed border-slate-300 text-slate-700 hover:border-violet-300"
+                      }`}
+                    >
+                      {customB || (
+                        <span
+                          className={
+                            customActiveSlot === "b"
+                              ? "text-violet-400"
+                              : "text-slate-300"
+                          }
+                        >
+                          ?
+                        </span>
+                      )}
+                    </button>
 
-                {/* Number B + Cherry Split Column */}
-                <div className="flex flex-col items-center w-[136px] sm:w-[164px]">
-                  <div className="h-16 sm:h-20 w-16 sm:w-20 rounded-2xl bg-sky-50 border-[3px] border-sky-200 text-slate-800 flex items-center justify-center text-4xl sm:text-5xl font-black">
-                    {problem.b}
-                  </div>
+                    {/* Equals sign */}
+                    <span className="text-3xl sm:text-4xl font-black text-slate-400">
+                      =
+                    </span>
 
-                  {/* Sakuranbo cherry stems & two circles */}
-                  <AnimatePresence>
-                    {helperOn && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="w-full flex flex-col items-center overflow-visible"
-                      >
-                        <CherryStemsSVG
-                          active={step === "splitLeft" || step === "splitRight"}
-                        />
-                        <div className="flex items-center justify-between w-full px-1">
-                          <CircleSlot
-                            value={splitLeftValue}
-                            active={step === "splitLeft"}
-                            solved={splitLeftSolved}
-                            shaking={shaking && step === "splitLeft"}
-                            highlightColor={highlightMake10 ? "emerald" : "none"}
-                          />
-                          <CircleSlot
-                            value={splitRightValue}
-                            active={step === "splitRight"}
-                            solved={splitRightSolved}
-                            shaking={shaking && step === "splitRight"}
-                            highlightColor={
-                              step === "finalAnswer" ? "sky" : "none"
-                            }
-                          />
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-
-                {/* Equals sign */}
-                <div className="h-16 sm:h-20 flex items-center text-3xl sm:text-4xl font-black text-slate-400">
-                  =
-                </div>
-
-                {/* Top equation final answer box */}
-                <div className="h-16 sm:h-20 flex items-center">
-                  <CircleSlot
-                    size="lg"
-                    value={
-                      !helperOn
-                        ? finalAnswerValue
-                        : isComplete
-                          ? problem.answer
-                          : null
-                    }
-                    active={!helperOn && step === "finalAnswer"}
-                    solved={isComplete}
-                    shaking={!helperOn && shaking && step === "finalAnswer"}
-                    highlightColor={isComplete ? "emerald" : "none"}
-                  />
-                </div>
-              </div>
-
-              {/* Guided Step 2 & 3: Make 10 Animation + Final Sum */}
-              <AnimatePresence>
-                {helperOn && splitRightSolved && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 12, scale: 0.95 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 8 }}
-                    transition={{ type: "spring", stiffness: 360, damping: 24 }}
-                    className="w-full rounded-2xl bg-emerald-50/90 border-2 border-emerald-200 p-3.5 sm:p-4 flex flex-col items-center gap-3"
-                  >
-                    {/* Make 10 badge */}
-                    <div className="flex flex-wrap items-center justify-center gap-2 text-base sm:text-lg font-black text-emerald-800">
-                      <span className="px-2.5 py-0.5 rounded-lg bg-white border border-emerald-300">
-                        {problem.a} + {problem.neededToMake10}
-                      </span>
-                      <span>→</span>
-                      <motion.span
-                        initial={{ scale: 0.5, rotate: -6 }}
-                        animate={{ scale: 1, rotate: 0 }}
-                        transition={{ type: "spring", stiffness: 450, damping: 16 }}
-                        className="px-3 py-0.5 rounded-full bg-emerald-500 text-white shadow-sm"
-                      >
-                        10 ✨
-                      </motion.span>
-                      <span className="text-xs sm:text-sm font-bold text-emerald-600">
-                        {t.makeTenBadge}
-                      </span>
+                    {/* Placeholder Answer Slot */}
+                    <div className="h-20 sm:h-24 w-20 sm:w-24 rounded-2xl bg-slate-50 border-[3px] border-dashed border-slate-200 flex items-center justify-center text-4xl sm:text-5xl font-black text-slate-300 select-none">
+                      ?
                     </div>
 
-                    {/* 10 + remainder = ? */}
-                    <div className="flex items-center justify-center gap-2.5 sm:gap-3.5">
-                      <span className="px-3.5 py-2 rounded-2xl bg-emerald-500 text-white text-2xl sm:text-3xl font-black shadow-sm">
-                        10
-                      </span>
-                      <span className="text-2xl sm:text-3xl font-black text-emerald-500">
-                        +
-                      </span>
-                      <span className="px-3.5 py-2 rounded-2xl bg-sky-100 border-2 border-sky-300 text-sky-800 text-2xl sm:text-3xl font-black">
-                        {problem.remainder}
-                      </span>
-                      <span className="text-2xl sm:text-3xl font-black text-slate-400">
-                        =
-                      </span>
+                    {/* Quick Reset Trash Icon (like Numberblocks) */}
+                    <button
+                      type="button"
+                      onClick={handleResetCustom}
+                      aria-label={t.clear}
+                      className="w-11 h-11 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-500 hover:text-rose-600 flex items-center justify-center text-xl transition-colors"
+                    >
+                      🗑️
+                    </button>
+                  </div>
+
+                  {/* Start Solving Button once valid */}
+                  <div className="min-h-[52px] flex items-center justify-center">
+                    <AnimatePresence>
+                      {isCustomValid ? (
+                        <motion.button
+                          key="start-custom-btn"
+                          type="button"
+                          initial={{ opacity: 0, scale: 0.88, y: 6 }}
+                          animate={{ opacity: 1, scale: 1, y: 0 }}
+                          exit={{ opacity: 0, scale: 0.9 }}
+                          whileHover={{ scale: 1.03 }}
+                          whileTap={{ scale: 0.96 }}
+                          onClick={handleStartCustomSolve}
+                          className="px-8 py-3 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white text-lg sm:text-xl font-black shadow-md border-b-4 border-emerald-600"
+                        >
+                          {t.customStart}
+                        </motion.button>
+                      ) : (
+                        <span className="text-xs sm:text-sm font-bold text-slate-400">
+                          {t.customToggleOpHint}
+                        </span>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                </div>
+              ) : problem.mode === "addition" ? (
+                /* ================= ADDITION DIAGRAM ================= */
+                <>
+                  <div className="flex items-start justify-center gap-2 sm:gap-4">
+                    {/* Number A */}
+                    <motion.div
+                      animate={
+                        highlightMake10
+                          ? { scale: [1, 1.08, 1] }
+                          : { scale: 1 }
+                      }
+                      transition={{ duration: 0.45 }}
+                      className={`h-16 sm:h-20 min-w-[4.25rem] sm:min-w-[5rem] px-2.5 rounded-2xl flex items-center justify-center text-4xl sm:text-5xl font-black border-[3px] transition-colors ${
+                        highlightMake10
+                          ? "bg-emerald-100 border-emerald-400 text-emerald-700 ring-4 ring-emerald-200/70"
+                          : "bg-rose-50 border-rose-200 text-slate-800"
+                      }`}
+                    >
+                      {problem.a}
+                    </motion.div>
+
+                    {/* Plus sign */}
+                    <div className="h-16 sm:h-20 flex items-center text-3xl sm:text-4xl font-black text-rose-400">
+                      +
+                    </div>
+
+                    {/* Number B + Cherry Split Column */}
+                    <div
+                      className={`flex flex-col items-center ${
+                        useGuidedSplit ? "w-[136px] sm:w-[164px]" : ""
+                      }`}
+                    >
+                      <div className="h-16 sm:h-20 min-w-[4.25rem] sm:min-w-[5rem] px-2.5 rounded-2xl bg-sky-50 border-[3px] border-sky-200 text-slate-800 flex items-center justify-center text-4xl sm:text-5xl font-black">
+                        {problem.b}
+                      </div>
+
+                      {/* Sakuranbo cherry stems & two circles */}
+                      <AnimatePresence>
+                        {useGuidedSplit && (
+                          <motion.div
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: "auto" }}
+                            exit={{ opacity: 0, height: 0 }}
+                            className="w-full flex flex-col items-center overflow-visible"
+                          >
+                            <CherryStemsSVG
+                              active={
+                                step === "splitLeft" || step === "splitRight"
+                              }
+                            />
+                            <div className="flex items-center justify-between w-full px-1">
+                              <CircleSlot
+                                value={splitLeftValue}
+                                active={step === "splitLeft"}
+                                solved={splitLeftSolved}
+                                shaking={shaking && step === "splitLeft"}
+                                highlightColor={
+                                  highlightMake10 ? "emerald" : "none"
+                                }
+                              />
+                              <CircleSlot
+                                value={splitRightValue}
+                                active={step === "splitRight"}
+                                solved={splitRightSolved}
+                                shaking={shaking && step === "splitRight"}
+                                highlightColor={
+                                  step === "finalAnswer" ? "sky" : "none"
+                                }
+                              />
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+
+                    {/* Equals sign */}
+                    <div className="h-16 sm:h-20 flex items-center text-3xl sm:text-4xl font-black text-slate-400">
+                      =
+                    </div>
+
+                    {/* Top equation final answer box */}
+                    <div className="h-16 sm:h-20 flex items-center">
                       <CircleSlot
                         size="lg"
-                        value={finalAnswerValue}
-                        active={step === "finalAnswer"}
+                        value={
+                          !useGuidedSplit
+                            ? finalAnswerValue
+                            : isComplete
+                              ? problem.answer
+                              : null
+                        }
+                        active={!useGuidedSplit && step === "finalAnswer"}
                         solved={isComplete}
-                        shaking={shaking && step === "finalAnswer"}
+                        shaking={
+                          !useGuidedSplit && shaking && step === "finalAnswer"
+                        }
                         highlightColor={isComplete ? "emerald" : "none"}
                       />
                     </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </>
-          ) : (
-            /* ================= SUBTRACTION (GENKAHO) DIAGRAM ================= */
-            <>
-              <div className="flex items-start justify-center gap-2 sm:gap-4">
-                {/* Number A + Cherry Split Column */}
-                <div className="flex flex-col items-center w-[136px] sm:w-[164px]">
-                  <div className="h-16 sm:h-20 min-w-[4.5rem] sm:min-w-[5.25rem] px-3 rounded-2xl bg-rose-50 border-[3px] border-rose-200 text-slate-800 flex items-center justify-center text-4xl sm:text-5xl font-black">
-                    {problem.a}
                   </div>
 
-                  {/* Sakuranbo cherry stems & two circles (10 and ones) */}
+                  {/* Guided Step 2 & 3: Make 10/20/30 Animation + Final Sum */}
                   <AnimatePresence>
-                    {helperOn && (
+                    {useGuidedSplit && splitRightSolved && (
                       <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="w-full flex flex-col items-center overflow-visible"
+                        initial={{ opacity: 0, y: 12, scale: 0.95 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 8 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 360,
+                          damping: 24,
+                        }}
+                        className="w-full rounded-2xl bg-emerald-50/90 border-2 border-emerald-200 p-3 sm:p-4 flex flex-col items-center gap-2.5"
                       >
-                        <CherryStemsSVG
-                          active={step === "splitLeft" || step === "splitRight"}
-                        />
-                        <div className="flex items-center justify-between w-full px-1">
-                          <CircleSlot
-                            value={splitLeftValue}
-                            active={step === "splitLeft"}
-                            solved={splitLeftSolved}
-                            shaking={shaking && step === "splitLeft"}
-                            highlightColor={
-                              highlightSubTenMinusB ? "sky" : "none"
-                            }
-                          />
-                          <CircleSlot
-                            value={splitRightValue}
-                            active={step === "splitRight"}
-                            solved={splitRightSolved}
-                            shaking={shaking && step === "splitRight"}
-                            highlightColor={
-                              highlightSubAddOnes ? "amber" : "none"
-                            }
-                          />
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-
-                {/* Minus sign */}
-                <div className="h-16 sm:h-20 flex items-center text-3xl sm:text-4xl font-black text-sky-400">
-                  −
-                </div>
-
-                {/* Number B */}
-                <motion.div
-                  animate={
-                    highlightSubTenMinusB
-                      ? { scale: [1, 1.08, 1] }
-                      : { scale: 1 }
-                  }
-                  transition={{ duration: 0.45 }}
-                  className={`h-16 sm:h-20 w-16 sm:w-20 rounded-2xl flex items-center justify-center text-4xl sm:text-5xl font-black border-[3px] transition-colors ${
-                    highlightSubTenMinusB
-                      ? "bg-sky-100 border-sky-400 text-sky-800 ring-4 ring-sky-200/70"
-                      : "bg-sky-50 border-sky-200 text-slate-800"
-                  }`}
-                >
-                  {problem.b}
-                </motion.div>
-
-                {/* Equals sign */}
-                <div className="h-16 sm:h-20 flex items-center text-3xl sm:text-4xl font-black text-slate-400">
-                  =
-                </div>
-
-                {/* Top equation final answer box */}
-                <div className="h-16 sm:h-20 flex items-center">
-                  <CircleSlot
-                    size="lg"
-                    value={
-                      !helperOn
-                        ? finalAnswerValue
-                        : isComplete
-                          ? problem.answer
-                          : null
-                    }
-                    active={!helperOn && step === "finalAnswer"}
-                    solved={isComplete}
-                    shaking={!helperOn && shaking && step === "finalAnswer"}
-                    highlightColor={isComplete ? "emerald" : "none"}
-                  />
-                </div>
-              </div>
-
-              {/* Guided Step 2: Subtract from 10 (10 - B = ?) */}
-              <AnimatePresence>
-                {helperOn && splitRightSolved && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10, scale: 0.96 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 8 }}
-                    transition={{ type: "spring", stiffness: 360, damping: 24 }}
-                    className="w-full space-y-3"
-                  >
-                    <div
-                      className={`rounded-2xl border-2 p-3 sm:p-3.5 flex items-center justify-center gap-2.5 sm:gap-3.5 transition-colors ${
-                        step === "intermediate"
-                          ? "bg-sky-50/90 border-sky-300"
-                          : "bg-slate-50 border-slate-200"
-                      }`}
-                    >
-                      <span className="px-3 py-1.5 rounded-xl bg-sky-500 text-white text-2xl sm:text-3xl font-black">
-                        10
-                      </span>
-                      <span className="text-2xl sm:text-3xl font-black text-sky-500">
-                        −
-                      </span>
-                      <span className="px-3 py-1.5 rounded-xl bg-sky-100 border-2 border-sky-300 text-sky-800 text-2xl sm:text-3xl font-black">
-                        {problem.b}
-                      </span>
-                      <span className="text-2xl sm:text-3xl font-black text-slate-400">
-                        =
-                      </span>
-                      <CircleSlot
-                        value={intermediateValue}
-                        active={step === "intermediate"}
-                        solved={intermediateSolved}
-                        shaking={shaking && step === "intermediate"}
-                        highlightColor={highlightSubAddOnes ? "amber" : "none"}
-                      />
-                    </div>
-
-                    {/* Guided Step 3: Add Remainder (intermediate + ones = ?) */}
-                    <AnimatePresence>
-                      {intermediateSolved && (
-                        <motion.div
-                          initial={{ opacity: 0, y: 10, scale: 0.96 }}
-                          animate={{ opacity: 1, y: 0, scale: 1 }}
-                          exit={{ opacity: 0, y: 8 }}
-                          transition={{
-                            type: "spring",
-                            stiffness: 360,
-                            damping: 24,
-                          }}
-                          className="rounded-2xl bg-amber-50/90 border-2 border-amber-300 p-3 sm:p-3.5 flex items-center justify-center gap-2.5 sm:gap-3.5"
-                        >
-                          <span className="px-3 py-1.5 rounded-xl bg-amber-400 text-white text-2xl sm:text-3xl font-black shadow-sm">
-                            {problem.tenMinusB}
+                        {/* Make Ten badge */}
+                        <div className="flex flex-wrap items-center justify-center gap-2 text-base sm:text-lg font-black text-emerald-800">
+                          <span className="px-2.5 py-0.5 rounded-lg bg-white border border-emerald-300">
+                            {problem.a} + {problem.neededToMake10}
                           </span>
-                          <span className="text-2xl sm:text-3xl font-black text-amber-500">
+                          <span>→</span>
+                          <motion.span
+                            initial={{ scale: 0.5, rotate: -6 }}
+                            animate={{ scale: 1, rotate: 0 }}
+                            transition={{
+                              type: "spring",
+                              stiffness: 450,
+                              damping: 16,
+                            }}
+                            className="px-3 py-0.5 rounded-full bg-emerald-500 text-white shadow-sm"
+                          >
+                            {problem.targetTen} ✨
+                          </motion.span>
+                          <span className="text-xs sm:text-sm font-bold text-emerald-600">
+                            {t.makeTenBadge(problem.targetTen)}
+                          </span>
+                        </div>
+
+                        {/* targetTen + remainder = ? */}
+                        <div className="flex items-center justify-center gap-2.5 sm:gap-3.5">
+                          <span className="px-3.5 py-2 rounded-2xl bg-emerald-500 text-white text-2xl sm:text-3xl font-black shadow-sm">
+                            {problem.targetTen}
+                          </span>
+                          <span className="text-2xl sm:text-3xl font-black text-emerald-500">
                             +
                           </span>
-                          <span className="px-3 py-1.5 rounded-xl bg-amber-100 border-2 border-amber-300 text-amber-800 text-2xl sm:text-3xl font-black">
-                            {problem.ones}
+                          <span className="px-3.5 py-2 rounded-2xl bg-sky-100 border-2 border-sky-300 text-sky-800 text-2xl sm:text-3xl font-black">
+                            {problem.remainder}
                           </span>
                           <span className="text-2xl sm:text-3xl font-black text-slate-400">
                             =
@@ -936,54 +1051,256 @@ export default function SakuranboPractice({
                             shaking={shaking && step === "finalAnswer"}
                             highlightColor={isComplete ? "emerald" : "none"}
                           />
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </>
-          )}
-        </motion.div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </>
+              ) : (
+                /* ================= SUBTRACTION (GENKAHO) DIAGRAM ================= */
+                <>
+                  <div className="flex items-start justify-center gap-2 sm:gap-4">
+                    {/* Number A + Cherry Split Column */}
+                    <div
+                      className={`flex flex-col items-center ${
+                        useGuidedSplit ? "w-[136px] sm:w-[164px]" : ""
+                      }`}
+                    >
+                      <div className="h-16 sm:h-20 min-w-[4.25rem] sm:min-w-[5rem] px-2.5 rounded-2xl bg-rose-50 border-[3px] border-rose-200 text-slate-800 flex items-center justify-center text-4xl sm:text-5xl font-black">
+                        {problem.a}
+                      </div>
 
-        {/* Bottom area: Next Problem CTA when complete, or On-Screen Kid Numpad */}
-        <AnimatePresence mode="wait">
-          {isComplete ? (
-            <motion.div
-              key="next-cta"
-              initial={{ opacity: 0, scale: 0.9, y: 10 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ type: "spring", stiffness: 380, damping: 22 }}
-              className="py-2 flex flex-col items-center gap-3"
-            >
-              <motion.button
-                type="button"
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.96 }}
-                onClick={handleNext}
-                className="w-full max-w-sm py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white text-xl sm:text-2xl font-black shadow-lg border-b-4 border-emerald-600 flex items-center justify-center gap-2"
-              >
-                <span>{t.nextProblem}</span>
-                <span>→</span>
-              </motion.button>
+                      {/* Sakuranbo cherry stems & two circles (10 and ones) */}
+                      <AnimatePresence>
+                        {useGuidedSplit && (
+                          <motion.div
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: "auto" }}
+                            exit={{ opacity: 0, height: 0 }}
+                            className="w-full flex flex-col items-center overflow-visible"
+                          >
+                            <CherryStemsSVG
+                              active={
+                                step === "splitLeft" || step === "splitRight"
+                              }
+                            />
+                            <div className="flex items-center justify-between w-full px-1">
+                              <CircleSlot
+                                value={splitLeftValue}
+                                active={step === "splitLeft"}
+                                solved={splitLeftSolved}
+                                shaking={shaking && step === "splitLeft"}
+                                highlightColor={
+                                  highlightSubTenMinusB ? "sky" : "none"
+                                }
+                              />
+                              <CircleSlot
+                                value={splitRightValue}
+                                active={step === "splitRight"}
+                                solved={splitRightSolved}
+                                shaking={shaking && step === "splitRight"}
+                                highlightColor={
+                                  highlightSubAddOnes ? "amber" : "none"
+                                }
+                              />
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+
+                    {/* Minus sign */}
+                    <div className="h-16 sm:h-20 flex items-center text-3xl sm:text-4xl font-black text-sky-400">
+                      −
+                    </div>
+
+                    {/* Number B */}
+                    <motion.div
+                      animate={
+                        highlightSubTenMinusB
+                          ? { scale: [1, 1.08, 1] }
+                          : { scale: 1 }
+                      }
+                      transition={{ duration: 0.45 }}
+                      className={`h-16 sm:h-20 min-w-[4.25rem] sm:min-w-[5rem] px-2.5 rounded-2xl flex items-center justify-center text-4xl sm:text-5xl font-black border-[3px] transition-colors ${
+                        highlightSubTenMinusB
+                          ? "bg-sky-100 border-sky-400 text-sky-800 ring-4 ring-sky-200/70"
+                          : "bg-sky-50 border-sky-200 text-slate-800"
+                      }`}
+                    >
+                      {problem.b}
+                    </motion.div>
+
+                    {/* Equals sign */}
+                    <div className="h-16 sm:h-20 flex items-center text-3xl sm:text-4xl font-black text-slate-400">
+                      =
+                    </div>
+
+                    {/* Top equation final answer box */}
+                    <div className="h-16 sm:h-20 flex items-center">
+                      <CircleSlot
+                        size="lg"
+                        value={
+                          !useGuidedSplit
+                            ? finalAnswerValue
+                            : isComplete
+                              ? problem.answer
+                              : null
+                        }
+                        active={!useGuidedSplit && step === "finalAnswer"}
+                        solved={isComplete}
+                        shaking={
+                          !useGuidedSplit && shaking && step === "finalAnswer"
+                        }
+                        highlightColor={isComplete ? "emerald" : "none"}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Guided Step 2: Subtract from 10 (10 - B = ?) */}
+                  <AnimatePresence>
+                    {useGuidedSplit && splitRightSolved && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 10, scale: 0.96 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 8 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 360,
+                          damping: 24,
+                        }}
+                        className="w-full space-y-2.5"
+                      >
+                        <div
+                          className={`rounded-2xl border-2 p-3 flex items-center justify-center gap-2.5 sm:gap-3.5 transition-colors ${
+                            step === "intermediate"
+                              ? "bg-sky-50/90 border-sky-300"
+                              : "bg-slate-50 border-slate-200"
+                          }`}
+                        >
+                          <span className="px-3 py-1.5 rounded-xl bg-sky-500 text-white text-2xl sm:text-3xl font-black">
+                            10
+                          </span>
+                          <span className="text-2xl sm:text-3xl font-black text-sky-500">
+                            −
+                          </span>
+                          <span className="px-3 py-1.5 rounded-xl bg-sky-100 border-2 border-sky-300 text-sky-800 text-2xl sm:text-3xl font-black">
+                            {problem.b}
+                          </span>
+                          <span className="text-2xl sm:text-3xl font-black text-slate-400">
+                            =
+                          </span>
+                          <CircleSlot
+                            value={intermediateValue}
+                            active={step === "intermediate"}
+                            solved={intermediateSolved}
+                            shaking={shaking && step === "intermediate"}
+                            highlightColor={
+                              highlightSubAddOnes ? "amber" : "none"
+                            }
+                          />
+                        </div>
+
+                        {/* Guided Step 3: Add Remainder (intermediate + ones = ?) */}
+                        <AnimatePresence>
+                          {intermediateSolved && (
+                            <motion.div
+                              initial={{ opacity: 0, y: 10, scale: 0.96 }}
+                              animate={{ opacity: 1, y: 0, scale: 1 }}
+                              exit={{ opacity: 0, y: 8 }}
+                              transition={{
+                                type: "spring",
+                                stiffness: 360,
+                                damping: 24,
+                              }}
+                              className="rounded-2xl bg-amber-50/90 border-2 border-amber-300 p-3 flex items-center justify-center gap-2.5 sm:gap-3.5"
+                            >
+                              <span className="px-3 py-1.5 rounded-xl bg-amber-400 text-white text-2xl sm:text-3xl font-black shadow-sm">
+                                {problem.tenMinusB}
+                              </span>
+                              <span className="text-2xl sm:text-3xl font-black text-amber-500">
+                                +
+                              </span>
+                              <span className="px-3 py-1.5 rounded-xl bg-amber-100 border-2 border-amber-300 text-amber-800 text-2xl sm:text-3xl font-black">
+                                {problem.ones}
+                              </span>
+                              <span className="text-2xl sm:text-3xl font-black text-slate-400">
+                                =
+                              </span>
+                              <CircleSlot
+                                size="lg"
+                                value={finalAnswerValue}
+                                active={step === "finalAnswer"}
+                                solved={isComplete}
+                                shaking={shaking && step === "finalAnswer"}
+                                highlightColor={isComplete ? "emerald" : "none"}
+                              />
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </>
+              )}
             </motion.div>
-          ) : (
-            <motion.div
-              key="numpad"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-            >
-              <KidNumpad
-                onDigit={handleDigit}
-                onBackspace={handleBackspace}
-                onClear={handleClear}
-                clearLabel={t.clear}
-              />
-            </motion.div>
-          )}
-        </AnimatePresence>
+
+            {/* Visual Ten-Frame Hint (Collapsible) */}
+            <AnimatePresence initial={false}>
+              {!isEditingCustom && canShowTenFrame && showHint && (
+                <TenFrameHint
+                  problem={problem}
+                  step={step}
+                  helperOn={helperOn}
+                  t={t}
+                />
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* RIGHT COLUMN: On-Screen Kid Numpad or Next Problem CTA */}
+          <div className="w-full flex flex-col justify-center md:sticky md:top-4">
+            <AnimatePresence mode="wait">
+              {isComplete ? (
+                <motion.div
+                  key="next-cta"
+                  initial={{ opacity: 0, scale: 0.9, y: 10 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ type: "spring", stiffness: 380, damping: 22 }}
+                  className="py-2 flex flex-col items-center gap-3"
+                >
+                  <motion.button
+                    type="button"
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.96 }}
+                    onClick={handleNext}
+                    className="w-full py-5 px-6 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white text-xl sm:text-2xl font-black shadow-lg border-b-4 border-emerald-600 flex items-center justify-center gap-2"
+                  >
+                    <span>
+                      {isCustomMode ? t.customNext : t.nextProblem}
+                    </span>
+                    <span>→</span>
+                  </motion.button>
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="numpad"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                >
+                  <KidNumpad
+                    onDigit={handleDigit}
+                    onBackspace={handleBackspace}
+                    onClear={handleClear}
+                    clearLabel={t.clear}
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
       </div>
     </div>
   );
