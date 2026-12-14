@@ -59,9 +59,12 @@ export default function YoutubeListPage() {
               <h2 className="text-sm font-black text-white leading-tight line-clamp-2">{v.title}</h2>
               <div className="flex items-center justify-between gap-2 mt-1.5">
                 <p className="text-[11px] text-gray-400">{v.transcript.length} lines</p>
-                {(v.transcript.some((l) => l.en) || v.transcript.some((l) => l.mn)) && (
+                {(v.transcript.some((l) => l.romaji) || v.transcript.some((l) => l.en) || v.transcript.some((l) => l.mn)) && (
                   <div className="flex items-center gap-1 text-[10px] font-bold">
                     <span className="px-1.5 py-0.5 rounded bg-white/10 text-white/80">JP</span>
+                    {v.transcript.some((l) => l.romaji) && (
+                      <span className="px-1.5 py-0.5 rounded bg-pink-500/20 text-pink-200">RO</span>
+                    )}
                     {v.transcript.some((l) => l.en) && (
                       <span className="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-200">EN</span>
                     )}
