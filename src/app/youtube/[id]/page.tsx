@@ -552,9 +552,14 @@ export default function YoutubeStudyPage({ params }: { params: { id: string } })
         </div>
         )}
 
-        {/* 3. Dictionary column */}
-        <div className="flex-1 border-t min-[900px]:border-t-0 min-[900px]:border-l overflow-y-auto px-4 py-4"
-          style={{ background: "#111827", borderColor: "rgba(255,255,255,0.1)", minHeight: 140 }}
+        {/* 3. Dictionary column (same width as Karaoke when transcript is present) */}
+        <div
+          className={`${
+            hasTranscript
+              ? `${selection ? "block" : "hidden min-[900px]:block"} min-[900px]:w-72 lg:w-80 flex-shrink-0 max-h-56 min-[900px]:max-h-none`
+              : "flex-1"
+          } border-t min-[900px]:border-t-0 min-[900px]:border-l overflow-y-auto px-4 py-4`}
+          style={{ background: "#111827", borderColor: "rgba(255,255,255,0.1)", minHeight: hasTranscript ? undefined : 140 }}
         >
           {!hasTranscript && (
             <form
@@ -589,9 +594,19 @@ export default function YoutubeStudyPage({ params }: { params: { id: string } })
           )}
           {selection && !lookupLoading && (
             <div>
-              <div className="flex items-center gap-2 mb-2">
-                <span className="text-white font-black text-2xl">{selection.text}</span>
-                <button onClick={() => speak(selection.text)} className="text-lg active:scale-90">🔊</button>
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="text-white font-black text-2xl truncate">{selection.text}</span>
+                  <button onClick={() => speak(selection.text)} className="text-lg active:scale-90 flex-shrink-0">🔊</button>
+                </div>
+                {hasTranscript && (
+                  <button
+                    onClick={() => setSelection(null)}
+                    className="min-[900px]:hidden w-7 h-7 rounded-lg bg-white/10 text-white/70 text-xs flex items-center justify-center flex-shrink-0"
+                  >
+                    ✕
+                  </button>
+                )}
               </div>
               {dictEntry ? (
                 <div className="space-y-1.5">
