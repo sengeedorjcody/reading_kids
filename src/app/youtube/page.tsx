@@ -23,7 +23,7 @@ export default function YoutubeListPage() {
         <img src="/youtube-icon.svg" alt="" className="w-8 h-8" />
         <div>
           <h1 className="text-3xl font-black text-white">YouTube</h1>
-          <p className="text-sm text-gray-400 mt-1">Видео үзэж, транскриптийг дагаж сур</p>
+          <p className="font-mn text-sm text-gray-400 mt-1">Видео үзэж, транскриптийг дагаж сур</p>
         </div>
       </div>
 
@@ -57,7 +57,20 @@ export default function YoutubeListPage() {
             />
             <div className="p-3">
               <h2 className="text-sm font-black text-white leading-tight line-clamp-2">{v.title}</h2>
-              <p className="text-[11px] text-gray-400 mt-1">{v.transcript.length} lines</p>
+              <div className="flex items-center justify-between gap-2 mt-1.5">
+                <p className="text-[11px] text-gray-400">{v.transcript.length} lines</p>
+                {(v.transcript.some((l) => l.en) || v.transcript.some((l) => l.mn)) && (
+                  <div className="flex items-center gap-1 text-[10px] font-bold">
+                    <span className="px-1.5 py-0.5 rounded bg-white/10 text-white/80">JP</span>
+                    {v.transcript.some((l) => l.en) && (
+                      <span className="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-200">EN</span>
+                    )}
+                    {v.transcript.some((l) => l.mn) && (
+                      <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-200">MN</span>
+                    )}
+                  </div>
+                )}
+              </div>
             </div>
           </button>
         ))}

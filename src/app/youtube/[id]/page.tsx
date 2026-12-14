@@ -26,6 +26,27 @@ interface Selection {
   text: string;
 }
 
+interface TrackVisibility {
+  ja: boolean;
+  romaji: boolean;
+  en: boolean;
+  mn: boolean;
+}
+
+const PREFS_KEY = "youtube-lang-prefs";
+const DEFAULT_VISIBILITY: TrackVisibility = {
+  ja: true,
+  romaji: true,
+  en: true,
+  mn: true,
+};
+
+function formatTime(sec: number): string {
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${String(s).padStart(2, "0")}`;
+}
+
 const MAX_MERGE_TOKENS = 3; // adjacent word-segmenter tokens to try merging for compound words
 
 // Prefer the real Intl.Segmenter (ICU dictionary-based word breaking, built into
@@ -90,7 +111,33 @@ export default function YoutubeStudyPage({ params }: { params: { id: string } })
   const [videoWidthPct, setVideoWidthPct] = useState<number | null>(null);
   const [isDesktop, setIsDesktop] = useState(false);
   const [isResizing, setIsResizing] = useState(false);
+  const [tracks, setTracks] = useState<TrackVisibility>(DEFAULT_VISIBILITY);
   const columnsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(PREFS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        setTracks({
+          ja: parsed.ja ?? true,
+          romaji: parsed.romaji ?? true,
+          en: parsed.en ?? true,
+          mn: parsed.mn ?? true,
+        });
+      }
+    } catch {}
+  }, []);
+
+  const toggleTrack = (key: keyof TrackVisibility) => {
+    setTracks((prev) => {
+      const next = { ...prev, [key]: !prev[key] };
+      try {
+        localStorage.setItem(PREFS_KEY, JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  };
 
   const playerRef = useRef<any>(null); // eslint-disable-line @typescript-eslint/no-explicit-any
   const playerElRef = useRef<HTMLDivElement>(null);
@@ -315,19 +362,58 @@ export default function YoutubeStudyPage({ params }: { params: { id: string } })
   }
 
   const hasTranscript = video.transcript.length > 0;
+  const hasRomaji = video.transcript.some((l) => Boolean(l.romaji));
+  const hasEn = video.transcript.some((l) => Boolean(l.en));
+  const hasMn = video.transcript.some((l) => Boolean(l.mn));
+  const hasAnyTranslation = hasRomaji || hasEn || hasMn;
+
+  const trackButtons: {
+    key: keyof TrackVisibility;
+    label: string;
+    activeClass: string;
+  }[] = [
+    { key: "ja", label: "🇯🇵 日本語", activeClass: "bg-white/20 text-white border-white/40" },
+    ...(hasRomaji ? [{ key: "romaji" as const, label: "🔤 Romaji", activeClass: "bg-pink-500/30 text-pink-200 border-pink-400/50" }] : []),
+    ...(hasEn ? [{ key: "en" as const, label: "🇬🇧 English", activeClass: "bg-sky-500/30 text-sky-200 border-sky-400/50" }] : []),
+    ...(hasMn ? [{ key: "mn" as const, label: "🇲🇳 Монгол", activeClass: "bg-emerald-500/30 text-emerald-200 border-emerald-400/50" }] : []),
+  ];
 
   return (
     <div className="fixed inset-0 flex flex-col overflow-hidden bg-black">
       {/* Header */}
-      <div className="flex-shrink-0 flex items-center gap-3 px-3 py-2" style={{ background: "#111827" }}>
-        <button
-          onClick={() => router.push("/youtube")}
-          className="w-8 h-8 rounded-xl flex items-center justify-center text-white active:scale-90"
-          style={{ background: "rgba(255,255,255,0.1)" }}
-        >
-          ←
-        </button>
-        <h1 className="text-white font-black text-sm truncate flex-1">{video.title}</h1>
+      <div className="flex-shrink-0 flex flex-wrap items-center gap-2 px-3 py-2 border-b border-white/10" style={{ background: "#111827" }}>
+        <div className="flex items-center gap-2.5 min-w-0 flex-1">
+          <button
+            onClick={() => router.push("/youtube")}
+            className="w-8 h-8 rounded-xl flex items-center justify-center text-white active:scale-90 flex-shrink-0"
+            style={{ background: "rgba(255,255,255,0.1)" }}
+          >
+            ←
+          </button>
+          <h1 className="text-white font-black text-sm truncate flex-1">{video.title}</h1>
+        </div>
+        {hasAnyTranslation && (
+          <div className="flex items-center gap-1.5 flex-wrap">
+            {trackButtons.map((btn) => {
+              const active = tracks[btn.key];
+              return (
+                <button
+                  key={btn.key}
+                  type="button"
+                  onClick={() => toggleTrack(btn.key)}
+                  aria-pressed={active}
+                  className={`${btn.key === "mn" ? "font-mn " : ""}px-2.5 py-1 rounded-full text-xs font-bold border transition-all active:scale-95 ${
+                    active
+                      ? btn.activeClass
+                      : "bg-white/5 text-white/35 border-white/10 line-through"
+                  }`}
+                >
+                  {btn.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
         <div className="flex items-center gap-1 flex-shrink-0">
           <button
             onClick={goToPrevVideo}
@@ -378,7 +464,7 @@ export default function YoutubeStudyPage({ params }: { params: { id: string } })
 
         {/* 2. Transcript column — only when the video has one */}
         {hasTranscript && (
-        <div className="flex-1 min-[900px]:border-l overflow-y-auto px-3 py-3 min-h-0" style={{ background: "#0f172a", borderColor: "rgba(255,255,255,0.1)" }}>
+        <div className="flex-1 min-[900px]:border-l overflow-y-auto px-3 py-3 min-h-0 space-y-1.5" style={{ background: "#0f172a", borderColor: "rgba(255,255,255,0.1)" }}>
           {video.transcript.map((line, i) => {
             const isActive = i === activeIndex;
             const tokens = linesTokens[i] ?? [];
@@ -387,30 +473,78 @@ export default function YoutubeStudyPage({ params }: { params: { id: string } })
                 key={i}
                 ref={isActive ? activeLineRef : undefined}
                 onClick={() => seekTo(line.start)}
-                className="rounded-xl px-3 py-2 mb-1 cursor-pointer transition-all"
+                className="rounded-2xl px-3 py-2 cursor-pointer transition-all"
                 style={{
-                  background: isActive ? "rgba(139,92,246,0.25)" : "transparent",
-                  border: isActive ? "1px solid rgba(139,92,246,0.5)" : "1px solid transparent",
+                  background: isActive ? "rgba(139,92,246,0.25)" : hasAnyTranslation ? "rgba(255,255,255,0.025)" : "transparent",
+                  border: isActive ? "1px solid rgba(139,92,246,0.5)" : hasAnyTranslation ? "1px solid rgba(255,255,255,0.05)" : "1px solid transparent",
                 }}
               >
-                <div className="flex flex-wrap">
-                  {tokens.map((tok, ti) => {
-                    const isSelected = !!selection && selection.lineIndex === i && ti >= selection.tokenStart && ti < selection.tokenEnd;
-                    return (
-                      <span
-                        key={ti}
-                        onClick={tok.isWord ? (e) => { e.stopPropagation(); lookupAt(i, tokens, ti); } : undefined}
-                        className={`font-bold rounded transition-all whitespace-pre ${tok.isWord ? "cursor-pointer" : ""}`}
-                        style={{
-                          color: isActive ? "#fff" : "rgba(255,255,255,0.6)",
-                          fontSize: 16,
-                          background: isSelected ? "rgba(251,191,36,0.35)" : "transparent",
-                        }}
-                      >
-                        {tok.text}
-                      </span>
-                    );
-                  })}
+                <div className="flex items-start gap-2">
+                  {hasAnyTranslation && (
+                    <span
+                      className={`text-[10px] font-mono font-bold mt-1 px-1.5 py-0.5 rounded flex-shrink-0 ${
+                        isActive ? "bg-purple-500/40 text-purple-100" : "bg-white/5 text-white/35"
+                      }`}
+                    >
+                      {formatTime(line.start)}
+                    </span>
+                  )}
+
+                  <div className="flex-1 min-w-0 space-y-1">
+                    {(!hasAnyTranslation || tracks.ja) && (
+                      <div className="flex flex-wrap">
+                        {tokens.map((tok, ti) => {
+                          const isSelected = !!selection && selection.lineIndex === i && ti >= selection.tokenStart && ti < selection.tokenEnd;
+                          return (
+                            <span
+                              key={ti}
+                              onClick={tok.isWord ? (e) => { e.stopPropagation(); lookupAt(i, tokens, ti); } : undefined}
+                              className={`font-bold rounded transition-all whitespace-pre ${tok.isWord ? "cursor-pointer hover:bg-white/10" : ""}`}
+                              style={{
+                                color: isActive ? "#fff" : "rgba(255,255,255,0.75)",
+                                fontSize: isActive && hasAnyTranslation ? 17 : 16,
+                                background: isSelected ? "rgba(251,191,36,0.35)" : "transparent",
+                              }}
+                            >
+                              {tok.text}
+                            </span>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    {hasRomaji && tracks.romaji && line.romaji && (
+                      <p className={`text-xs sm:text-sm font-medium leading-snug ${isActive ? "text-pink-200" : "text-pink-300/60"}`}>
+                        {line.romaji}
+                      </p>
+                    )}
+
+                    {hasEn && tracks.en && line.en && (
+                      <p className={`text-xs sm:text-sm leading-snug ${isActive ? "text-sky-200" : "text-sky-200/55"}`}>
+                        {line.en}
+                      </p>
+                    )}
+
+                    {hasMn && tracks.mn && line.mn && (
+                      <p className={`font-mn text-xs sm:text-sm leading-snug ${isActive ? "text-emerald-200" : "text-emerald-300/60"}`}>
+                        {line.mn}
+                      </p>
+                    )}
+                  </div>
+
+                  {hasAnyTranslation && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        speak(line.text.replace(/\s+/g, ""));
+                      }}
+                      title="Япон дуудлага сонсох"
+                      className="w-7 h-7 rounded-lg flex items-center justify-center text-xs text-white/50 hover:text-white hover:bg-white/10 active:scale-90 flex-shrink-0 transition-all"
+                    >
+                      🔊
+                    </button>
+                  )}
                 </div>
               </div>
             );
@@ -446,12 +580,12 @@ export default function YoutubeStudyPage({ params }: { params: { id: string } })
             </form>
           )}
           {!selection && (
-            <p className="text-white/30 text-sm text-center mt-6">
+            <p className="font-mn text-white/30 text-sm text-center mt-6">
               {hasTranscript ? "Үг дээр дарж утгыг харна уу" : "Дээрх хэсэгт үг бичиж хайна уу"}
             </p>
           )}
           {selection && lookupLoading && (
-            <p className="text-white/40 text-sm text-center mt-6">Хайж байна…</p>
+            <p className="font-mn text-white/40 text-sm text-center mt-6">Хайж байна…</p>
           )}
           {selection && !lookupLoading && (
             <div>
@@ -469,7 +603,7 @@ export default function YoutubeStudyPage({ params }: { params: { id: string } })
                     <p className="text-white/80 text-sm font-bold">{dictEntry.english_meaning}</p>
                   )}
                   {dictEntry.mongolian_meaning && (
-                    <p className="text-white/60 text-sm">{dictEntry.mongolian_meaning}</p>
+                    <p className="font-mn text-emerald-300/90 text-sm">{dictEntry.mongolian_meaning}</p>
                   )}
                   {dictEntry.example_image_url && (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -477,7 +611,7 @@ export default function YoutubeStudyPage({ params }: { params: { id: string } })
                   )}
                 </div>
               ) : (
-                <p className="text-white/30 text-xs">Толь бичигт олдсонгүй</p>
+                <p className="font-mn text-white/30 text-xs">Толь бичигт олдсонгүй</p>
               )}
             </div>
           )}

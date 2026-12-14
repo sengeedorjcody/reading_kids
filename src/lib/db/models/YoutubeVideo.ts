@@ -3,6 +3,9 @@ import { Schema, model, models } from "mongoose";
 export interface TranscriptLine {
   start: number; // seconds
   text: string;  // space-segmented Japanese, e.g. "私 は 今日 から"
+  romaji?: string;
+  en?: string;
+  mn?: string;
 }
 
 export interface IYoutubeVideo {
@@ -18,7 +21,13 @@ export interface IYoutubeVideo {
 }
 
 const TranscriptLineSchema = new Schema<TranscriptLine>(
-  { start: { type: Number, required: true }, text: { type: String, required: true } },
+  {
+    start:  { type: Number, required: true },
+    text:   { type: String, required: true },
+    romaji: { type: String },
+    en:     { type: String },
+    mn:     { type: String },
+  },
   { _id: false }
 );
 
