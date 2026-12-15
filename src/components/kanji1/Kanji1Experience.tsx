@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { KanjiItem, KanjiLevel } from "@/constants/kanjiLevels";
+import { KANJI_REVIEW_SENTENCES, KanjiReviewSentence } from "@/constants/kanjiReviewSentences";
 import { useSpeech } from "@/hooks/useSpeech";
 
 const STORAGE_KEY = "reading_kids_kanji1_progress_v1";
@@ -417,6 +418,159 @@ function ReelsKanjiSlide({
   );
 }
 
+// ── 2B. END-OF-LEVEL SENTENCE REVIEW SLIDE ────────────────────────────────────
+function ReelsSentenceReviewSlide({
+  level,
+  sentences,
+  speak,
+  onContinue,
+}: {
+  level: KanjiLevel;
+  sentences: KanjiReviewSentence[];
+  speak: (t: string) => void;
+  onContinue: () => void;
+}) {
+  const [showAllReadings, setShowAllReadings] = useState(false);
+  const [revealedKeys, setRevealedKeys] = useState<Record<string, boolean>>({});
+  const [activeHint, setActiveHint] = useState<{ kanji: string; reading: string; meaning: string } | null>(null);
+
+  // Reset hints when switching level
+  useEffect(() => {
+    setShowAllReadings(false);
+    setRevealedKeys({});
+    setActiveHint(null);
+  }, [level.level]);
+
+  const sentenceFullText = (s: KanjiReviewSentence) =>
+    s.segments.map((seg) => ("kanji" in seg ? seg.kanji : seg.text)).join("");
+
+  const toggleKanji = (key: string, kanji: string, reading: string, meaning: string) => {
+    setRevealedKeys((prev) => ({ ...prev, [key]: !prev[key] }));
+    setActiveHint({ kanji, reading, meaning });
+    speak(reading);
+  };
+
+  return (
+    <section className="h-[100dvh] w-full snap-start snap-always flex flex-col items-center justify-center px-4 pt-16 pb-6 relative shrink-0">
+      <div className="w-full max-w-md max-h-[82dvh] flex flex-col rounded-[2rem] bg-white/10 border-2 border-orange-300/40 p-4 sm:p-5 shadow-2xl backdrop-blur-md">
+        {/* Header */}
+        <div className="flex items-center justify-between gap-2 mb-3 shrink-0">
+          <div>
+            <div className="text-[11px] font-black uppercase tracking-wider text-orange-300">
+              Level {level.level} · Давтлага
+            </div>
+            <h2 className="text-lg sm:text-xl font-black text-white leading-tight">
+              📝 Өгүүлбэрээр давтах
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowAllReadings((v) => !v)}
+            className={`px-3 py-1.5 rounded-xl text-xs font-black border transition-all active:scale-95 shrink-0 ${
+              showAllReadings
+                ? "bg-orange-500 border-orange-300 text-white"
+                : "bg-white/10 border-white/20 text-white/85 hover:bg-white/20"
+            }`}
+          >
+            {showAllReadings ? "👁 Нуух" : "👁 Уншлага"}
+          </button>
+        </div>
+
+        {/* Active tapped kanji mini-hint bar */}
+        {activeHint && (
+          <div className="mb-2.5 px-3.5 py-2 rounded-2xl bg-orange-500/25 border border-orange-300/40 flex items-center justify-between text-xs shrink-0">
+            <div className="flex items-center gap-2">
+              <span
+                className="text-2xl font-black text-white leading-none"
+                style={{ fontFamily: "var(--font-noto-serif-jp), serif" }}
+              >
+                {activeHint.kanji}
+              </span>
+              <span className="font-black text-amber-200">{activeHint.reading}</span>
+              <span className="text-white/75 font-bold">— {activeHint.meaning}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => speak(activeHint.reading)}
+              className="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center"
+            >
+              🔊
+            </button>
+          </div>
+        )}
+
+        {/* Sentences list */}
+        <div className="flex-1 overflow-y-auto space-y-3 pr-0.5">
+          {sentences.map((s, sIdx) => (
+            <div
+              key={sIdx}
+              className="rounded-2xl bg-white/95 text-gray-900 p-3.5 sm:p-4 shadow-md space-y-2"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <p className="text-lg sm:text-xl font-bold leading-[2.2] tracking-wide flex-1">
+                  {s.segments.map((seg, segIdx) => {
+                    if ("text" in seg) {
+                      return <span key={segIdx}>{seg.text}</span>;
+                    }
+                    const kKey = `${sIdx}-${segIdx}`;
+                    const isRevealed = showAllReadings || Boolean(revealedKeys[kKey]);
+                    return (
+                      <button
+                        key={segIdx}
+                        type="button"
+                        onClick={() => toggleKanji(kKey, seg.kanji, seg.reading, seg.meaning)}
+                        className="relative inline-flex flex-col items-center align-bottom mx-0.5 px-1.5 py-0.5 rounded-xl bg-orange-100 hover:bg-orange-200 border-b-2 border-orange-400 text-orange-700 font-black transition-colors active:scale-95"
+                        style={{ fontFamily: "var(--font-noto-serif-jp), serif" }}
+                      >
+                        <span
+                          className={`text-[10px] leading-none font-sans font-black text-pink-600 transition-opacity ${
+                            isRevealed ? "opacity-100" : "opacity-0"
+                          }`}
+                        >
+                          {seg.reading}
+                        </span>
+                        <span className="leading-tight">{seg.kanji}</span>
+                      </button>
+                    );
+                  })}
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => speak(sentenceFullText(s))}
+                  aria-label="Read sentence"
+                  className="w-10 h-10 rounded-full bg-orange-500 hover:bg-orange-600 text-white shadow flex items-center justify-center text-lg active:scale-90 transition-transform shrink-0 mt-1"
+                >
+                  🔊
+                </button>
+              </div>
+
+              <div className="pt-1.5 border-t border-orange-100 text-xs space-y-0.5">
+                <p className="font-bold text-gray-700">{s.mongolian}</p>
+                <p className="text-gray-400 font-medium">{s.english}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Footer tip + continue */}
+        <div className="pt-3 flex items-center justify-between gap-2 shrink-0">
+          <span className="text-[11px] font-bold text-white/60">
+            👆 Ханз дээр дарж уншлагыг шалгаарай
+          </span>
+          <button
+            type="button"
+            onClick={onContinue}
+            className="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-black text-xs shadow active:scale-95 transition-transform shrink-0"
+          >
+            Дуусгах ↓
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 // ── 3. TIKTOK / REELS VERTICAL SNAP FEED FOR A LEVEL ──────────────────────────
 function Kanji1ReelsFeed({
   levels,
@@ -435,6 +589,7 @@ function Kanji1ReelsFeed({
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [activeSlide, setActiveSlide] = useState(0);
   const level = levels[levelIndex];
+  const reviewSentences = KANJI_REVIEW_SENTENCES[level.level] ?? [];
   const nextLevel = levelIndex + 1 < levels.length ? levels[levelIndex + 1] : null;
   const prevLevel = levelIndex > 0 ? levels[levelIndex - 1] : null;
 
@@ -444,17 +599,22 @@ function Kanji1ReelsFeed({
     scrollerRef.current?.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
   }, [levelIndex]);
 
-  // Track which snap slide is visible; mark level completed when reaching the last card or end slide
+  // Track which snap slide is visible; mark level completed when reaching review/done slide
   const handleScroll = useCallback(() => {
     const el = scrollerRef.current;
     if (!el) return;
     const h = el.clientHeight || 1;
     const idx = Math.round(el.scrollTop / h);
     setActiveSlide(idx);
-    if (idx >= level.items.length - 1) {
+    if (idx >= level.items.length) {
       onCompleteLevel(level.level);
     }
   }, [level.items.length, level.level, onCompleteLevel]);
+
+  const scrollToSlide = (slideIndex: number) => {
+    const el = scrollerRef.current;
+    if (el) el.scrollTo({ top: slideIndex * el.clientHeight, behavior: "smooth" });
+  };
 
   return (
     <div className="fixed inset-0 bg-[#0d1226] overflow-hidden">
@@ -499,22 +659,21 @@ function Kanji1ReelsFeed({
             </button>
           </div>
 
-          <div className="w-12 h-10 rounded-2xl bg-white/15 border border-white/15 flex items-center justify-center text-xs font-black text-white backdrop-blur-md">
-            {Math.min(activeSlide + 1, level.items.length)}/{level.items.length}
+          <div className="px-2.5 h-10 rounded-2xl bg-white/15 border border-white/15 flex items-center justify-center text-xs font-black text-white backdrop-blur-md">
+            {activeSlide === level.items.length && reviewSentences.length > 0
+              ? "📝"
+              : `${Math.min(activeSlide + 1, level.items.length)}/${level.items.length}`}
           </div>
         </div>
       </div>
 
-      {/* Right-edge vertical progress dots */}
-      <div className="fixed right-2.5 top-1/2 -translate-y-1/2 z-30 flex flex-col gap-1.5">
+      {/* Right-edge vertical progress dots (8 kanji + sentence review) */}
+      <div className="fixed right-2.5 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center gap-1.5">
         {level.items.map((item, i) => (
           <button
             key={item.kanji}
             type="button"
-            onClick={() => {
-              const el = scrollerRef.current;
-              if (el) el.scrollTo({ top: i * el.clientHeight, behavior: "smooth" });
-            }}
+            onClick={() => scrollToSlide(i)}
             aria-label={`Kanji ${i + 1}`}
             className={`rounded-full transition-all ${
               i === activeSlide
@@ -523,6 +682,18 @@ function Kanji1ReelsFeed({
             }`}
           />
         ))}
+        {reviewSentences.length > 0 && (
+          <button
+            type="button"
+            onClick={() => scrollToSlide(level.items.length)}
+            aria-label="Sentence Review"
+            className={`mt-0.5 rounded-full transition-all ${
+              activeSlide === level.items.length
+                ? "w-2.5 h-6 bg-emerald-400 shadow"
+                : "w-2.5 h-2.5 bg-emerald-400/45 hover:bg-emerald-400/80"
+            }`}
+          />
+        )}
       </div>
 
       {/* True TikTok / Reels Vertical Snap Scroll Container */}
@@ -542,6 +713,16 @@ function Kanji1ReelsFeed({
             speak={speak}
           />
         ))}
+
+        {/* End-of-Level Multi-Kanji Sentence Review Slide */}
+        {reviewSentences.length > 0 && (
+          <ReelsSentenceReviewSlide
+            level={level}
+            sentences={reviewSentences}
+            speak={speak}
+            onContinue={() => scrollToSlide(level.items.length + 1)}
+          />
+        )}
 
         {/* End-of-Level Celebration Slide */}
         <section className="h-[100dvh] w-full snap-start snap-always flex flex-col items-center justify-center px-6 text-center shrink-0">
