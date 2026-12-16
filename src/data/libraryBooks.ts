@@ -48,13 +48,13 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
     descriptionMn:
       "Өөр өөр хүмүүс, амьтдын нүдээр «би» хэн болж харагддаг вэ? Хуудсын текст дээр дарж эсвэл бүтнээр нь сонсоорой.",
     language: "ja-JP",
-    coverImage: "/library/watashi/cover.jpg",
+    coverImage: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/watashi/cover.jpg",
     accentColor: "#e65100",
     pages: [
       {
         id: "cover",
         label: "表紙",
-        image: "/library/watashi/cover.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/watashi/cover.jpg",
         isSpread: false,
         blocks: [
           {
@@ -78,7 +78,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-01",
         label: "2–3",
-        image: "/library/watashi/spread-01.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/watashi/spread-01.jpg",
         isSpread: true,
         blocks: [
           {
@@ -102,7 +102,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-02",
         label: "4–5",
-        image: "/library/watashi/spread-02.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/watashi/spread-02.jpg",
         isSpread: true,
         blocks: [
           {
@@ -126,7 +126,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-03",
         label: "6–7",
-        image: "/library/watashi/spread-03.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/watashi/spread-03.jpg",
         isSpread: true,
         blocks: [
           {
@@ -150,7 +150,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-04",
         label: "8–9",
-        image: "/library/watashi/spread-04.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/watashi/spread-04.jpg",
         isSpread: true,
         blocks: [
           {
@@ -174,7 +174,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-05",
         label: "10–11",
-        image: "/library/watashi/spread-05.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/watashi/spread-05.jpg",
         isSpread: true,
         blocks: [
           {
@@ -206,7 +206,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-06",
         label: "12–13",
-        image: "/library/watashi/spread-06.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/watashi/spread-06.jpg",
         isSpread: true,
         blocks: [
           {
@@ -231,7 +231,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-07",
         label: "14–15",
-        image: "/library/watashi/spread-07.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/watashi/spread-07.jpg",
         isSpread: true,
         blocks: [
           {
@@ -255,7 +255,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-08",
         label: "16–17",
-        image: "/library/watashi/spread-08.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/watashi/spread-08.jpg",
         isSpread: true,
         blocks: [
           {
@@ -279,7 +279,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-09",
         label: "18–19",
-        image: "/library/watashi/spread-09.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/watashi/spread-09.jpg",
         isSpread: true,
         blocks: [
           {
@@ -303,7 +303,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-10",
         label: "20–21",
-        image: "/library/watashi/spread-10.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/watashi/spread-10.jpg",
         isSpread: true,
         blocks: [
           {
@@ -335,7 +335,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-11",
         label: "22–23",
-        image: "/library/watashi/spread-11.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/watashi/spread-11.jpg",
         isSpread: true,
         blocks: [
           {
@@ -359,7 +359,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-12",
         label: "24–25",
-        image: "/library/watashi/spread-12.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/watashi/spread-12.jpg",
         isSpread: true,
         blocks: [
           {
@@ -384,7 +384,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-13",
         label: "26–27",
-        image: "/library/watashi/spread-13.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/watashi/spread-13.jpg",
         isSpread: true,
         blocks: [
           {
@@ -423,13 +423,13 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
     descriptionMn:
       "Өөрийн гэсэн ургамал тарьж, шинэ соёл иргэншил, хэл бичиг, тоглоом бүтээсэн хүү Уэзлигийн гайхамшигт зуны түүх.",
     language: "ja-JP",
-    coverImage: "/library/weslandia/cover.jpg",
+    coverImage: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/weslandia/cover.jpg",
     accentColor: "#2563eb",
     pages: [
       {
         id: "cover",
         label: "表紙",
-        image: "/library/weslandia/cover.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/weslandia/cover.jpg",
         isSpread: false,
         blocks: [
           {
@@ -454,7 +454,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "page-01",
         label: "扉",
-        image: "/library/weslandia/page-01.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/weslandia/page-01.jpg",
         isSpread: false,
         blocks: [
           {
@@ -471,7 +471,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "page-02",
         label: "2",
-        image: "/library/weslandia/page-02.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/weslandia/page-02.jpg",
         isSpread: false,
         blocks: [
           {
@@ -488,7 +488,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "page-03",
         label: "3",
-        image: "/library/weslandia/page-03.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/weslandia/page-03.jpg",
         isSpread: false,
         blocks: [
           {
@@ -514,7 +514,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-04-05",
         label: "4–5",
-        image: "/library/weslandia/spread-04-05.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/weslandia/spread-04-05.jpg",
         isSpread: true,
         blocks: [
           {
@@ -539,7 +539,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-06-07",
         label: "6–7",
-        image: "/library/weslandia/spread-06-07.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/weslandia/spread-06-07.jpg",
         isSpread: true,
         blocks: [
           {
@@ -565,7 +565,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-08-09",
         label: "8–9",
-        image: "/library/weslandia/spread-08-09.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/weslandia/spread-08-09.jpg",
         isSpread: true,
         blocks: [
           {
@@ -582,7 +582,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-10-11",
         label: "10–11",
-        image: "/library/weslandia/spread-10-11.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/weslandia/spread-10-11.jpg",
         isSpread: true,
         blocks: [
           {
@@ -599,7 +599,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-12-13",
         label: "12–13",
-        image: "/library/weslandia/spread-12-13.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/weslandia/spread-12-13.jpg",
         isSpread: true,
         blocks: [
           {
@@ -625,7 +625,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-14-15",
         label: "14–15",
-        image: "/library/weslandia/spread-14-15.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/weslandia/spread-14-15.jpg",
         isSpread: true,
         blocks: [
           {
@@ -660,7 +660,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-16-17",
         label: "16–17",
-        image: "/library/weslandia/spread-16-17.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/weslandia/spread-16-17.jpg",
         isSpread: true,
         blocks: [
           {
@@ -686,7 +686,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-18-19",
         label: "18–19",
-        image: "/library/weslandia/spread-18-19.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/weslandia/spread-18-19.jpg",
         isSpread: true,
         blocks: [
           {
@@ -703,7 +703,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-20-21",
         label: "20–21",
-        image: "/library/weslandia/spread-20-21.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/weslandia/spread-20-21.jpg",
         isSpread: true,
         blocks: [
           {
@@ -729,7 +729,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-22-23",
         label: "22–23",
-        image: "/library/weslandia/spread-22-23.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/weslandia/spread-22-23.jpg",
         isSpread: true,
         blocks: [
           {
@@ -746,7 +746,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-24-25",
         label: "24–25",
-        image: "/library/weslandia/spread-24-25.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/weslandia/spread-24-25.jpg",
         isSpread: true,
         blocks: [
           {
@@ -763,14 +763,14 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-26-27",
         label: "26–27",
-        image: "/library/weslandia/spread-26-27.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/weslandia/spread-26-27.jpg",
         isSpread: true,
         blocks: [],
       },
       {
         id: "spread-28-29",
         label: "28–29",
-        image: "/library/weslandia/spread-28-29.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/weslandia/spread-28-29.jpg",
         isSpread: true,
         blocks: [
           {
@@ -787,7 +787,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-30-31",
         label: "30–31",
-        image: "/library/weslandia/spread-30-31.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/weslandia/spread-30-31.jpg",
         isSpread: true,
         blocks: [
           {
@@ -812,7 +812,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-32-33",
         label: "32–33",
-        image: "/library/weslandia/spread-32-33.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/weslandia/spread-32-33.jpg",
         isSpread: true,
         blocks: [
           {
@@ -835,13 +835,13 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
     descriptionMn:
       "Дэлхий даяар аялж, өнгө өнгийн шидэт сироптой мөсөн зайрмагаар амьтдыг баярлуулдаг хамелеоны дулаахан үлгэр.",
     language: "ja-JP",
-    coverImage: "/library/chameleon-kakigori/cover.jpg",
+    coverImage: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/chameleon-kakigori/cover.jpg",
     accentColor: "#16a34a",
     pages: [
       {
         id: "cover",
         label: "表紙",
-        image: "/library/chameleon-kakigori/cover.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/chameleon-kakigori/cover.jpg",
         isSpread: false,
         blocks: [
           {
@@ -865,7 +865,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "page-01",
         label: "扉",
-        image: "/library/chameleon-kakigori/page-01.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/chameleon-kakigori/page-01.jpg",
         isSpread: false,
         blocks: [
           {
@@ -881,7 +881,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-02-03",
         label: "2–3",
-        image: "/library/chameleon-kakigori/spread-02-03.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/chameleon-kakigori/spread-02-03.jpg",
         isSpread: true,
         blocks: [
           {
@@ -898,7 +898,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-04-05",
         label: "4–5",
-        image: "/library/chameleon-kakigori/spread-04-05.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/chameleon-kakigori/spread-04-05.jpg",
         isSpread: true,
         blocks: [
           {
@@ -924,7 +924,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-06-07",
         label: "6–7",
-        image: "/library/chameleon-kakigori/spread-06-07.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/chameleon-kakigori/spread-06-07.jpg",
         isSpread: true,
         blocks: [
           {
@@ -949,7 +949,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-08-09",
         label: "8–9",
-        image: "/library/chameleon-kakigori/spread-08-09.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/chameleon-kakigori/spread-08-09.jpg",
         isSpread: true,
         blocks: [
           {
@@ -975,7 +975,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-10-11",
         label: "10–11",
-        image: "/library/chameleon-kakigori/spread-10-11.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/chameleon-kakigori/spread-10-11.jpg",
         isSpread: true,
         blocks: [
           {
@@ -1000,7 +1000,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-12-13",
         label: "12–13",
-        image: "/library/chameleon-kakigori/spread-12-13.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/chameleon-kakigori/spread-12-13.jpg",
         isSpread: true,
         blocks: [
           {
@@ -1026,7 +1026,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-14-15",
         label: "14–15",
-        image: "/library/chameleon-kakigori/spread-14-15.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/chameleon-kakigori/spread-14-15.jpg",
         isSpread: true,
         blocks: [
           {
@@ -1051,7 +1051,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-16-17",
         label: "16–17",
-        image: "/library/chameleon-kakigori/spread-16-17.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/chameleon-kakigori/spread-16-17.jpg",
         isSpread: true,
         blocks: [
           {
@@ -1077,7 +1077,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-18-19",
         label: "18–19",
-        image: "/library/chameleon-kakigori/spread-18-19.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/chameleon-kakigori/spread-18-19.jpg",
         isSpread: true,
         blocks: [
           {
@@ -1094,7 +1094,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-20-21",
         label: "20–21",
-        image: "/library/chameleon-kakigori/spread-20-21.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/chameleon-kakigori/spread-20-21.jpg",
         isSpread: true,
         blocks: [
           {
@@ -1111,7 +1111,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-22-23",
         label: "22–23",
-        image: "/library/chameleon-kakigori/spread-22-23.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/chameleon-kakigori/spread-22-23.jpg",
         isSpread: true,
         blocks: [
           {
@@ -1128,7 +1128,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-24-25",
         label: "24–25",
-        image: "/library/chameleon-kakigori/spread-24-25.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/chameleon-kakigori/spread-24-25.jpg",
         isSpread: true,
         blocks: [
           {
@@ -1153,7 +1153,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-26-27",
         label: "26–27",
-        image: "/library/chameleon-kakigori/spread-26-27.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/chameleon-kakigori/spread-26-27.jpg",
         isSpread: true,
         blocks: [
           {
@@ -1170,7 +1170,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-28-29",
         label: "28–29",
-        image: "/library/chameleon-kakigori/spread-28-29.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/chameleon-kakigori/spread-28-29.jpg",
         isSpread: true,
         blocks: [
           {
@@ -1187,7 +1187,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-30-31",
         label: "30–31",
-        image: "/library/chameleon-kakigori/spread-30-31.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/chameleon-kakigori/spread-30-31.jpg",
         isSpread: true,
         blocks: [
           {
@@ -1204,7 +1204,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "page-32",
         label: "32",
-        image: "/library/chameleon-kakigori/page-32.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/chameleon-kakigori/page-32.jpg",
         isSpread: false,
         blocks: [
           {
@@ -1228,13 +1228,13 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
     descriptionMn:
       "Дээс үсрэхдээ гарамгай нинжа Тобимарү болон түүний хамтрагч азарган тахиа Гинжи нар өрсөлдөгч Кагэторатай хөгжилтэйгөөр өрсөлдөх түүх.",
     language: "ja-JP",
-    coverImage: "/library/nawatobi-ninja/cover.jpg",
+    coverImage: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/nawatobi-ninja/cover.jpg",
     accentColor: "#1d4ed8",
     pages: [
       {
         id: "cover",
         label: "表紙",
-        image: "/library/nawatobi-ninja/cover.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/nawatobi-ninja/cover.jpg",
         isSpread: false,
         blocks: [
           {
@@ -1258,7 +1258,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "page-01",
         label: "扉",
-        image: "/library/nawatobi-ninja/page-01.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/nawatobi-ninja/page-01.jpg",
         isSpread: false,
         blocks: [
           {
@@ -1274,7 +1274,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-02-03",
         label: "2–3",
-        image: "/library/nawatobi-ninja/spread-02-03.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/nawatobi-ninja/spread-02-03.jpg",
         isSpread: true,
         blocks: [
           {
@@ -1291,7 +1291,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-04-05",
         label: "4–5",
-        image: "/library/nawatobi-ninja/spread-04-05.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/nawatobi-ninja/spread-04-05.jpg",
         isSpread: true,
         blocks: [
           {
@@ -1317,7 +1317,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-06-07",
         label: "6–7",
-        image: "/library/nawatobi-ninja/spread-06-07.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/nawatobi-ninja/spread-06-07.jpg",
         isSpread: true,
         blocks: [
           {
@@ -1334,7 +1334,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-08-09",
         label: "8–9",
-        image: "/library/nawatobi-ninja/spread-08-09.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/nawatobi-ninja/spread-08-09.jpg",
         isSpread: true,
         blocks: [
           {
@@ -1359,7 +1359,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-10-11",
         label: "10–11",
-        image: "/library/nawatobi-ninja/spread-10-11.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/nawatobi-ninja/spread-10-11.jpg",
         isSpread: true,
         blocks: [
           {
@@ -1376,7 +1376,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-12-13",
         label: "12–13",
-        image: "/library/nawatobi-ninja/spread-12-13.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/nawatobi-ninja/spread-12-13.jpg",
         isSpread: true,
         blocks: [
           {
@@ -1401,7 +1401,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-14-15",
         label: "14–15",
-        image: "/library/nawatobi-ninja/spread-14-15.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/nawatobi-ninja/spread-14-15.jpg",
         isSpread: true,
         blocks: [
           {
@@ -1427,7 +1427,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-16-17",
         label: "16–17",
-        image: "/library/nawatobi-ninja/spread-16-17.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/nawatobi-ninja/spread-16-17.jpg",
         isSpread: false,
         blocks: [
           {
@@ -1452,7 +1452,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-18-19",
         label: "18–19",
-        image: "/library/nawatobi-ninja/spread-18-19.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/nawatobi-ninja/spread-18-19.jpg",
         isSpread: true,
         blocks: [
           {
@@ -1478,7 +1478,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-20-21",
         label: "20–21",
-        image: "/library/nawatobi-ninja/spread-20-21.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/nawatobi-ninja/spread-20-21.jpg",
         isSpread: true,
         blocks: [
           {
@@ -1512,7 +1512,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-22-23",
         label: "22–23",
-        image: "/library/nawatobi-ninja/spread-22-23.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/nawatobi-ninja/spread-22-23.jpg",
         isSpread: true,
         blocks: [
           {
@@ -1545,7 +1545,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-24-25",
         label: "24–25",
-        image: "/library/nawatobi-ninja/spread-24-25.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/nawatobi-ninja/spread-24-25.jpg",
         isSpread: true,
         blocks: [
           {
@@ -1570,7 +1570,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-26-27",
         label: "26–27",
-        image: "/library/nawatobi-ninja/spread-26-27.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/nawatobi-ninja/spread-26-27.jpg",
         isSpread: true,
         blocks: [
           {
@@ -1596,7 +1596,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-28-29",
         label: "28–29",
-        image: "/library/nawatobi-ninja/spread-28-29.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/nawatobi-ninja/spread-28-29.jpg",
         isSpread: true,
         blocks: [
           {
@@ -1639,7 +1639,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "spread-30-31",
         label: "30–31",
-        image: "/library/nawatobi-ninja/spread-30-31.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/nawatobi-ninja/spread-30-31.jpg",
         isSpread: true,
         blocks: [
           {
@@ -1664,7 +1664,7 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       {
         id: "page-32",
         label: "32",
-        image: "/library/nawatobi-ninja/page-32.jpg",
+        image: "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/nawatobi-ninja/page-32.jpg",
         isSpread: false,
         blocks: [
           {
