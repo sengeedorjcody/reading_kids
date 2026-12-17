@@ -39,6 +39,8 @@ export default function BellaReadingReader({ reading }: BellaReadingReaderProps)
 
   const [mode, setMode] = useState<Mode>("read");
   const [textSize, setTextSize] = useState<TextSize>("md");
+  const [showRomaji, setShowRomaji] = useState(true);
+  const [showMongolian, setShowMongolian] = useState(true);
   const [readingScope, setReadingScope] = useState<"all" | number | null>(null);
   const [activeWord, setActiveWord] = useState<{ sIdx: number; wIdx: number } | null>(null);
 
@@ -295,7 +297,33 @@ export default function BellaReadingReader({ reading }: BellaReadingReaderProps)
                 <span className="text-xs font-bold text-[#a07840]">
                   👆 ことばをタップすると いみが でるよ
                 </span>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
+                  {/* Romaji toggle */}
+                  <button
+                    type="button"
+                    onClick={() => setShowRomaji((v) => !v)}
+                    className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all active:scale-95 border ${
+                      showRomaji
+                        ? "bg-[#c8783c] text-white border-[#c8783c]"
+                        : "bg-[#f5ecd4] hover:bg-[#ead5a8] text-[#6b4423] border-[#d4b87a]/60"
+                    }`}
+                  >
+                    Aa Romaji
+                  </button>
+
+                  {/* Mongolian toggle */}
+                  <button
+                    type="button"
+                    onClick={() => setShowMongolian((v) => !v)}
+                    className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all active:scale-95 border ${
+                      showMongolian
+                        ? "bg-[#c8783c] text-white border-[#c8783c]"
+                        : "bg-[#f5ecd4] hover:bg-[#ead5a8] text-[#6b4423] border-[#d4b87a]/60"
+                    }`}
+                  >
+                    🇲🇳 MN
+                  </button>
+
                   {/* Text size */}
                   <div className="hidden sm:flex items-center bg-[#f5ecd4] rounded-xl p-0.5 border border-[#d4b87a]/50">
                     {(["sm", "md", "lg"] as TextSize[]).map((sz) => (
@@ -364,38 +392,50 @@ export default function BellaReadingReader({ reading }: BellaReadingReaderProps)
                       >
                         {readingScope === sIdx ? "⏹" : "🔊"}
                       </button>
-                      <div className="flex flex-wrap items-end leading-relaxed">
-                        {sentence.words && sentence.words.length > 0 ? (
-                          sentence.words.map((word, wIdx) =>
-                            isPunctuationToken(word.surface) ? (
-                              <span
-                                key={`${word.surface}-${wIdx}`}
-                                className="text-lg md:text-2xl font-bold text-[#2d1f0e] book-font pb-0.5 select-none"
-                              >
-                                {word.surface}
-                              </span>
-                            ) : (
-                              <span
-                                key={`${word.surface}-${wIdx}`}
-                                ref={(el) => {
-                                  wordRefs.current[`${sIdx}-${wIdx}`] = el;
-                                }}
-                                className="inline-flex"
-                              >
-                                <WordToken
-                                  word={word}
-                                  isHighlighted={
-                                    activeWord?.sIdx === sIdx &&
-                                    activeWord?.wIdx === wIdx
-                                  }
-                                  onBeforeClick={stopReadingAloud}
-                                />
-                              </span>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex flex-wrap items-end leading-relaxed">
+                          {sentence.words && sentence.words.length > 0 ? (
+                            sentence.words.map((word, wIdx) =>
+                              isPunctuationToken(word.surface) ? (
+                                <span
+                                  key={`${word.surface}-${wIdx}`}
+                                  className="text-lg md:text-2xl font-bold text-[#2d1f0e] book-font pb-0.5 select-none"
+                                >
+                                  {word.surface}
+                                </span>
+                              ) : (
+                                <span
+                                  key={`${word.surface}-${wIdx}`}
+                                  ref={(el) => {
+                                    wordRefs.current[`${sIdx}-${wIdx}`] = el;
+                                  }}
+                                  className="inline-flex"
+                                >
+                                  <WordToken
+                                    word={word}
+                                    isHighlighted={
+                                      activeWord?.sIdx === sIdx &&
+                                      activeWord?.wIdx === wIdx
+                                    }
+                                    onBeforeClick={stopReadingAloud}
+                                  />
+                                </span>
+                              )
                             )
-                          )
-                        ) : (
-                          <p className="text-lg md:text-2xl font-bold text-[#2d1f0e] book-font">
-                            {sentence.text}
+                          ) : (
+                            <p className="text-lg md:text-2xl font-bold text-[#2d1f0e] book-font">
+                              {sentence.text}
+                            </p>
+                          )}
+                        </div>
+                        {showRomaji && sentence.romaji && (
+                          <p className="text-xs sm:text-sm text-[#a07840] italic mt-1 pl-1 leading-snug">
+                            {sentence.romaji}
+                          </p>
+                        )}
+                        {showMongolian && sentence.mongolian && (
+                          <p className="text-xs sm:text-sm text-[#6b4423] font-medium font-mn mt-0.5 pl-1 leading-snug">
+                            🇲🇳 {sentence.mongolian}
                           </p>
                         )}
                       </div>

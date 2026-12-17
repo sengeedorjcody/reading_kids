@@ -44,7 +44,11 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const sentences = rawTextToBellaSentences(rawText);
+    const romajiText =
+      typeof body.romajiText === "string" ? body.romajiText : undefined;
+    const mongolianText =
+      typeof body.mongolianText === "string" ? body.mongolianText : undefined;
+    const sentences = rawTextToBellaSentences(rawText, romajiText, mongolianText);
 
     const questions = Array.isArray(body.questions)
       ? body.questions

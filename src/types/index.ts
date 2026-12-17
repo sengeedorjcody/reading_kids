@@ -34,6 +34,8 @@ export interface IWordToken {
 export interface ISentence {
   _id: string;
   text: string;
+  romaji?: string;
+  mongolian?: string;
   words: IWordToken[];
 }
 

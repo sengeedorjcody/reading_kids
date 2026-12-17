@@ -13,6 +13,8 @@ const BellaWordTokenSchema = new Schema(
 
 const BellaSentenceSchema = new Schema({
   text: { type: String, required: true },
+  romaji: { type: String },
+  mongolian: { type: String },
   words: [BellaWordTokenSchema],
 });
 

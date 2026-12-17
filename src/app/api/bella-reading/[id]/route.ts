@@ -50,8 +50,16 @@ export async function PATCH(
 
     if (body.rawText !== undefined) {
       const rawText = String(body.rawText).trim();
+      const romajiText =
+        typeof body.romajiText === "string" ? body.romajiText : undefined;
+      const mongolianText =
+        typeof body.mongolianText === "string" ? body.mongolianText : undefined;
       update.rawText = rawText;
-      update.sentences = rawTextToBellaSentences(rawText);
+      update.sentences = rawTextToBellaSentences(
+        rawText,
+        romajiText,
+        mongolianText
+      );
     }
 
     if (Array.isArray(body.questions)) {

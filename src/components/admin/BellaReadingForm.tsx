@@ -45,6 +45,16 @@ export default function BellaReadingForm({ initial }: BellaReadingFormProps) {
     initial?.isPublished ?? true
   );
   const [rawText, setRawText] = useState(initial?.rawText ?? "");
+  const [romajiText, setRomajiText] = useState(
+    initial?.sentences?.some((s) => s.romaji)
+      ? initial.sentences.map((s) => s.romaji ?? "").join("\n")
+      : ""
+  );
+  const [mongolianText, setMongolianText] = useState(
+    initial?.sentences?.some((s) => s.mongolian)
+      ? initial.sentences.map((s) => s.mongolian ?? "").join("\n")
+      : ""
+  );
   const [questions, setQuestions] = useState<IBellaQuestion[]>(
     initial?.questions && initial.questions.length > 0
       ? initial.questions.map((q) => ({
@@ -182,6 +192,8 @@ export default function BellaReadingForm({ initial }: BellaReadingFormProps) {
           order: Number(order) || 0,
           isPublished,
           rawText: rawText.trim(),
+          romajiText: romajiText.trim() || undefined,
+          mongolianText: mongolianText.trim() || undefined,
           questions: preparedQuestions,
         }),
       });
@@ -355,6 +367,33 @@ export default function BellaReadingForm({ initial }: BellaReadingFormProps) {
           className="w-full border border-gray-200 rounded-2xl px-4 py-3 text-lg leading-relaxed focus:outline-none focus:ring-2 focus:ring-pink-300"
           style={{ fontFamily: "'Noto Sans JP', sans-serif" }}
         />
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+          <div>
+            <label className="block text-xs font-bold text-gray-500 mb-1">
+              Aa Romaji (optional — 1 line per sentence)
+            </label>
+            <textarea
+              value={romajiText}
+              onChange={(e) => setRomajiText(e.target.value)}
+              rows={6}
+              placeholder={`Umi wa docchi datta kashira.\nHyakunichi chikaku mo aruite...`}
+              className="w-full border border-gray-200 rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-pink-300"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold text-gray-500 mb-1">
+              🇲🇳 Mongolian translation (optional — 1 line per sentence)
+            </label>
+            <textarea
+              value={mongolianText}
+              onChange={(e) => setMongolianText(e.target.value)}
+              rows={6}
+              placeholder={`«Далай аль зүгт байсан бол оо.»\nБараг зуун өдөр алхаж энд ирээд...`}
+              className="w-full border border-gray-200 rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-pink-300 font-mn"
+            />
+          </div>
+        </div>
 
         {/* Live clickable-word preview */}
         {previewLines.length > 0 && (

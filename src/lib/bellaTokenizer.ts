@@ -46,9 +46,18 @@ export function splitBellaLines(raw: string): string[] {
     .filter(Boolean);
 }
 
-export function rawTextToBellaSentences(rawText: string) {
-  return splitBellaLines(rawText).map((text) => ({
+export function rawTextToBellaSentences(
+  rawText: string,
+  romajiText?: string,
+  mongolianText?: string
+) {
+  const romajiLines = romajiText ? splitBellaLines(romajiText) : [];
+  const mongolianLines = mongolianText ? splitBellaLines(mongolianText) : [];
+
+  return splitBellaLines(rawText).map((text, i) => ({
     text,
+    ...(romajiLines[i] ? { romaji: romajiLines[i] } : {}),
+    ...(mongolianLines[i] ? { mongolian: mongolianLines[i] } : {}),
     words: tokenizeBellaLine(text).map((surface) => ({ surface })),
   }));
 }
