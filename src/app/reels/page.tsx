@@ -389,7 +389,13 @@ export default function ReelsPage() {
                   key={reel._id}
                   reel={reel}
                   index={idx}
+                  isAdmin={isAdmin}
                   onOpen={() => setActiveIndex(idx)}
+                  onDelete={() => {
+                    if (window.confirm("Энэ Reel-ийг устгах уу?")) {
+                      handleDeleteReel(reel._id);
+                    }
+                  }}
                 />
               ))}
             </div>
@@ -446,6 +452,22 @@ export default function ReelsPage() {
                 <span className="text-sm leading-none">⏭️</span>
                 <span>{autoPlayNext ? "AUTO ON" : "Auto"}</span>
               </button>
+
+              {isAdmin && activeReel && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (window.confirm("Энэ Reel-ийг устгах уу?")) {
+                      handleDeleteReel(activeReel._id);
+                    }
+                  }}
+                  aria-label="Delete Reel"
+                  title="Reel устгах"
+                  className="w-9 h-9 rounded-full bg-rose-500/25 hover:bg-rose-500/40 backdrop-blur-md border border-rose-400/40 flex items-center justify-center text-sm shadow-lg active:scale-90 transition-all"
+                >
+                  🗑️
+                </button>
+              )}
 
               {isAdmin && (
                 <button
@@ -718,59 +740,80 @@ export default function ReelsPage() {
 function ReelGridCard({
   reel,
   index,
+  isAdmin,
   onOpen,
+  onDelete,
 }: {
   reel: IReel;
   index: number;
+  isAdmin: boolean;
   onOpen: () => void;
+  onDelete: () => void;
 }) {
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
 
   return (
-    <button
-      type="button"
-      onClick={onOpen}
-      className="group relative aspect-[9/16] w-full rounded-xl overflow-hidden bg-neutral-900 border border-white/10 text-left shadow-md hover:border-white/25 active:scale-[0.97] transition-all focus:outline-none focus:ring-2 focus:ring-fuchsia-500"
-    >
-      {/* Loading shimmer */}
-      {!loaded && !failed && (
-        <div className="absolute inset-0 bg-gradient-to-br from-neutral-800 via-neutral-900 to-neutral-800 animate-pulse" />
-      )}
+    <div className="group relative aspect-[9/16] w-full rounded-xl overflow-hidden bg-neutral-900 border border-white/10 shadow-md hover:border-white/25 transition-all">
+      <button
+        type="button"
+        onClick={onOpen}
+        className="w-full h-full text-left active:scale-[0.97] transition-transform focus:outline-none focus:ring-2 focus:ring-fuchsia-500"
+      >
+        {/* Loading shimmer */}
+        {!loaded && !failed && (
+          <div className="absolute inset-0 bg-gradient-to-br from-neutral-800 via-neutral-900 to-neutral-800 animate-pulse" />
+        )}
 
-      {/* Reel Cover Thumbnail */}
-      {!failed ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={`/api/reels/thumbnail?url=${encodeURIComponent(reel.url)}`}
-          alt={reel.title || `Reel #${index + 1}`}
-          loading="lazy"
-          decoding="async"
-          onLoad={() => setLoaded(true)}
-          onError={() => setFailed(true)}
-          className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 ${
-            loaded ? "opacity-100" : "opacity-0"
-          }`}
-        />
-      ) : (
-        <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-fuchsia-950/60 to-neutral-900 text-white/60 p-3">
-          <span className="text-3xl">🎞️</span>
-          <span className="text-[11px] font-bold text-center truncate w-full">
-            {reel.title || `Reel #${index + 1}`}
-          </span>
-        </div>
-      )}
+        {/* Reel Cover Thumbnail */}
+        {!failed ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={`/api/reels/thumbnail?url=${encodeURIComponent(reel.url)}`}
+            alt={reel.title || `Reel #${index + 1}`}
+            loading="lazy"
+            decoding="async"
+            onLoad={() => setLoaded(true)}
+            onError={() => setFailed(true)}
+            className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 ${
+              loaded ? "opacity-100" : "opacity-0"
+            }`}
+          />
+        ) : (
+          <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-fuchsia-950/60 to-neutral-900 text-white/60 p-3">
+            <span className="text-3xl">🎞️</span>
+            <span className="text-[11px] font-bold text-center truncate w-full">
+              {reel.title || `Reel #${index + 1}`}
+            </span>
+          </div>
+        )}
 
-      {/* Subtle bottom gradient + play indicator */}
-      <div className="absolute inset-x-0 bottom-0 pt-8 pb-2 px-2.5 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-center justify-between gap-1.5">
-        <div className="flex items-center gap-1 min-w-0">
-          <span className="text-[10px] text-white/90 leading-none">▶</span>
-          <span className="text-[11px] font-bold text-white/90 truncate drop-shadow">
-            {reel.title || `#${index + 1}`}
-          </span>
+        {/* Subtle bottom gradient + play indicator */}
+        <div className="absolute inset-x-0 bottom-0 pt-8 pb-2 px-2.5 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-center justify-between gap-1.5">
+          <div className="flex items-center gap-1 min-w-0">
+            <span className="text-[10px] text-white/90 leading-none">▶</span>
+            <span className="text-[11px] font-bold text-white/90 truncate drop-shadow">
+              {reel.title || `#${index + 1}`}
+            </span>
+          </div>
         </div>
-      </div>
-    </button>
+      </button>
+
+      {isAdmin && (
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onDelete();
+          }}
+          aria-label="Delete Reel"
+          title="Reel устгах"
+          className="absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-black/65 hover:bg-rose-600/90 backdrop-blur-md border border-white/20 flex items-center justify-center text-xs shadow-md active:scale-90 transition-all"
+        >
+          🗑️
+        </button>
+      )}
+    </div>
   );
 }
 
