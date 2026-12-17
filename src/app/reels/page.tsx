@@ -431,19 +431,36 @@ export default function ReelsPage() {
               </div>
             </div>
 
-            {isAdmin && (
+            <div className="flex items-center gap-2 pointer-events-auto">
               <button
                 type="button"
-                onClick={() => {
-                  setFormError("");
-                  setShowAddModal(true);
-                }}
-                className="pointer-events-auto flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-fuchsia-500 to-rose-500 text-white text-sm font-black shadow-lg shadow-rose-500/30 active:scale-95 transition-transform"
+                onClick={toggleAutoPlayNext}
+                aria-label={autoPlayNext ? "Auto Play On" : "Auto Play Off"}
+                title={autoPlayNext ? "Auto Play асаалттай" : "Auto Play унтраалттай"}
+                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-full backdrop-blur-md border text-xs font-black shadow-lg active:scale-95 transition-all ${
+                  autoPlayNext
+                    ? "bg-gradient-to-r from-fuchsia-500 to-rose-500 border-fuchsia-300/70 text-white shadow-rose-500/35"
+                    : "bg-white/10 border-white/20 text-white/80 hover:bg-white/15"
+                }`}
               >
-                <span className="text-base leading-none">＋</span>
-                <span>Reel нэмэх</span>
+                <span className="text-sm leading-none">⏭️</span>
+                <span>{autoPlayNext ? "AUTO ON" : "Auto"}</span>
               </button>
-            )}
+
+              {isAdmin && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFormError("");
+                    setShowAddModal(true);
+                  }}
+                  className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-fuchsia-500 to-rose-500 text-white text-sm font-black shadow-lg shadow-rose-500/30 active:scale-95 transition-transform"
+                >
+                  <span className="text-base leading-none">＋</span>
+                  <span>Reel нэмэх</span>
+                </button>
+              )}
+            </div>
           </header>
 
           {/* Vertical Swipe Track */}
@@ -498,105 +515,9 @@ export default function ReelsPage() {
             })}
           </div>
 
-          {/* Right Action Rail */}
-          <div className="absolute right-2 sm:right-5 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center gap-3 py-8 pl-3 pr-1">
-            <button
-              type="button"
-              onClick={goPrev}
-              disabled={activeIndex === 0}
-              aria-label="Previous Reel"
-              className="w-12 h-12 rounded-full bg-black/55 backdrop-blur-md border border-white/20 flex items-center justify-center text-xl shadow-lg active:scale-90 transition-all disabled:opacity-25"
-            >
-              ↑
-            </button>
-            <button
-              type="button"
-              onClick={goNext}
-              disabled={activeIndex >= reels.length - 1}
-              aria-label="Next Reel"
-              className="w-12 h-12 rounded-full bg-black/55 backdrop-blur-md border border-white/20 flex items-center justify-center text-xl shadow-lg active:scale-90 transition-all disabled:opacity-25"
-            >
-              ↓
-            </button>
-
-            <div className="h-px w-6 bg-white/15 my-0.5" />
-
-            <button
-              type="button"
-              onClick={() => {
-                const nextMuted = !actualMuted;
-                setPreferredMuted(nextMuted);
-                setActualMuted(nextMuted);
-              }}
-              aria-label={actualMuted ? "Unmute" : "Mute"}
-              title={actualMuted ? "Дуу нээх" : "Дуу хаах"}
-              className="w-12 h-12 rounded-full bg-black/55 backdrop-blur-md border border-white/20 flex items-center justify-center text-lg shadow-lg active:scale-90 transition-all"
-            >
-              {actualMuted ? "🔇" : "🔊"}
-            </button>
-
-            <button
-              type="button"
-              onClick={toggleAutoPlayNext}
-              aria-label={autoPlayNext ? "Auto Play On" : "Auto Play Off"}
-              title={autoPlayNext ? "Auto Play асаалттай" : "Auto Play унтраалттай"}
-              className={`w-12 h-12 rounded-full backdrop-blur-md border flex flex-col items-center justify-center shadow-lg active:scale-90 transition-all ${
-                autoPlayNext
-                  ? "bg-gradient-to-br from-fuchsia-500 to-rose-500 border-fuchsia-300/70 text-white shadow-rose-500/35"
-                  : "bg-black/55 border-white/20 text-white/75"
-              }`}
-            >
-              <span className="text-sm leading-none">⏭️</span>
-              <span className="text-[9px] font-black mt-0.5 leading-none">
-                {autoPlayNext ? "AUTO" : "Auto"}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setShowListDrawer(true)}
-              aria-label="Reels list"
-              className="w-12 h-12 rounded-full bg-black/55 backdrop-blur-md border border-white/20 flex flex-col items-center justify-center shadow-lg active:scale-90 transition-all"
-            >
-              <span className="text-base leading-none">📋</span>
-              <span className="text-[10px] font-bold text-white/80 mt-0.5">
-                {reels.length}
-              </span>
-            </button>
-
-            {activeReel && (
-              <a
-                href={activeReel.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Open on Facebook"
-                className="w-12 h-12 rounded-full bg-black/55 backdrop-blur-md border border-white/20 flex items-center justify-center text-base shadow-lg active:scale-90 transition-all"
-                title="Facebook дээр нээх"
-              >
-                ↗️
-              </a>
-            )}
-
-            {isAdmin && activeReel && (
-              <button
-                type="button"
-                onClick={() => {
-                  if (window.confirm("Энэ Reel-ийг устгах уу?")) {
-                    handleDeleteReel(activeReel._id);
-                  }
-                }}
-                aria-label="Delete Reel"
-                title="Reel устгах"
-                className="w-12 h-12 rounded-full bg-rose-500/25 hover:bg-rose-500/40 backdrop-blur-md border border-rose-400/40 flex items-center justify-center text-base shadow-lg active:scale-90 transition-all"
-              >
-                🗑️
-              </button>
-            )}
-          </div>
-
           {/* Bottom Info Pill */}
           {activeReel && (
-            <div className="absolute bottom-3 left-4 right-20 z-20 pointer-events-none flex items-end justify-between">
+            <div className="absolute bottom-3 left-4 right-4 z-20 pointer-events-none flex items-end justify-between">
               <div className="bg-black/50 backdrop-blur-md border border-white/10 rounded-2xl px-3.5 py-2 max-w-[260px]">
                 <p className="text-xs font-bold text-white truncate">
                   {activeReel.title || `Reel #${activeIndex + 1}`}
