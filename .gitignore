@@ -59,3 +59,6 @@ godot-games/*/.godot/
 .env*
 
 /books/
+
+# one-off local seed/import scripts and generated excel backups
+/temp/
