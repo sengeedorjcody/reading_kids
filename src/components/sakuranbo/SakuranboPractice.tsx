@@ -6,16 +6,19 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   DEFAULT_ADDITION_PROBLEM,
   DEFAULT_SUBTRACTION_PROBLEM,
+  DEFAULT_TEN_BOND_PROBLEM,
   SAKURANBO_STRINGS,
   createAdditionProblem,
   createSubtractionProblem,
   generateProblem,
+  generateTenBondProblem,
   getExpectedValueForStep,
   getNextStep,
   type SakuranboLocale,
   type SakuranboMode,
   type SakuranboProblem,
   type SakuranboStep,
+  type TenBondProblem,
 } from "@/lib/sakuranbo";
 import TenFrameHint from "./TenFrameHint";
 import KidNumpad from "./KidNumpad";
@@ -159,7 +162,15 @@ export default function SakuranboPractice({
   const [locale, setLocale] = useState<SakuranboLocale>(initialLocale);
   const [mode, setMode] = useState<SakuranboMode>(initialMode);
   const [helperOn, setHelperOn] = useState<boolean>(true);
+  const [showTenBranch, setShowTenBranch] = useState<boolean>(true);
   const [showHint, setShowHint] = useState<boolean>(false);
+
+  // 10-ийн сакуранбо (Make-10 bonds) mode
+  const [isTenBondsMode, setIsTenBondsMode] = useState<boolean>(false);
+  const [tenBond, setTenBond] = useState<TenBondProblem>(
+    DEFAULT_TEN_BOND_PROBLEM
+  );
+  const [tenBondSolved, setTenBondSolved] = useState<boolean>(false);
 
   // Numberblocks-style inline custom problem mode
   const [isCustomMode, setIsCustomMode] = useState<boolean>(false);
@@ -208,10 +219,26 @@ export default function SakuranboPractice({
         const parsed = parseInt(savedStars, 10);
         if (!Number.isNaN(parsed) && parsed > 0) setStars(parsed);
       }
+      const savedTenBranch = localStorage.getItem("sakuranbo_ten_branch");
+      if (savedTenBranch === "0" || savedTenBranch === "1") {
+        setShowTenBranch(savedTenBranch === "1");
+      }
     } catch {
       // ignore storage errors
     }
   }, []);
+
+  const handleToggleTenBranch = () => {
+    setShowTenBranch((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem("sakuranbo_ten_branch", next ? "1" : "0");
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
 
   const handleLocaleChange = (nextLocale: SakuranboLocale) => {
     setLocale(nextLocale);
@@ -247,8 +274,10 @@ export default function SakuranboPractice({
   );
 
   const handleModeChange = (nextMode: SakuranboMode) => {
+    const wasOther = isCustomMode || isTenBondsMode;
     setIsCustomMode(false);
-    if (nextMode === mode && !isCustomMode) return;
+    setIsTenBondsMode(false);
+    if (nextMode === mode && !wasOther) return;
     setMode(nextMode);
     clearShakeTimer();
     const nextProblem =
@@ -262,8 +291,20 @@ export default function SakuranboPractice({
     setShaking(false);
   };
 
+  const handleEnterTenBondsMode = () => {
+    clearShakeTimer();
+    setIsCustomMode(false);
+    setIsTenBondsMode(true);
+    setTenBond(DEFAULT_TEN_BOND_PROBLEM);
+    setTenBondSolved(false);
+    setProblemKey((k) => k + 1);
+    setInputBuffer("");
+    setShaking(false);
+  };
+
   const handleEnterCustomMode = () => {
     clearShakeTimer();
+    setIsTenBondsMode(false);
     setIsCustomMode(true);
     setCustomPhase("editing");
     setCustomOp(mode);
@@ -321,6 +362,15 @@ export default function SakuranboPractice({
   };
 
   const handleNext = useCallback(() => {
+    if (isTenBondsMode) {
+      clearShakeTimer();
+      setTenBond((prev) => generateTenBondProblem(prev));
+      setTenBondSolved(false);
+      setProblemKey((k) => k + 1);
+      setInputBuffer("");
+      setShaking(false);
+      return;
+    }
     if (isCustomMode) {
       // Return to empty ? ± ? = ? custom builder
       clearShakeTimer();
@@ -333,7 +383,15 @@ export default function SakuranboPractice({
       return;
     }
     startNewProblem(mode, helperOn, problem);
-  }, [isCustomMode, clearShakeTimer, mode, helperOn, problem, startNewProblem]);
+  }, [
+    isTenBondsMode,
+    isCustomMode,
+    clearShakeTimer,
+    mode,
+    helperOn,
+    problem,
+    startNewProblem,
+  ]);
 
   const triggerGentleError = useCallback(
     (wrongDisplay: string) => {
@@ -362,6 +420,33 @@ export default function SakuranboPractice({
           setCustomA(appendDigit);
         } else {
           setCustomB(appendDigit);
+        }
+        return;
+      }
+
+      // 10-ийн сакуранбо (Make-10 bonds) input handling
+      if (isTenBondsMode) {
+        if (tenBondSolved) return;
+        if (shaking) {
+          clearShakeTimer();
+          setShaking(false);
+        }
+        if (digit === tenBond.answer) {
+          setInputBuffer("");
+          setTenBondSolved(true);
+          setStars((prev) => {
+            const updated = prev + 1;
+            try {
+              localStorage.setItem("sakuranbo_stars", String(updated));
+            } catch {
+              // ignore
+            }
+            return updated;
+          });
+          setStreak((prev) => prev + 1);
+          setCelebrationIndex((prev) => (prev + 1) % 4);
+        } else {
+          triggerGentleError(String(digit));
         }
         return;
       }
@@ -414,6 +499,9 @@ export default function SakuranboPractice({
     [
       isEditingCustom,
       customActiveSlot,
+      isTenBondsMode,
+      tenBondSolved,
+      tenBond,
       step,
       problem,
       shaking,
@@ -470,7 +558,7 @@ export default function SakuranboPractice({
       } else if (
         (e.key === "Enter" || e.key === " ") &&
         !isEditingCustom &&
-        step === "complete"
+        (isTenBondsMode ? tenBondSolved : step === "complete")
       ) {
         e.preventDefault();
         handleNext();
@@ -486,13 +574,16 @@ export default function SakuranboPractice({
     handleNext,
     isEditingCustom,
     isCustomValid,
+    isTenBondsMode,
+    tenBondSolved,
     step,
   ]);
 
   // Derived visibility flags for guided steps
   const useGuidedSplit = helperOn && problem.canSplit;
-  const canShowTenFrame =
-    problem.mode === "addition"
+  const canShowTenFrame = isTenBondsMode
+    ? true
+    : problem.mode === "addition"
       ? problem.a < 10 && problem.b < 10 && problem.answer <= 20 && problem.canSplit
       : problem.a >= 11 && problem.a <= 20 && problem.b < 10 && problem.canSplit;
 
@@ -509,10 +600,21 @@ export default function SakuranboPractice({
     useGuidedSplit &&
     problem.mode === "subtraction" &&
     (step === "finalAnswer" || step === "complete");
-  const isComplete = !isEditingCustom && step === "complete";
+  const isComplete = isTenBondsMode
+    ? tenBondSolved
+    : !isEditingCustom && step === "complete";
 
   // Helper instruction prompt for the active step
   const getStepPrompt = (): string => {
+    if (isTenBondsMode) {
+      if (tenBondSolved) {
+        return t.celebrations[celebrationIndex % t.celebrations.length];
+      }
+      const known =
+        tenBond.missingSide === "left" ? tenBond.right : tenBond.left;
+      return t.tenBondsPrompt(known);
+    }
+
     if (isEditingCustom) {
       if (isCustomBothFilled && !isCustomValid) {
         return t.customInvalidSub;
@@ -663,13 +765,25 @@ export default function SakuranboPractice({
 
         {/* Unified Controls Row: Mode Tabs (Addition / Subtraction / Custom) + Helper + Hint */}
         <div className="flex flex-wrap items-center justify-between gap-2 bg-rose-50/70 rounded-2xl px-3 py-2 border border-rose-100">
-          {/* 3 Mode Tabs */}
-          <div className="flex rounded-xl bg-white p-0.5 gap-1 border border-rose-100">
+          {/* Mode Tabs */}
+          <div className="flex flex-wrap rounded-xl bg-white p-0.5 gap-1 border border-rose-100">
+            <button
+              type="button"
+              onClick={handleEnterTenBondsMode}
+              className={`px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold transition-all flex items-center gap-1 ${
+                isTenBondsMode
+                  ? "bg-emerald-500 text-white shadow-sm"
+                  : "text-emerald-700 hover:bg-emerald-50"
+              }`}
+            >
+              <span>🍒</span>
+              <span>{t.tenBondsTab}</span>
+            </button>
             <button
               type="button"
               onClick={() => handleModeChange("addition")}
               className={`px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold transition-all ${
-                !isCustomMode && mode === "addition"
+                !isCustomMode && !isTenBondsMode && mode === "addition"
                   ? "bg-rose-500 text-white shadow-sm"
                   : "text-slate-600 hover:bg-rose-50"
               }`}
@@ -680,7 +794,7 @@ export default function SakuranboPractice({
               type="button"
               onClick={() => handleModeChange("subtraction")}
               className={`px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold transition-all ${
-                !isCustomMode && mode === "subtraction"
+                !isCustomMode && !isTenBondsMode && mode === "subtraction"
                   ? "bg-sky-500 text-white shadow-sm"
                   : "text-slate-600 hover:bg-sky-50"
               }`}
@@ -702,35 +816,62 @@ export default function SakuranboPractice({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {/* Sakuranbo Helper Toggle */}
-            <button
-              type="button"
-              onClick={handleToggleHelper}
-              className="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-700 bg-white px-2.5 py-1 rounded-xl border border-rose-100"
-              aria-pressed={helperOn}
-            >
-              <span>🍒 {t.helperLabel}</span>
-              <span
-                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                  helperOn ? "bg-emerald-400" : "bg-slate-300"
-                }`}
+            {/* Sakuranbo Helper Toggle (hidden in 10-Bonds since cherries are always shown) */}
+            {!isTenBondsMode && (
+              <button
+                type="button"
+                onClick={handleToggleHelper}
+                className="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-700 bg-white px-2.5 py-1 rounded-xl border border-rose-100"
+                aria-pressed={helperOn}
               >
-                <motion.span
-                  layout
-                  transition={{ type: "spring", stiffness: 500, damping: 32 }}
-                  className={`inline-block h-4 w-4 rounded-full bg-white shadow-sm ${
-                    helperOn ? "translate-x-6" : "translate-x-1"
+                <span>🍒 {t.helperLabel}</span>
+                <span
+                  className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
+                    helperOn ? "bg-emerald-400" : "bg-slate-300"
                   }`}
-                />
-              </span>
-              <span
-                className={`text-xs font-black ${
-                  helperOn ? "text-emerald-600" : "text-slate-400"
-                }`}
+                >
+                  <motion.span
+                    layout
+                    transition={{ type: "spring", stiffness: 500, damping: 32 }}
+                    className={`inline-block h-4 w-4 rounded-full bg-white shadow-sm ${
+                      helperOn ? "translate-x-6" : "translate-x-1"
+                    }`}
+                  />
+                </span>
+                <span
+                  className={`text-xs font-black ${
+                    helperOn ? "text-emerald-600" : "text-slate-400"
+                  }`}
+                >
+                  {helperOn ? t.helperOn : t.helperOff}
+                </span>
+              </button>
+            )}
+
+            {/* 10-Bridge (2 branches to 10 on first number) Toggle */}
+            {!isTenBondsMode && helperOn && (
+              <button
+                type="button"
+                onClick={handleToggleTenBranch}
+                className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-700 bg-white px-2.5 py-1 rounded-xl border border-emerald-200"
+                aria-pressed={showTenBranch}
               >
-                {helperOn ? t.helperOn : t.helperOff}
-              </span>
-            </button>
+                <span>🔟 {t.tenBranchLabel}</span>
+                <span
+                  className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
+                    showTenBranch ? "bg-emerald-400" : "bg-slate-300"
+                  }`}
+                >
+                  <motion.span
+                    layout
+                    transition={{ type: "spring", stiffness: 500, damping: 32 }}
+                    className={`inline-block h-4 w-4 rounded-full bg-white shadow-sm ${
+                      showTenBranch ? "translate-x-6" : "translate-x-1"
+                    }`}
+                  />
+                </span>
+              </button>
+            )}
 
             {/* 10-Frame Hint Toggle (only when problem fits within 20) */}
             {!isEditingCustom && canShowTenFrame && (
@@ -774,13 +915,94 @@ export default function SakuranboPractice({
 
             {/* Main Interactive Board */}
             <motion.div
-              key={`board-${problemKey}-${isEditingCustom}`}
+              key={`board-${problemKey}-${isEditingCustom}-${isTenBondsMode}`}
               initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.22 }}
               className="rounded-3xl bg-white border-2 border-rose-100 shadow-inner p-4 sm:p-6 flex flex-col items-center justify-center gap-5 min-h-[240px] sm:min-h-[268px]"
             >
-              {isEditingCustom ? (
+              {isTenBondsMode ? (
+                /* ================= 10-ИЙН САКУРАНБО (MAKE-10 BONDS) ================= */
+                <div className="flex flex-col items-center gap-4 w-full">
+                  <div className="flex flex-col items-center w-[200px] sm:w-[232px]">
+                    {/* Big 10 target node */}
+                    <motion.div
+                      animate={
+                        tenBondSolved ? { scale: [1, 1.1, 1] } : { scale: 1 }
+                      }
+                      transition={{ duration: 0.45 }}
+                      className={`h-20 sm:h-24 w-24 sm:w-28 rounded-3xl flex items-center justify-center text-5xl sm:text-6xl font-black border-[3px] shadow-sm transition-colors ${
+                        tenBondSolved
+                          ? "bg-emerald-500 border-emerald-600 text-white ring-4 ring-emerald-200"
+                          : "bg-emerald-100 border-emerald-300 text-emerald-800"
+                      }`}
+                    >
+                      10
+                    </motion.div>
+
+                    {/* Cherry stems */}
+                    <CherryStemsSVG active={!tenBondSolved} />
+
+                    {/* Two big cherry circles */}
+                    <div className="flex items-center justify-between w-full px-2">
+                      {tenBond.missingSide === "left" ? (
+                        <CircleSlot
+                          size="lg"
+                          value={
+                            tenBondSolved ? tenBond.left : inputBuffer || null
+                          }
+                          active={!tenBondSolved}
+                          solved={tenBondSolved}
+                          shaking={shaking}
+                          highlightColor={tenBondSolved ? "emerald" : "none"}
+                        />
+                      ) : (
+                        <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-rose-100 border-[3px] border-rose-300 text-rose-700 text-3xl sm:text-4xl font-black flex items-center justify-center shadow-sm select-none">
+                          {tenBond.left}
+                        </div>
+                      )}
+
+                      {tenBond.missingSide === "right" ? (
+                        <CircleSlot
+                          size="lg"
+                          value={
+                            tenBondSolved ? tenBond.right : inputBuffer || null
+                          }
+                          active={!tenBondSolved}
+                          solved={tenBondSolved}
+                          shaking={shaking}
+                          highlightColor={tenBondSolved ? "emerald" : "none"}
+                        />
+                      ) : (
+                        <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-sky-100 border-[3px] border-sky-300 text-sky-700 text-3xl sm:text-4xl font-black flex items-center justify-center shadow-sm select-none">
+                          {tenBond.right}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Celebration equation badge when solved */}
+                  <AnimatePresence>
+                    {tenBondSolved && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 8, scale: 0.9 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 400,
+                          damping: 20,
+                        }}
+                        className="px-5 py-2 rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-emerald-700 text-xl sm:text-2xl font-black flex items-center gap-2"
+                      >
+                        <span>
+                          {tenBond.left} + {tenBond.right} = 10 ✨
+                        </span>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              ) : isEditingCustom ? (
                 /* ================= NUMBERBLOCKS-STYLE INLINE CUSTOM BUILDER ================= */
                 <div className="flex flex-col items-center gap-5 w-full">
                   <div className="flex items-center justify-center gap-2.5 sm:gap-4 flex-wrap">
@@ -895,75 +1117,158 @@ export default function SakuranboPractice({
                 /* ================= ADDITION DIAGRAM ================= */
                 <>
                   <div className="flex items-start justify-center gap-2 sm:gap-4">
-                    {/* Number A */}
-                    <motion.div
-                      animate={
-                        highlightMake10
-                          ? { scale: [1, 1.08, 1] }
-                          : { scale: 1 }
-                      }
-                      transition={{ duration: 0.45 }}
-                      className={`h-16 sm:h-20 min-w-[4.25rem] sm:min-w-[5rem] px-2.5 rounded-2xl flex items-center justify-center text-4xl sm:text-5xl font-black border-[3px] transition-colors ${
-                        highlightMake10
-                          ? "bg-emerald-100 border-emerald-400 text-emerald-700 ring-4 ring-emerald-200/70"
-                          : "bg-rose-50 border-rose-200 text-slate-800"
-                      }`}
-                    >
-                      {problem.a}
-                    </motion.div>
-
-                    {/* Plus sign */}
-                    <div className="h-16 sm:h-20 flex items-center text-3xl sm:text-4xl font-black text-rose-400">
-                      +
-                    </div>
-
-                    {/* Number B + Cherry Split Column */}
+                    {/* A + B wrapper (holds the 2-branch 10-bridge SVG overlay when showTenBranch is ON) */}
                     <div
-                      className={`flex flex-col items-center ${
-                        useGuidedSplit ? "w-[136px] sm:w-[164px]" : ""
+                      className={`relative flex items-start ${
+                        useGuidedSplit && showTenBranch ? "" : "gap-2 sm:gap-4"
                       }`}
                     >
-                      <div className="h-16 sm:h-20 min-w-[4.25rem] sm:min-w-[5rem] px-2.5 rounded-2xl bg-sky-50 border-[3px] border-sky-200 text-slate-800 flex items-center justify-center text-4xl sm:text-5xl font-black">
-                        {problem.b}
+                      {/* Two branches connecting A and left cherry circle to (10) */}
+                      {useGuidedSplit && showTenBranch && (
+                        <svg
+                          className="pointer-events-none absolute inset-0 w-full h-full overflow-visible"
+                          aria-hidden="true"
+                        >
+                          {/* Branch 1: bottom of A (e.g. 8) down-left to (10) */}
+                          <line
+                            x1="16.5%"
+                            y1="42%"
+                            x2="13%"
+                            y2="67%"
+                            stroke={splitLeftSolved ? "#10b981" : "#6ee7b7"}
+                            strokeWidth="3.5"
+                            strokeLinecap="round"
+                            strokeDasharray={splitLeftSolved ? undefined : "6 5"}
+                          />
+                          {/* Branch 2: right edge of (10) across to left edge of first cherry (e.g. 2) */}
+                          <line
+                            x1="21.5%"
+                            y1="82%"
+                            x2="46%"
+                            y2="82%"
+                            stroke={splitLeftSolved ? "#10b981" : "#6ee7b7"}
+                            strokeWidth="3.5"
+                            strokeLinecap="round"
+                            strokeDasharray={splitLeftSolved ? undefined : "6 5"}
+                          />
+                        </svg>
+                      )}
+
+                      {/* Column A (+ bottom-left (10) circle when showTenBranch is ON) */}
+                      <div
+                        className={`flex flex-col items-center ${
+                          useGuidedSplit && showTenBranch
+                            ? "w-[84px] sm:w-[96px]"
+                            : ""
+                        }`}
+                      >
+                        <motion.div
+                          animate={
+                            highlightMake10
+                              ? { scale: [1, 1.08, 1] }
+                              : { scale: 1 }
+                          }
+                          transition={{ duration: 0.45 }}
+                          className={`h-16 sm:h-20 min-w-[4rem] sm:min-w-[5rem] px-2.5 flex items-center justify-center text-4xl sm:text-5xl font-black border-[3px] transition-colors ${
+                            useGuidedSplit && showTenBranch
+                              ? "rounded-full"
+                              : "rounded-2xl"
+                          } ${
+                            highlightMake10
+                              ? "bg-emerald-100 border-emerald-400 text-emerald-700 ring-4 ring-emerald-200/70"
+                              : "bg-rose-50 border-rose-300 text-slate-800"
+                          }`}
+                        >
+                          {problem.a}
+                        </motion.div>
+
+                        {/* (10) / targetTen circle aligned with the cherry row */}
+                        {useGuidedSplit && showTenBranch && (
+                          <>
+                            <div className="h-10 sm:h-12" aria-hidden="true" />
+                            <motion.div
+                              key={`ten-node-${problemKey}-${splitLeftSolved}`}
+                              animate={
+                                splitLeftSolved
+                                  ? { scale: [0.88, 1.12, 1] }
+                                  : { scale: 1 }
+                              }
+                              transition={{
+                                type: "spring",
+                                stiffness: 400,
+                                damping: 18,
+                              }}
+                              className={`self-start w-14 h-14 sm:w-16 sm:h-16 rounded-full border-[3px] font-black text-2xl sm:text-3xl flex items-center justify-center select-none shadow-sm transition-colors ${
+                                splitLeftSolved
+                                  ? "bg-emerald-500 border-emerald-600 text-white ring-4 ring-emerald-200/80"
+                                  : "bg-emerald-50 border-dashed border-emerald-400 text-emerald-600"
+                              }`}
+                            >
+                              {problem.targetTen}
+                            </motion.div>
+                          </>
+                        )}
                       </div>
 
-                      {/* Sakuranbo cherry stems & two circles */}
-                      <AnimatePresence>
-                        {useGuidedSplit && (
-                          <motion.div
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: "auto" }}
-                            exit={{ opacity: 0, height: 0 }}
-                            className="w-full flex flex-col items-center overflow-visible"
-                          >
-                            <CherryStemsSVG
-                              active={
-                                step === "splitLeft" || step === "splitRight"
-                              }
-                            />
-                            <div className="flex items-center justify-between w-full px-1">
-                              <CircleSlot
-                                value={splitLeftValue}
-                                active={step === "splitLeft"}
-                                solved={splitLeftSolved}
-                                shaking={shaking && step === "splitLeft"}
-                                highlightColor={
-                                  highlightMake10 ? "emerald" : "none"
+                      {/* Plus sign */}
+                      <div
+                        className={`h-16 sm:h-20 flex items-center justify-center text-3xl sm:text-4xl font-black text-rose-400 ${
+                          useGuidedSplit && showTenBranch
+                            ? "w-7 sm:w-9"
+                            : ""
+                        }`}
+                      >
+                        +
+                      </div>
+
+                      {/* Number B + Cherry Split Column */}
+                      <div
+                        className={`flex flex-col items-center ${
+                          useGuidedSplit ? "w-[136px] sm:w-[164px]" : ""
+                        }`}
+                      >
+                        <div className="h-16 sm:h-20 min-w-[4.25rem] sm:min-w-[5rem] px-2.5 rounded-2xl bg-sky-50 border-[3px] border-sky-200 text-slate-800 flex items-center justify-center text-4xl sm:text-5xl font-black">
+                          {problem.b}
+                        </div>
+
+                        {/* Sakuranbo cherry stems & two circles */}
+                        <AnimatePresence>
+                          {useGuidedSplit && (
+                            <motion.div
+                              initial={{ opacity: 0, height: 0 }}
+                              animate={{ opacity: 1, height: "auto" }}
+                              exit={{ opacity: 0, height: 0 }}
+                              className="w-full flex flex-col items-center overflow-visible"
+                            >
+                              <CherryStemsSVG
+                                active={
+                                  step === "splitLeft" || step === "splitRight"
                                 }
                               />
-                              <CircleSlot
-                                value={splitRightValue}
-                                active={step === "splitRight"}
-                                solved={splitRightSolved}
-                                shaking={shaking && step === "splitRight"}
-                                highlightColor={
-                                  step === "finalAnswer" ? "sky" : "none"
-                                }
-                              />
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
+                              <div className="flex items-center justify-between w-full px-1">
+                                <CircleSlot
+                                  value={splitLeftValue}
+                                  active={step === "splitLeft"}
+                                  solved={splitLeftSolved}
+                                  shaking={shaking && step === "splitLeft"}
+                                  highlightColor={
+                                    highlightMake10 ? "emerald" : "none"
+                                  }
+                                />
+                                <CircleSlot
+                                  value={splitRightValue}
+                                  active={step === "splitRight"}
+                                  solved={splitRightSolved}
+                                  shaking={shaking && step === "splitRight"}
+                                  highlightColor={
+                                    step === "finalAnswer" ? "sky" : "none"
+                                  }
+                                />
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
                     </div>
 
                     {/* Equals sign */}
@@ -1248,12 +1553,71 @@ export default function SakuranboPractice({
             {/* Visual Ten-Frame Hint (Collapsible) */}
             <AnimatePresence initial={false}>
               {!isEditingCustom && canShowTenFrame && showHint && (
-                <TenFrameHint
-                  problem={problem}
-                  step={step}
-                  helperOn={helperOn}
-                  t={t}
-                />
+                isTenBondsMode ? (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0, y: -8 }}
+                    animate={{ opacity: 1, height: "auto", y: 0 }}
+                    exit={{ opacity: 0, height: 0, y: -8 }}
+                    transition={{ duration: 0.25 }}
+                    className="overflow-hidden"
+                  >
+                    {(() => {
+                      const known =
+                        tenBond.missingSide === "left"
+                          ? tenBond.right
+                          : tenBond.left;
+                      const missing = tenBond.answer;
+                      return (
+                        <div className="rounded-2xl bg-amber-50/90 border-2 border-amber-200/80 p-3 sm:p-4 flex flex-col items-center gap-2.5">
+                          <div className="grid grid-cols-5 gap-1.5 p-2.5 rounded-xl bg-white border-2 border-emerald-200">
+                            {Array.from({ length: 10 }, (_, idx) => {
+                              const isKnown = idx < known;
+                              return (
+                                <div
+                                  key={idx}
+                                  className={`w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center border ${
+                                    !isKnown && !tenBondSolved
+                                      ? "border-dashed border-sky-400 bg-sky-50/70"
+                                      : "border-slate-200/80 bg-slate-50/50"
+                                  }`}
+                                >
+                                  {isKnown ? (
+                                    <div className="w-6 h-6 rounded-full bg-rose-400 shadow-sm" />
+                                  ) : tenBondSolved ? (
+                                    <motion.div
+                                      initial={{ scale: 0.3, opacity: 0 }}
+                                      animate={{ scale: 1, opacity: 1 }}
+                                      transition={{
+                                        type: "spring",
+                                        stiffness: 400,
+                                        damping: 20,
+                                      }}
+                                      className="w-6 h-6 rounded-full bg-sky-400 ring-2 ring-sky-200 shadow-sm"
+                                    />
+                                  ) : null}
+                                </div>
+                              );
+                            })}
+                          </div>
+                          <p className="text-center text-xs sm:text-sm font-semibold text-amber-800">
+                            {t.tenBondsFrameCaption(
+                              known,
+                              missing,
+                              tenBondSolved
+                            )}
+                          </p>
+                        </div>
+                      );
+                    })()}
+                  </motion.div>
+                ) : (
+                  <TenFrameHint
+                    problem={problem}
+                    step={step}
+                    helperOn={helperOn}
+                    t={t}
+                  />
+                )
               )}
             </AnimatePresence>
           </div>

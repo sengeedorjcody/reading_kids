@@ -1,5 +1,14 @@
 export type SakuranboMode = "addition" | "subtraction";
+export type SakuranboTab = "tenBonds" | "addition" | "subtraction" | "custom";
 export type SakuranboLocale = "ja" | "en" | "mn";
+
+export interface TenBondProblem {
+  mode: "tenBonds";
+  left: number; // 1..9
+  right: number; // 10 - left
+  missingSide: "left" | "right";
+  answer: number;
+}
 
 export interface AdditionProblem {
   mode: "addition";
@@ -113,6 +122,32 @@ const ALL_SUBTRACTION_PROBLEMS: SubtractionProblem[] = (() => {
 
 export const DEFAULT_ADDITION_PROBLEM = createAdditionProblem(8, 5);
 export const DEFAULT_SUBTRACTION_PROBLEM = createSubtractionProblem(13, 5);
+export const DEFAULT_TEN_BOND_PROBLEM: TenBondProblem = {
+  mode: "tenBonds",
+  left: 8,
+  right: 2,
+  missingSide: "right",
+  answer: 2,
+};
+
+export function generateTenBondProblem(
+  previous?: TenBondProblem | null
+): TenBondProblem {
+  const nums = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+  const candidates = previous
+    ? nums.filter((n) => n !== previous.left)
+    : nums;
+  const left = candidates[Math.floor(Math.random() * candidates.length)] ?? 8;
+  const right = 10 - left;
+  const missingSide: "left" | "right" = Math.random() < 0.5 ? "right" : "left";
+  return {
+    mode: "tenBonds",
+    left,
+    right,
+    missingSide,
+    answer: missingSide === "left" ? left : right,
+  };
+}
 
 export function generateProblem(
   mode: SakuranboMode,
@@ -187,9 +222,13 @@ export interface SakuranboStrings {
   subtitle: string;
   additionTab: string;
   subtractionTab: string;
+  tenBondsTab: string;
+  tenBondsPrompt: (known: number) => string;
+  tenBondsFrameCaption: (known: number, missing: number, solved: boolean) => string;
   helperLabel: string;
   helperOn: string;
   helperOff: string;
+  tenBranchLabel: string;
   hintShow: string;
   hintHide: string;
   stars: string;
@@ -227,9 +266,16 @@ export const SAKURANBO_STRINGS: Record<SakuranboLocale, SakuranboStrings> = {
     subtitle: "Cherry Method (within 20)",
     additionTab: "Addition (+)",
     subtractionTab: "Subtraction (−)",
+    tenBondsTab: "Make 10",
+    tenBondsPrompt: (known) => `10 splits into ${known} and ...?`,
+    tenBondsFrameCaption: (known, missing, solved) =>
+      solved
+        ? `${known} and ${missing} make 10!`
+        : `${known} dots shown — how many empty boxes to make 10?`,
     helperLabel: "Sakuranbo Helper",
     helperOn: "ON",
     helperOff: "OFF",
+    tenBranchLabel: "10-Bridge",
     hintShow: "10-Frame Hint",
     hintHide: "Hide Hint",
     stars: "Stars",
@@ -274,9 +320,16 @@ export const SAKURANBO_STRINGS: Record<SakuranboLocale, SakuranboStrings> = {
     subtitle: "20までの たしざん・ひきざん",
     additionTab: "たしざん (＋)",
     subtractionTab: "ひきざん (−)",
+    tenBondsTab: "10のさくらんぼ",
+    tenBondsPrompt: (known) => `10は ${known}と いくつ？`,
+    tenBondsFrameCaption: (known, missing, solved) =>
+      solved
+        ? `${known} と ${missing} で 10になったよ！`
+        : `${known}こ あるよ。あと いくつで 10？`,
     helperLabel: "さくらんぼ",
     helperOn: "ON",
     helperOff: "OFF",
+    tenBranchLabel: "10のせん",
     hintShow: "ブロックヒント",
     hintHide: "ヒントをとじる",
     stars: "スター",
@@ -320,9 +373,16 @@ export const SAKURANBO_STRINGS: Record<SakuranboLocale, SakuranboStrings> = {
     subtitle: "20 дотор нэмэх, хасах дасгал",
     additionTab: "Нэмэх (+)",
     subtractionTab: "Хасах (−)",
+    tenBondsTab: "10-ийн сакуранбо",
+    tenBondsPrompt: (known) => `10 нь ${known} ба хэд вэ?`,
+    tenBondsFrameCaption: (known, missing, solved) =>
+      solved
+        ? `${known} ба ${missing} нийлээд 10 боллоо!`
+        : `${known} цэг байна — 10 болоход хэдэн нүд дутуу байна вэ?`,
     helperLabel: "Интоор туслах",
     helperOn: "ТИЙМ",
     helperOff: "ҮГҮЙ",
+    tenBranchLabel: "10-ын салаа",
     hintShow: "10-н хүрээ харах",
     hintHide: "Хүрээг нуух",
     stars: "Од",
