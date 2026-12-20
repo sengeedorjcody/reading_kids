@@ -30,6 +30,7 @@ export default function ChapterWorkspace({
   const [mode, setMode] = useState<WorkspaceMode>("solve");
   const [showRomaji, setShowRomaji] = useState(true);
   const [showMn, setShowMn] = useState(true);
+  const [showEn, setShowEn] = useState(true);
   const [showPlaceHint, setShowPlaceHint] = useState(false);
   const [showReadAnswers, setShowReadAnswers] = useState(false);
 
@@ -50,6 +51,7 @@ export default function ChapterWorkspace({
     ja: string;
     romaji?: string;
     mn: string;
+    en?: string;
   } | null>(null);
   const [showHint, setShowHint] = useState(false);
   const [speakingId, setSpeakingId] = useState<string | null>(null);
@@ -206,6 +208,7 @@ export default function ChapterWorkspace({
         ja: "だいせいかい！すごいね！",
         romaji: "Daiseikai! Sugoi ne!",
         mn: "Маш зөв! Мундаг байна!",
+        en: "Correct! Awesome job!",
       });
       speakJa(`せいかい！${currentProblem.solvedSpeech}`);
     } else {
@@ -216,6 +219,7 @@ export default function ChapterWorkspace({
         ja: "もういちど かんがえてみよう！",
         romaji: "Mou ichido kangaete miyou!",
         mn: "Дахиад нэг сайн бодоод үзээрэй!",
+        en: "Let's try thinking about it one more time!",
       });
       speakJa("もういちど かんがえてみよう！");
     }
@@ -230,13 +234,15 @@ export default function ChapterWorkspace({
       const ja = fb?.ja ?? "だいせいかい！";
       const romaji = fb?.romaji ?? "Daiseikai!";
       const mn = fb?.mn ?? "Маш зөв!";
-      setFeedback({ kind: "correct", ja, romaji, mn });
+      const en = fb?.en ?? "Correct!";
+      setFeedback({ kind: "correct", ja, romaji, mn, en });
       speakJa(ja);
     } else {
       const ja = fb?.ja ?? "もういちど かんがえてみよう！";
       const romaji = fb?.romaji ?? "Mou ichido kangaete miyou!";
       const mn = fb?.mn ?? "Дахиад бодоод үзээрэй!";
-      setFeedback({ kind: "wrong", ja, romaji, mn });
+      const en = fb?.en ?? "Try again!";
+      setFeedback({ kind: "wrong", ja, romaji, mn, en });
       speakJa(ja);
     }
   };
@@ -323,13 +329,24 @@ export default function ChapterWorkspace({
             <button
               type="button"
               onClick={() => setShowMn((v) => !v)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition active:scale-95 ${
+              className={`px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition active:scale-95 ${
                 showMn
                   ? "bg-sky-500 text-white border-sky-500 shadow-sm"
                   : "bg-white text-slate-600 border-slate-200"
               }`}
             >
-              🇲🇳 Орчуулга
+              🇲🇳 Монгол
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowEn((v) => !v)}
+              className={`px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition active:scale-95 ${
+                showEn
+                  ? "bg-indigo-500 text-white border-indigo-500 shadow-sm"
+                  : "bg-white text-slate-600 border-slate-200"
+              }`}
+            >
+              🇬🇧 EN
             </button>
             {solvedCount > 0 && (
               <button
@@ -377,10 +394,15 @@ export default function ChapterWorkspace({
                 )}
                 {showMn && (
                   <p className="text-sm font-bold text-emerald-700">
-                    {chapter.titleMn}{" "}
+                    🇲🇳 {chapter.titleMn}{" "}
                     <span className="text-xs font-semibold text-slate-400">
                       ({chapter.pages})
                     </span>
+                  </p>
+                )}
+                {showEn && (
+                  <p className="text-xs font-semibold text-indigo-600">
+                    🇬🇧 {chapter.titleEn}
                   </p>
                 )}
               </div>
@@ -412,6 +434,11 @@ export default function ChapterWorkspace({
               {showMn && (
                 <p className="text-xs font-medium text-amber-800">
                   🇲🇳 {chapter.goalMn}
+                </p>
+              )}
+              {showEn && (
+                <p className="text-xs font-medium text-indigo-700">
+                  🇬🇧 {chapter.goalEn}
                 </p>
               )}
             </div>
@@ -576,6 +603,11 @@ export default function ChapterWorkspace({
                       🇲🇳 {currentProblem.instructionMn}
                     </p>
                   )}
+                  {showEn && (
+                    <p className="text-xs sm:text-sm font-semibold text-indigo-600 pl-1">
+                      🇬🇧 {currentProblem.instructionEn}
+                    </p>
+                  )}
                 </div>
 
                 <button
@@ -609,6 +641,11 @@ export default function ChapterWorkspace({
                     {showMn && currentProblem.extraStepMn && (
                       <p className="text-xs font-medium text-rose-700">
                         🇲🇳 {currentProblem.extraStepMn}
+                      </p>
+                    )}
+                    {showEn && currentProblem.extraStepEn && (
+                      <p className="text-xs font-medium text-indigo-600">
+                        🇬🇧 {currentProblem.extraStepEn}
                       </p>
                     )}
                   </div>
@@ -702,6 +739,11 @@ export default function ChapterWorkspace({
                       🇲🇳 {currentProblem.questionMn}
                     </p>
                   )}
+                  {showEn && (
+                    <p className="text-xs sm:text-sm font-semibold text-indigo-600">
+                      🇬🇧 {currentProblem.questionEn}
+                    </p>
+                  )}
                 </div>
               )}
 
@@ -723,6 +765,11 @@ export default function ChapterWorkspace({
                         {showMn && (
                           <p className="text-xs sm:text-sm font-semibold text-amber-800">
                             🇲🇳 {currentProblem.visual.boxMn}
+                          </p>
+                        )}
+                        {showEn && (
+                          <p className="text-xs sm:text-sm font-semibold text-indigo-700">
+                            🇬🇧 {currentProblem.visual.boxEn}
                           </p>
                         )}
                       </div>
@@ -795,7 +842,12 @@ export default function ChapterWorkspace({
                                 )}
                                 {showMn && (
                                   <p className="text-[10px] font-medium text-sky-700">
-                                    {ch.descriptionMn}
+                                    🇲🇳 {ch.descriptionMn}
+                                  </p>
+                                )}
+                                {showEn && (
+                                  <p className="text-[10px] font-medium text-indigo-600">
+                                    🇬🇧 {ch.descriptionEn}
                                   </p>
                                 )}
                               </div>
@@ -829,6 +881,11 @@ export default function ChapterWorkspace({
                     {showMn && (
                       <p className="text-xs sm:text-sm font-semibold opacity-85">
                         🇲🇳 {feedback.mn}
+                      </p>
+                    )}
+                    {showEn && feedback.en && (
+                      <p className="text-xs sm:text-sm font-semibold text-indigo-700">
+                        🇬🇧 {feedback.en}
                       </p>
                     )}
                   </div>
@@ -867,6 +924,11 @@ export default function ChapterWorkspace({
                   {showMn && (
                     <p className="text-xs font-medium text-sky-800">
                       🇲🇳 {currentProblem.hintMn}
+                    </p>
+                  )}
+                  {showEn && (
+                    <p className="text-xs font-medium text-indigo-700">
+                      🇬🇧 {currentProblem.hintEn}
                     </p>
                   )}
                 </div>
@@ -1072,6 +1134,11 @@ export default function ChapterWorkspace({
                             {showMn && (
                               <p className="text-xs font-semibold text-sky-700">
                                 🇲🇳 {p.questionMn}
+                              </p>
+                            )}
+                            {showEn && (
+                              <p className="text-xs font-semibold text-indigo-600">
+                                🇬🇧 {p.questionEn}
                               </p>
                             )}
                           </div>

@@ -15,6 +15,7 @@ export default function ChapterListClient() {
   const solvedSet = useMemo(() => new Set(solvedIds), [solvedIds]);
   const [showRomaji, setShowRomaji] = useState(true);
   const [showMn, setShowMn] = useState(true);
+  const [showEn, setShowEn] = useState(true);
 
   return (
     <div
@@ -61,6 +62,17 @@ export default function ChapterListClient() {
               }`}
             >
               🇲🇳 Монгол
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowEn((v) => !v)}
+              className={`px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition active:scale-95 ${
+                showEn
+                  ? "bg-indigo-500 text-white border-indigo-500 shadow-sm"
+                  : "bg-white text-slate-600 border-slate-200"
+              }`}
+            >
+              🇬🇧 EN
             </button>
             <Link
               href="/"
@@ -124,7 +136,12 @@ export default function ChapterListClient() {
                         )}
                         {showMn && (
                           <p className="text-sm font-bold text-emerald-700">
-                            {chapter.titleMn}
+                            🇲🇳 {chapter.titleMn}
+                          </p>
+                        )}
+                        {showEn && (
+                          <p className="text-xs font-semibold text-indigo-600">
+                            🇬🇧 {chapter.titleEn}
                           </p>
                         )}
                         <p className="text-xs font-semibold text-slate-400 mt-0.5">
@@ -167,6 +184,11 @@ export default function ChapterListClient() {
                     {showMn && (
                       <p className="text-xs text-amber-800/90">
                         🇲🇳 {chapter.goalMn}
+                      </p>
+                    )}
+                    {showEn && (
+                      <p className="text-xs text-indigo-700">
+                        🇬🇧 {chapter.goalEn}
                       </p>
                     )}
                   </div>
