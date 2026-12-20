@@ -28,6 +28,7 @@ export default function ChapterWorkspace({
   const { solvedIds, markSolved, resetChapter } = useSansuProgress();
 
   const [mode, setMode] = useState<WorkspaceMode>("solve");
+  const [showRomaji, setShowRomaji] = useState(true);
   const [showMn, setShowMn] = useState(true);
   const [showPlaceHint, setShowPlaceHint] = useState(false);
   const [showReadAnswers, setShowReadAnswers] = useState(false);
@@ -47,6 +48,7 @@ export default function ChapterWorkspace({
   const [feedback, setFeedback] = useState<{
     kind: "correct" | "wrong";
     ja: string;
+    romaji?: string;
     mn: string;
   } | null>(null);
   const [showHint, setShowHint] = useState(false);
@@ -202,6 +204,7 @@ export default function ChapterWorkspace({
       setFeedback({
         kind: "correct",
         ja: "だいせいかい！すごいね！",
+        romaji: "Daiseikai! Sugoi ne!",
         mn: "Маш зөв! Мундаг байна!",
       });
       speakJa(`せいかい！${currentProblem.solvedSpeech}`);
@@ -211,6 +214,7 @@ export default function ChapterWorkspace({
       setFeedback({
         kind: "wrong",
         ja: "もういちど かんがえてみよう！",
+        romaji: "Mou ichido kangaete miyou!",
         mn: "Дахиад нэг сайн бодоод үзээрэй!",
       });
       speakJa("もういちど かんがえてみよう！");
@@ -224,13 +228,15 @@ export default function ChapterWorkspace({
     if (isRight) {
       markSolved(currentProblem.id);
       const ja = fb?.ja ?? "だいせいかい！";
+      const romaji = fb?.romaji ?? "Daiseikai!";
       const mn = fb?.mn ?? "Маш зөв!";
-      setFeedback({ kind: "correct", ja, mn });
+      setFeedback({ kind: "correct", ja, romaji, mn });
       speakJa(ja);
     } else {
       const ja = fb?.ja ?? "もういちど かんがえてみよう！";
+      const romaji = fb?.romaji ?? "Mou ichido kangaete miyou!";
       const mn = fb?.mn ?? "Дахиад бодоод үзээрэй!";
-      setFeedback({ kind: "wrong", ja, mn });
+      setFeedback({ kind: "wrong", ja, romaji, mn });
       speakJa(ja);
     }
   };
@@ -302,7 +308,18 @@ export default function ChapterWorkspace({
             <span>Бүлгүүд</span>
           </Link>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 flex-wrap justify-end">
+            <button
+              type="button"
+              onClick={() => setShowRomaji((v) => !v)}
+              className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition active:scale-95 ${
+                showRomaji
+                  ? "bg-violet-500 text-white border-violet-500 shadow-sm"
+                  : "bg-white text-slate-600 border-slate-200"
+              }`}
+            >
+              🔤 Romaji
+            </button>
             <button
               type="button"
               onClick={() => setShowMn((v) => !v)}
@@ -353,12 +370,19 @@ export default function ChapterWorkspace({
                 <h1 className="text-xl sm:text-2xl font-black text-slate-900">
                   {chapter.number}. {chapter.titleJa}
                 </h1>
-                <p className="text-sm font-bold text-emerald-700">
-                  {chapter.titleMn}{" "}
-                  <span className="text-xs font-semibold text-slate-400">
-                    ({chapter.pages})
-                  </span>
-                </p>
+                {showRomaji && (
+                  <p className="text-xs font-semibold text-violet-600">
+                    {chapter.titleRomaji}
+                  </p>
+                )}
+                {showMn && (
+                  <p className="text-sm font-bold text-emerald-700">
+                    {chapter.titleMn}{" "}
+                    <span className="text-xs font-semibold text-slate-400">
+                      ({chapter.pages})
+                    </span>
+                  </p>
+                )}
               </div>
             </div>
 
@@ -371,7 +395,7 @@ export default function ChapterWorkspace({
 
           {/* Goal sentence with Read Aloud */}
           <div className="mt-3 rounded-2xl bg-amber-50/90 border border-amber-200 px-3.5 py-2.5 flex items-center justify-between gap-2">
-            <div className="min-w-0">
+            <div className="min-w-0 space-y-0.5">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="px-2 py-0.5 rounded-full bg-amber-400 text-white text-[11px] font-black">
                   めあて
@@ -380,9 +404,14 @@ export default function ChapterWorkspace({
                   {chapter.goalJa}
                 </span>
               </div>
+              {showRomaji && (
+                <p className="text-xs font-semibold text-violet-600">
+                  {chapter.goalRomaji}
+                </p>
+              )}
               {showMn && (
-                <p className="mt-1 text-xs font-medium text-amber-800">
-                  {chapter.goalMn}
+                <p className="text-xs font-medium text-amber-800">
+                  🇲🇳 {chapter.goalMn}
                 </p>
               )}
             </div>
@@ -537,9 +566,14 @@ export default function ChapterWorkspace({
                       <RubyText parts={currentProblem.instructionParts} />
                     </div>
                   </div>
+                  {showRomaji && (
+                    <p className="text-xs sm:text-sm font-semibold text-violet-600 pl-1">
+                      🔤 {currentProblem.instructionRomaji}
+                    </p>
+                  )}
                   {showMn && (
                     <p className="text-xs sm:text-sm font-semibold text-sky-700 pl-1">
-                      {currentProblem.instructionMn}
+                      🇲🇳 {currentProblem.instructionMn}
                     </p>
                   )}
                 </div>
@@ -563,13 +597,18 @@ export default function ChapterWorkspace({
               {/* Optional Extra Step (e.g., ① 10こずつ ○で かこみましょう。) */}
               {currentProblem.extraStepParts && (
                 <div className="rounded-2xl bg-rose-50/70 border border-rose-200 px-3.5 py-2.5 flex items-center justify-between gap-2">
-                  <div>
+                  <div className="space-y-0.5">
                     <div className="text-base sm:text-lg font-bold text-slate-800">
                       <RubyText parts={currentProblem.extraStepParts} />
                     </div>
+                    {showRomaji && currentProblem.extraStepRomaji && (
+                      <p className="text-xs font-semibold text-violet-600">
+                        🔤 {currentProblem.extraStepRomaji}
+                      </p>
+                    )}
                     {showMn && currentProblem.extraStepMn && (
-                      <p className="text-xs font-medium text-rose-700 mt-0.5">
-                        {currentProblem.extraStepMn}
+                      <p className="text-xs font-medium text-rose-700">
+                        🇲🇳 {currentProblem.extraStepMn}
                       </p>
                     )}
                   </div>
@@ -653,6 +692,11 @@ export default function ChapterWorkspace({
                     </button>
                   </div>
 
+                  {showRomaji && (
+                    <p className="text-xs sm:text-sm font-semibold text-violet-600">
+                      🔤 {currentProblem.questionRomaji}
+                    </p>
+                  )}
                   {showMn && (
                     <p className="text-xs sm:text-sm font-semibold text-slate-600">
                       🇲🇳 {currentProblem.questionMn}
@@ -667,12 +711,17 @@ export default function ChapterWorkspace({
                   <div className="space-y-4">
                     {/* Sentence Box */}
                     <div className="rounded-2xl bg-amber-50 border-2 border-amber-300 p-4 flex items-start justify-between gap-3">
-                      <div>
+                      <div className="space-y-1">
                         <div className="text-lg sm:text-xl font-black text-slate-900">
                           <RubyText parts={currentProblem.visual.boxParts} />
                         </div>
+                        {showRomaji && (
+                          <p className="text-xs sm:text-sm font-semibold text-violet-600">
+                            🔤 {currentProblem.visual.boxRomaji}
+                          </p>
+                        )}
                         {showMn && (
-                          <p className="mt-1 text-xs sm:text-sm font-semibold text-amber-800">
+                          <p className="text-xs sm:text-sm font-semibold text-amber-800">
                             🇲🇳 {currentProblem.visual.boxMn}
                           </p>
                         )}
@@ -735,9 +784,21 @@ export default function ChapterWorkspace({
                             <PencilChoiceIllustration kind={ch.kind} />
 
                             {showHint && (
-                              <p className="text-[11px] font-bold text-slate-500 mt-1">
-                                {ch.descriptionJa}
-                              </p>
+                              <div className="mt-1 space-y-0.5">
+                                <p className="text-[11px] font-bold text-slate-600">
+                                  {ch.descriptionJa}
+                                </p>
+                                {showRomaji && (
+                                  <p className="text-[10px] font-semibold text-violet-600">
+                                    {ch.descriptionRomaji}
+                                  </p>
+                                )}
+                                {showMn && (
+                                  <p className="text-[10px] font-medium text-sky-700">
+                                    {ch.descriptionMn}
+                                  </p>
+                                )}
+                              </div>
                             )}
                           </button>
                         );
@@ -755,14 +816,19 @@ export default function ChapterWorkspace({
                       : "bg-rose-50 border-rose-300 text-rose-900"
                   }`}
                 >
-                  <div>
+                  <div className="space-y-0.5">
                     <p className="font-black text-base">
                       {feedback.kind === "correct" ? "🎉 " : "💡 "}
                       {feedback.ja}
                     </p>
+                    {showRomaji && feedback.romaji && (
+                      <p className="text-xs font-semibold text-violet-700">
+                        🔤 {feedback.romaji}
+                      </p>
+                    )}
                     {showMn && (
-                      <p className="text-xs sm:text-sm font-semibold opacity-85 mt-0.5">
-                        {feedback.mn}
+                      <p className="text-xs sm:text-sm font-semibold opacity-85">
+                        🇲🇳 {feedback.mn}
                       </p>
                     )}
                   </div>
@@ -793,6 +859,11 @@ export default function ChapterWorkspace({
                       🔊
                     </button>
                   </div>
+                  {showRomaji && (
+                    <p className="text-xs font-semibold text-violet-600">
+                      🔤 {currentProblem.hintRomaji}
+                    </p>
+                  )}
                   {showMn && (
                     <p className="text-xs font-medium text-sky-800">
                       🇲🇳 {currentProblem.hintMn}
@@ -976,6 +1047,11 @@ export default function ChapterWorkspace({
                               </span>
                               <RubyText parts={p.instructionParts} />
                             </div>
+                            {showRomaji && (
+                              <p className="text-[11px] font-semibold text-violet-500">
+                                {p.instructionRomaji}
+                              </p>
+                            )}
 
                             {/* Main sentence */}
                             <div className="text-lg sm:text-xl font-extrabold text-slate-900">
@@ -988,6 +1064,11 @@ export default function ChapterWorkspace({
                               />
                             </div>
 
+                            {showRomaji && (
+                              <p className="text-xs font-semibold text-violet-600">
+                                🔤 {p.questionRomaji}
+                              </p>
+                            )}
                             {showMn && (
                               <p className="text-xs font-semibold text-sky-700">
                                 🇲🇳 {p.questionMn}

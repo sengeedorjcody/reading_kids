@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useSpeech } from "@/hooks/useSpeech";
 import {
   getChapterTotalProblems,
@@ -13,6 +13,8 @@ export default function ChapterListClient() {
   const { speak } = useSpeech();
   const { solvedIds } = useSansuProgress();
   const solvedSet = useMemo(() => new Set(solvedIds), [solvedIds]);
+  const [showRomaji, setShowRomaji] = useState(true);
+  const [showMn, setShowMn] = useState(true);
 
   return (
     <div
@@ -37,12 +39,36 @@ export default function ChapterListClient() {
               Бүлэг тус бүрээс сонгож бодлогоо бодон, өгүүлбэрээ уншиж сонсоорой.
             </p>
           </div>
-          <Link
-            href="/"
-            className="shrink-0 px-3.5 py-2 rounded-2xl bg-white/90 hover:bg-white text-slate-700 font-bold text-sm shadow-sm border border-emerald-100 transition active:scale-95"
-          >
-            🏠 Нүүр
-          </Link>
+          <div className="flex items-center gap-1.5 flex-wrap justify-end">
+            <button
+              type="button"
+              onClick={() => setShowRomaji((v) => !v)}
+              className={`px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition active:scale-95 ${
+                showRomaji
+                  ? "bg-violet-500 text-white border-violet-500 shadow-sm"
+                  : "bg-white text-slate-600 border-slate-200"
+              }`}
+            >
+              🔤 Romaji
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowMn((v) => !v)}
+              className={`px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition active:scale-95 ${
+                showMn
+                  ? "bg-sky-500 text-white border-sky-500 shadow-sm"
+                  : "bg-white text-slate-600 border-slate-200"
+              }`}
+            >
+              🇲🇳 Монгол
+            </button>
+            <Link
+              href="/"
+              className="shrink-0 px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white text-slate-700 font-bold text-xs shadow-sm border border-emerald-100 transition active:scale-95"
+            >
+              🏠 Нүүр
+            </Link>
+          </div>
         </div>
 
         {/* Chapters List */}
@@ -91,9 +117,16 @@ export default function ChapterListClient() {
                             </span>
                           )}
                         </div>
-                        <p className="text-sm font-bold text-emerald-700">
-                          {chapter.titleMn}
-                        </p>
+                        {showRomaji && (
+                          <p className="text-xs font-semibold text-violet-600">
+                            {chapter.titleRomaji}
+                          </p>
+                        )}
+                        {showMn && (
+                          <p className="text-sm font-bold text-emerald-700">
+                            {chapter.titleMn}
+                          </p>
+                        )}
                         <p className="text-xs font-semibold text-slate-400 mt-0.5">
                           {chapter.pages} • {chapter.worksheets.length} хуудас •{" "}
                           {total} бодлого
@@ -117,16 +150,25 @@ export default function ChapterListClient() {
                   </div>
 
                   {/* Goal box */}
-                  <div className="rounded-2xl bg-amber-50/70 border border-amber-100 px-3.5 py-2 text-xs sm:text-sm">
-                    <span className="inline-block mr-2 px-2 py-0.5 rounded-full bg-amber-400 text-white text-[10px] font-black align-middle">
-                      めあて
-                    </span>
-                    <span className="font-bold text-slate-800">
-                      {chapter.goalJa}
-                    </span>
-                    <span className="block text-xs text-amber-800/90 mt-0.5">
-                      {chapter.goalMn}
-                    </span>
+                  <div className="rounded-2xl bg-amber-50/70 border border-amber-100 px-3.5 py-2 text-xs sm:text-sm space-y-0.5">
+                    <div>
+                      <span className="inline-block mr-2 px-2 py-0.5 rounded-full bg-amber-400 text-white text-[10px] font-black align-middle">
+                        めあて
+                      </span>
+                      <span className="font-bold text-slate-800">
+                        {chapter.goalJa}
+                      </span>
+                    </div>
+                    {showRomaji && (
+                      <p className="text-xs font-semibold text-violet-600">
+                        {chapter.goalRomaji}
+                      </p>
+                    )}
+                    {showMn && (
+                      <p className="text-xs text-amber-800/90">
+                        🇲🇳 {chapter.goalMn}
+                      </p>
+                    )}
                   </div>
 
                   {/* Worksheet pills inside chapter */}
