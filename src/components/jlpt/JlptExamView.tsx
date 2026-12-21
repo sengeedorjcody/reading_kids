@@ -81,6 +81,15 @@ function StemText({ html }: { html: string }) {
   );
 }
 
+interface JlptHelpData {
+  stem?: { mn?: string; en?: string; romaji?: string };
+  passage?: { mn?: string; en?: string; romaji?: string };
+  choices?: { mn?: string[]; en?: string[]; romaji?: string[] };
+  explanationMn?: string;
+}
+
+const HELP_PREFS_KEY = "jlptHelpPrefs.v1";
+
 export default function JlptExamView({
   title,
   examStyle,
@@ -97,6 +106,16 @@ export default function JlptExamView({
   const [confirmSubmit, setConfirmSubmit] = useState(false);
   const [elapsed, setElapsed] = useState(0);
 
+  // Help / translation toggles (MN, EN, Romaji, Hint)
+  const [showMn, setShowMn] = useState(false);
+  const [showEn, setShowEn] = useState(false);
+  const [showRomaji, setShowRomaji] = useState(false);
+  const [showHint, setShowHint] = useState(false);
+  const [prefsLoaded, setPrefsLoaded] = useState(false);
+  const [helpLoading, setHelpLoading] = useState(false);
+  const [helpData, setHelpData] = useState<JlptHelpData | null>(null);
+  const helpCacheRef = useRef<Map<string, JlptHelpData>>(new Map());
+
   const startedAt = useRef(Date.now());
   const finishedRef = useRef(false);
   const answersRef = useRef(answers);
@@ -111,6 +130,105 @@ export default function JlptExamView({
   const isPracticeRevealed = examStyle === "practice" && isAnswered;
 
   useBackGuard(true, () => setQuitOpen(true));
+
+  // Load saved MN / EN / Romaji preferences
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(HELP_PREFS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as { mn?: boolean; en?: boolean; romaji?: boolean };
+        if (typeof parsed.mn === "boolean") setShowMn(parsed.mn);
+        if (typeof parsed.en === "boolean") setShowEn(parsed.en);
+        if (typeof parsed.romaji === "boolean") setShowRomaji(parsed.romaji);
+      }
+    } catch {
+      /* ignore */
+    }
+    setPrefsLoaded(true);
+  }, []);
+
+  useEffect(() => {
+    if (!prefsLoaded) return;
+    try {
+      localStorage.setItem(
+        HELP_PREFS_KEY,
+        JSON.stringify({ mn: showMn, en: showEn, romaji: showRomaji })
+      );
+    } catch {
+      /* ignore */
+    }
+  }, [prefsLoaded, showMn, showEn, showRomaji]);
+
+  // Reset per-question hint when switching questions
+  useEffect(() => {
+    setShowHint(false);
+  }, [idx]);
+
+  // Fetch MN / EN / Romaji help on demand and cache per question
+  useEffect(() => {
+    const needAny = showMn || showEn || showRomaji;
+    if (!needAny) {
+      setHelpData(helpCacheRef.current.get(q.id) ?? null);
+      setHelpLoading(false);
+      return;
+    }
+
+    const cached = helpCacheRef.current.get(q.id);
+    const hasMn = !showMn || cached?.stem?.mn !== undefined;
+    const hasEn = !showEn || cached?.stem?.en !== undefined;
+    const hasRomaji = !showRomaji || cached?.stem?.romaji !== undefined;
+
+    if (cached && hasMn && hasEn && hasRomaji) {
+      setHelpData(cached);
+      setHelpLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    setHelpLoading(true);
+    fetch("/api/jlpt-help", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        stem: stripHtml(q.stemHtml),
+        passage: q.passageText,
+        choices: q.choices,
+        explanation: q.explanation,
+        needMn: showMn && !hasMn,
+        needEn: showEn && !hasEn,
+        needRomaji: showRomaji && !hasRomaji,
+      }),
+    })
+      .then((res) => (res.ok ? (res.json() as Promise<JlptHelpData>) : null))
+      .then((incoming) => {
+        if (cancelled || !incoming) return;
+        const prev = helpCacheRef.current.get(q.id) ?? {};
+        const merged: JlptHelpData = {
+          stem: { ...prev.stem, ...incoming.stem },
+          passage:
+            prev.passage || incoming.passage
+              ? { ...prev.passage, ...incoming.passage }
+              : undefined,
+          choices:
+            prev.choices || incoming.choices
+              ? { ...prev.choices, ...incoming.choices }
+              : undefined,
+          explanationMn: incoming.explanationMn ?? prev.explanationMn,
+        };
+        helpCacheRef.current.set(q.id, merged);
+        setHelpData(merged);
+      })
+      .catch(() => {
+        /* ignore translation errors */
+      })
+      .finally(() => {
+        if (!cancelled) setHelpLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [q.id, q.stemHtml, q.passageText, q.choices, q.explanation, showMn, showEn, showRomaji]);
 
   const submitNow = useCallback(() => {
     if (finishedRef.current) return;
@@ -306,6 +424,89 @@ export default function JlptExamView({
           </button>
         </div>
 
+        {/* Study Help Bar: Тусламж / MN / EN / Romaji */}
+        <div className="flex items-center gap-1.5 flex-wrap">
+          <button
+            type="button"
+            onClick={() => setShowMn((v) => !v)}
+            className={`rounded-xl px-2.5 py-1.5 text-xs font-bold border transition ${
+              showMn
+                ? "bg-amber-500/25 border-amber-400/60 text-amber-200"
+                : "bg-white/5 border-white/10 text-slate-300 hover:bg-white/10"
+            }`}
+          >
+            🇲🇳 Монгол
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowEn((v) => !v)}
+            className={`rounded-xl px-2.5 py-1.5 text-xs font-bold border transition ${
+              showEn
+                ? "bg-sky-500/25 border-sky-400/60 text-sky-200"
+                : "bg-white/5 border-white/10 text-slate-300 hover:bg-white/10"
+            }`}
+          >
+            🇬🇧 English
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowRomaji((v) => !v)}
+            className={`rounded-xl px-2.5 py-1.5 text-xs font-bold border transition ${
+              showRomaji
+                ? "bg-violet-500/25 border-violet-400/60 text-violet-200"
+                : "bg-white/5 border-white/10 text-slate-300 hover:bg-white/10"
+            }`}
+          >
+            Aa Romaji
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowHint((v) => !v)}
+            className={`rounded-xl px-2.5 py-1.5 text-xs font-bold border transition ${
+              showHint
+                ? "bg-emerald-500/25 border-emerald-400/60 text-emerald-200"
+                : "bg-white/5 border-white/10 text-slate-300 hover:bg-white/10"
+            }`}
+          >
+            💡 Тусламж
+          </button>
+          {helpLoading && (
+            <span className="text-[11px] text-slate-400 animate-pulse ml-1">
+              Орчуулж байна...
+            </span>
+          )}
+        </div>
+
+        {/* Toggleable Hint / Explanation Card */}
+        {showHint && (
+          <div className="rounded-2xl border border-emerald-400/35 bg-emerald-950/35 p-4 text-xs sm:text-sm space-y-1.5">
+            <div className="font-bold text-emerald-300 flex items-center justify-between">
+              <span>💡 Тусламж / Тайлбар</span>
+              <button
+                type="button"
+                onClick={() => setShowHint(false)}
+                className="text-slate-400 hover:text-white text-xs"
+              >
+                ✕
+              </button>
+            </div>
+            {q.explanation ? (
+              <>
+                <div className="text-slate-100 leading-relaxed">{q.explanation}</div>
+                {showMn && helpData?.explanationMn && (
+                  <div className="text-amber-200/90 leading-relaxed pt-1 border-t border-white/10">
+                    🇲🇳 {helpData.explanationMn}
+                  </div>
+                )}
+              </>
+            ) : (
+              <div className="text-slate-300">
+                Энэ асуултад нэмэлт тайлбар байхгүй байна. Дээрх 🇲🇳 Монгол / 🇬🇧 English / Aa Romaji товчоор орчуулга болон дуудлагыг харна уу.
+              </div>
+            )}
+          </div>
+        )}
+
         {/* Reading Passage (Dokkai) */}
         {q.passageText && (
           <div className="rounded-2xl border border-emerald-400/25 bg-slate-900/60 p-4 sm:p-5 space-y-2">
@@ -324,6 +525,19 @@ export default function JlptExamView({
             <div className="text-base sm:text-[17px] leading-[1.95] text-slate-100 whitespace-pre-line font-jp">
               {q.passageText}
             </div>
+            {(showRomaji || showMn || showEn) && helpData?.passage && (
+              <div className="pt-2.5 mt-2 border-t border-white/10 space-y-1.5 text-xs sm:text-sm leading-relaxed">
+                {showRomaji && helpData.passage.romaji && (
+                  <div className="text-violet-200/90 italic">{helpData.passage.romaji}</div>
+                )}
+                {showMn && helpData.passage.mn && (
+                  <div className="text-amber-200/95">🇲🇳 {helpData.passage.mn}</div>
+                )}
+                {showEn && helpData.passage.en && (
+                  <div className="text-sky-200/90">🇬🇧 {helpData.passage.en}</div>
+                )}
+              </div>
+            )}
           </div>
         )}
 
@@ -333,12 +547,12 @@ export default function JlptExamView({
             audioUrl={q.audioUrl}
             scriptJa={q.scriptJa}
             titleJa={q.titleJa}
-            allowTranscript={examStyle === "practice" || isAnswered}
+            allowTranscript={examStyle === "practice" || isAnswered || showHint}
           />
         )}
 
         {/* Question Stem */}
-        <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-5 backdrop-blur-sm">
+        <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-5 backdrop-blur-sm space-y-2.5">
           <div className="flex items-start justify-between gap-3">
             <div className="text-lg sm:text-xl font-medium leading-relaxed text-white font-jp">
               <span className="mr-2 inline-block rounded-lg bg-white/10 px-2 py-0.5 text-sm font-bold text-slate-300 align-middle">
@@ -358,6 +572,20 @@ export default function JlptExamView({
               </button>
             )}
           </div>
+
+          {(showRomaji || showMn || showEn) && helpData?.stem && (
+            <div className="pt-2 border-t border-white/10 space-y-1 text-xs sm:text-sm leading-snug">
+              {showRomaji && helpData.stem.romaji && (
+                <div className="text-violet-200/90 italic">{helpData.stem.romaji}</div>
+              )}
+              {showMn && helpData.stem.mn && (
+                <div className="text-amber-200/95">🇲🇳 {helpData.stem.mn}</div>
+              )}
+              {showEn && helpData.stem.en && (
+                <div className="text-sky-200/90">🇬🇧 {helpData.stem.en}</div>
+              )}
+            </div>
+          )}
         </div>
 
         {/* 4 Choices */}
@@ -365,6 +593,9 @@ export default function JlptExamView({
           {q.choices.map((choice, cIdx) => {
             const isSelected = selected === cIdx;
             const isCorrect = cIdx === q.correctIndex;
+            const cRomaji = showRomaji ? helpData?.choices?.romaji?.[cIdx] : undefined;
+            const cMn = showMn ? helpData?.choices?.mn?.[cIdx] : undefined;
+            const cEn = showEn ? helpData?.choices?.en?.[cIdx] : undefined;
 
             let cardCls =
               "border-white/15 bg-white/[0.05] hover:bg-white/[0.11] text-slate-100";
@@ -403,9 +634,18 @@ export default function JlptExamView({
                     ? "✕"
                     : CHOICE_NUMS[cIdx] ?? cIdx + 1}
                 </span>
-                <span className="text-base sm:text-lg font-medium font-jp leading-snug">
-                  {choice}
-                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="text-base sm:text-lg font-medium font-jp leading-snug">
+                    {choice}
+                  </div>
+                  {(cRomaji || cMn || cEn) && (
+                    <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-xs">
+                      {cRomaji && <span className="text-violet-200/85 italic">{cRomaji}</span>}
+                      {cMn && <span className="text-amber-200/90">🇲🇳 {cMn}</span>}
+                      {cEn && <span className="text-sky-200/85">🇬🇧 {cEn}</span>}
+                    </div>
+                  )}
+                </div>
               </button>
             );
           })}
