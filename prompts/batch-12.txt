@@ -46,183 +46,183 @@ failed or not done: <card ids separated by commas, or none>
 If you stopped early, write BATCH 12 STOPPED instead of DONE and give the reason on one more line.
 
 DOWNLOAD ORDER (20 files)
-1. card 01 -> dict-6aaa0a8b652527b6e03497d8 (日焼け — suntan; sunburn)
-2. card 02 -> dict-6aaa0a8b652527b6e03497d5 (どうして — why)
-3. card 03 -> dict-6aaa0a8a652527b6e03497d1 (学生 — student)
-4. card 04 -> dict-6aaa0a8a652527b6e03497ce (大学生 — university student)
-5. card 05 -> dict-6aaa0a8a652527b6e03497cb (中学生 — junior high student)
-6. card 06 -> dict-6aaa0a8a652527b6e03497c8 (高校生 — high school student)
-7. card 07 -> dict-6aaa0a89652527b6e03497c5 (女の人 — woman)
-8. card 08 -> dict-6aaa0a89652527b6e03497c2 (男の人 — man)
-9. card 09 -> dict-6aaa0a88652527b6e03497be (子供 — child)
-10. card 10 -> dict-6aaa0a88652527b6e03497ba (地元 — hometown; local)
-11. card 11 -> dict-6aaa0a88652527b6e03497b6 (少なくても — at least)
-12. card 12 -> dict-6aaa0a87652527b6e03497b3 (文化 — culture)
-13. card 13 -> dict-6aaa0a87652527b6e03497af (近く — nearby; vicinity)
-14. card 14 -> dict-6aaa0a87652527b6e03497ac (京都 — Kyoto)
-15. card 15 -> dict-6aaa0a86652527b6e03497a9 (大阪 — Osaka)
-16. card 16 -> dict-6aaa0a86652527b6e03497a6 (東京 — Tokyo)
-17. card 17 -> dict-6aaa0a86652527b6e03497a3 (ほとんど — almost; most)
-18. card 18 -> dict-6aaa0a85652527b6e03497a0 (観光客 — tourist)
-19. card 19 -> dict-6aaa0a85652527b6e034979d (外国人 — foreigner)
-20. card 20 -> dict-6aaa0a85652527b6e034979a (のんびり — relaxed; at leisure)
+1. card 01 -> dict-6aace756284ac1cbb8050e28 (あちら — that one over there (polite))
+2. card 02 -> dict-6aace756284ac1cbb8050e25 (そちら — that one / that way (polite))
+3. card 03 -> dict-6aace755284ac1cbb8050e22 (こちら — this one / this way (polite))
+4. card 04 -> dict-6aace755284ac1cbb8050e1f (あれ — that (over there))
+5. card 05 -> dict-6aace755284ac1cbb8050e1c (それ — that (near you))
+6. card 06 -> dict-6aace754284ac1cbb8050e18 (ください — please give me)
+7. card 07 -> dict-6aace754284ac1cbb8050e14 (ありがとうございました — thank you (for what was done))
+8. card 08 -> dict-6aace753284ac1cbb8050e10 (お釣り — change (money returned))
+9. card 09 -> dict-6aace753284ac1cbb8050e0d (払う — to pay)
+10. card 10 -> dict-6aace753284ac1cbb8050e0a (現金 — cash)
+11. card 11 -> dict-6aace752284ac1cbb8050e06 (クレジット — credit (card))
+12. card 12 -> dict-6aace752284ac1cbb8050e03 (点 — counter (items); point)
+13. card 13 -> dict-6aace752284ac1cbb8050e00 (無料 — free (of charge))
+14. card 14 -> dict-6aace751284ac1cbb8050dfd (いくら — how much)
+15. card 15 -> dict-6aace751284ac1cbb8050dfa (お箸 — chopsticks)
+16. card 16 -> dict-6aace750284ac1cbb8050df5 (枚 — counter (flat objects))
+17. card 17 -> dict-6aace750284ac1cbb8050df2 (付ける — to attach; to add)
+18. card 18 -> dict-6aace750284ac1cbb8050def (袋 — bag)
+19. card 19 -> dict-6aace750284ac1cbb8050dec (温める — to heat up; to warm)
+20. card 20 -> dict-6aace74f284ac1cbb8050de9 (お預かりします — I'll take/hold (your money))
 
-=== CARD 1/20 · id 01 (6aaa0a8b652527b6e03497d8) ===
-DOWNLOAD NAME: dict-6aaa0a8b652527b6e03497d8
-WORD: 日焼け (ひやけ) — suntan; sunburn / нар түлэлт
+=== CARD 1/20 · id 01 (6aace756284ac1cbb8050e28) ===
+DOWNLOAD NAME: dict-6aace756284ac1cbb8050e28
+WORD: あちら — that one over there (polite) / тэр цаана (хүндэтгэл)
 REFERENCES: none
 PROMPT:
-A funny storybook scene showing "suntan / sunburn": a chubby clumsy brown bear cub wearing a tiny red scarf enthusiastically trying to suntan / sunburn in a comically exaggerated way, stumbling slightly with a silly surprised grin, while a tiny turtle wearing a leaf hat watches and giggles nearby in a bright sunny cartoon setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
+A playful cartoon pantomime showing "that one over there": a cheeky smiling Shiba Inu puppy with oversized expressive eyes dramatically demonstrating the idea of "that one over there" with goofy body language and comic motion swirls, while a tiny surprised sparrow points along in a colorful storybook meadow. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 2/20 · id 02 (6aaa0a8b652527b6e03497d5) ===
-DOWNLOAD NAME: dict-6aaa0a8b652527b6e03497d5
-WORD: どうして — why / яагаад
+=== CARD 2/20 · id 02 (6aace756284ac1cbb8050e25) ===
+DOWNLOAD NAME: dict-6aace756284ac1cbb8050e25
+WORD: そちら — that one / that way (polite) / тэр (хүндэтгэл)
 REFERENCES: none
 PROMPT:
-A funny storybook scene showing "why": a bouncy little green frog wearing a comically small yellow hat enthusiastically trying to why in a comically exaggerated way, stumbling slightly with a silly surprised grin, while a tiny turtle wearing a leaf hat watches and giggles nearby in a bright sunny cartoon setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
+A playful cartoon pantomime showing "that one / that way": a bouncy little green frog wearing a comically small yellow hat dramatically demonstrating the idea of "that one / that way" with goofy body language and comic motion swirls, while a cheerful smiling butterfly points along in a colorful storybook meadow. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 3/20 · id 03 (6aaa0a8a652527b6e03497d1) ===
-DOWNLOAD NAME: dict-6aaa0a8a652527b6e03497d1
-WORD: 学生 (がくせい) — student / оюутан; сурагч
+=== CARD 3/20 · id 03 (6aace755284ac1cbb8050e22) ===
+DOWNLOAD NAME: dict-6aace755284ac1cbb8050e22
+WORD: こちら — this one / this way (polite) / энэ (хүндэтгэл)
 REFERENCES: none
 PROMPT:
-A funny kid-friendly storybook scene clearly featuring "student" as the big star in the center: a plump little yellow duckling with ruffled head feathers interacting playfully with "student" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a giggling little ladybug reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
+A playful cartoon pantomime showing "this one / this way": a cheeky smiling Shiba Inu puppy with oversized expressive eyes dramatically demonstrating the idea of "this one / this way" with goofy body language and comic motion swirls, while a giggling little ladybug points along in a colorful storybook meadow. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 4/20 · id 04 (6aaa0a8a652527b6e03497ce) ===
-DOWNLOAD NAME: dict-6aaa0a8a652527b6e03497ce
-WORD: 大学生 (だいがくせい) — university student / их сургуулийн оюутан
+=== CARD 4/20 · id 04 (6aace755284ac1cbb8050e1f) ===
+DOWNLOAD NAME: dict-6aace755284ac1cbb8050e1f
+WORD: あれ — that (over there) / тэр (цаана)
 REFERENCES: none
 PROMPT:
-A funny kid-friendly storybook scene clearly featuring "university student" as the big star in the center: a bouncy little green frog wearing a comically small yellow hat interacting playfully with "university student" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a cheerful smiling butterfly reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
+A playful cartoon pantomime showing "that": a plump little yellow duckling with ruffled head feathers dramatically demonstrating the idea of "that" with goofy body language and comic motion swirls, while a cheerful smiling butterfly points along in a colorful storybook meadow. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 5/20 · id 05 (6aaa0a8a652527b6e03497cb) ===
-DOWNLOAD NAME: dict-6aaa0a8a652527b6e03497cb
-WORD: 中学生 (ちゅうがくせい) — junior high student / дунд сургуулийн сурагч
+=== CARD 5/20 · id 05 (6aace755284ac1cbb8050e1c) ===
+DOWNLOAD NAME: dict-6aace755284ac1cbb8050e1c
+WORD: それ — that (near you) / тэр (чиний дэргэд)
 REFERENCES: none
 PROMPT:
-A funny kid-friendly storybook scene clearly featuring "junior high student" as the big star in the center: a fluffy white bunny with floppy ears and goofy buck teeth interacting playfully with "junior high student" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a giggling little ladybug reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
+A playful cartoon pantomime showing "that": a bouncy little green frog wearing a comically small yellow hat dramatically demonstrating the idea of "that" with goofy body language and comic motion swirls, while a wide-eyed baby chick points along in a colorful storybook meadow. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 6/20 · id 06 (6aaa0a8a652527b6e03497c8) ===
-DOWNLOAD NAME: dict-6aaa0a8a652527b6e03497c8
-WORD: 高校生 (こうこうせい) — high school student / ахлах сургуулийн сурагч
+=== CARD 6/20 · id 06 (6aace754284ac1cbb8050e18) ===
+DOWNLOAD NAME: dict-6aace754284ac1cbb8050e18
+WORD: ください — please give me / өгнө үү
 REFERENCES: none
 PROMPT:
-A funny kid-friendly storybook scene clearly featuring "high school student" as the big star in the center: a cheerful baby panda with rosy cheeks and a silly grin interacting playfully with "high school student" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a cheerful smiling butterfly reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
+A heartwarming and funny picture-book moment representing "please give me": a round orange tabby kitten with tiny paws and big curious eyes and a tiny mouse holding a mini acorn acting out "please give me" together with oversized cheerful gestures, funny expressive faces, sparkles and motion lines in a sunny neighborhood park. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 7/20 · id 07 (6aaa0a89652527b6e03497c5) ===
-DOWNLOAD NAME: dict-6aaa0a89652527b6e03497c5
-WORD: 女の人 (おんなのひと) — woman / эмэгтэй хүн
+=== CARD 7/20 · id 07 (6aace754284ac1cbb8050e14) ===
+DOWNLOAD NAME: dict-6aace754284ac1cbb8050e14
+WORD: ありがとうございました — thank you (for what was done) / баярлалаа
 REFERENCES: none
 PROMPT:
-A funny kid-friendly storybook scene clearly featuring "woman" as the big star in the center: a chubby clumsy brown bear cub wearing a tiny red scarf interacting playfully with "woman" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a tiny turtle wearing a leaf hat reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
+A heartwarming and funny picture-book moment representing "thank you": a chubby clumsy brown bear cub wearing a tiny red scarf and a giggling little ladybug acting out "thank you" together with oversized cheerful gestures, funny expressive faces, sparkles and motion lines in a sunny neighborhood park. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 8/20 · id 08 (6aaa0a89652527b6e03497c2) ===
-DOWNLOAD NAME: dict-6aaa0a89652527b6e03497c2
-WORD: 男の人 (おとこのひと) — man / эрэгтэй хүн
+=== CARD 8/20 · id 08 (6aace753284ac1cbb8050e10) ===
+DOWNLOAD NAME: dict-6aace753284ac1cbb8050e10
+WORD: お釣り (おつり) — change (money returned) / хариулт мөнгө
 REFERENCES: none
 PROMPT:
-A funny kid-friendly storybook scene clearly featuring "man" as the big star in the center: a cheeky smiling Shiba Inu puppy with oversized expressive eyes interacting playfully with "man" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a cheerful smiling butterfly reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
+A funny kid-friendly storybook scene clearly featuring "change" as the big star in the center: a round orange tabby kitten with tiny paws and big curious eyes interacting playfully with "change" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a giggling little ladybug reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 9/20 · id 09 (6aaa0a88652527b6e03497be) ===
-DOWNLOAD NAME: dict-6aaa0a88652527b6e03497be
-WORD: 子供 (こども) — child / хүүхэд
+=== CARD 9/20 · id 09 (6aace753284ac1cbb8050e0d) ===
+DOWNLOAD NAME: dict-6aace753284ac1cbb8050e0d
+WORD: 払う (はらう) — to pay / төлөх
 REFERENCES: none
 PROMPT:
-A funny kid-friendly storybook scene clearly featuring "child" as the big star in the center: a fluffy white bunny with floppy ears and goofy buck teeth interacting playfully with "child" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a wide-eyed baby chick reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
+A funny storybook scene showing "to pay": a bouncy little green frog wearing a comically small yellow hat enthusiastically trying to pay in a comically exaggerated way, stumbling slightly with a silly surprised grin, while a tiny mouse holding a mini acorn watches and giggles nearby in a bright sunny cartoon setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 10/20 · id 10 (6aaa0a88652527b6e03497ba) ===
-DOWNLOAD NAME: dict-6aaa0a88652527b6e03497ba
-WORD: 地元 (じもと) — hometown; local / нутгийн; орон нутгийн
+=== CARD 10/20 · id 10 (6aace753284ac1cbb8050e0a) ===
+DOWNLOAD NAME: dict-6aace753284ac1cbb8050e0a
+WORD: 現金 (げんきん) — cash / бэлэн мөнгө
 REFERENCES: none
 PROMPT:
-A funny kid-friendly storybook scene clearly featuring "hometown / local" as the big star in the center: a chubby clumsy brown bear cub wearing a tiny red scarf interacting playfully with "hometown / local" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a wide-eyed baby chick reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
+A funny kid-friendly storybook scene clearly featuring "cash" as the big star in the center: a fluffy white bunny with floppy ears and goofy buck teeth interacting playfully with "cash" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a cheerful smiling butterfly reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 11/20 · id 11 (6aaa0a88652527b6e03497b6) ===
-DOWNLOAD NAME: dict-6aaa0a88652527b6e03497b6
-WORD: 少なくても (すくなくても) — at least / ядаж; наад зах нь
+=== CARD 11/20 · id 11 (6aace752284ac1cbb8050e06) ===
+DOWNLOAD NAME: dict-6aace752284ac1cbb8050e06
+WORD: クレジット — credit (card) / кредит (карт)
 REFERENCES: none
 PROMPT:
-A heartwarming and funny picture-book moment representing "at least": a round orange tabby kitten with tiny paws and big curious eyes and a giggling little ladybug acting out "at least" together with oversized cheerful gestures, funny expressive faces, sparkles and motion lines in a sunny neighborhood park. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
+A funny kid-friendly storybook scene clearly featuring "credit" as the big star in the center: a playful baby red fox with a huge fluffy tail interacting playfully with "credit" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a cheerful smiling butterfly reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 12/20 · id 12 (6aaa0a87652527b6e03497b3) ===
-DOWNLOAD NAME: dict-6aaa0a87652527b6e03497b3
-WORD: 文化 (ぶんか) — culture / соёл
+=== CARD 12/20 · id 12 (6aace752284ac1cbb8050e03) ===
+DOWNLOAD NAME: dict-6aace752284ac1cbb8050e03
+WORD: 点 (てん) — counter (items); point / (бараа) ширхэг; оноо
 REFERENCES: none
 PROMPT:
-A funny kid-friendly storybook scene clearly featuring "culture" as the big star in the center: a cheeky smiling Shiba Inu puppy with oversized expressive eyes interacting playfully with "culture" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a tiny surprised sparrow reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
+A whimsical counting illustration for "counter / point": a plump little yellow duckling with ruffled head feathers trying to balance and juggle cute smiling apples and stars representing "counter / point", with one wobbling on top of its head while a cheerful smiling butterfly cheers from the ground. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 13/20 · id 13 (6aaa0a87652527b6e03497af) ===
-DOWNLOAD NAME: dict-6aaa0a87652527b6e03497af
-WORD: 近く (ちかく) — nearby; vicinity / ойролцоо
+=== CARD 13/20 · id 13 (6aace752284ac1cbb8050e00) ===
+DOWNLOAD NAME: dict-6aace752284ac1cbb8050e00
+WORD: 無料 (むりょう) — free (of charge) / үнэгүй
 REFERENCES: none
 PROMPT:
-A funny kid-friendly storybook scene clearly featuring "nearby / vicinity" as the big star in the center: a chubby clumsy brown bear cub wearing a tiny red scarf interacting playfully with "nearby / vicinity" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a wide-eyed baby chick reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
+A funny kid-friendly storybook scene clearly featuring "free" as the big star in the center: a bouncy little green frog wearing a comically small yellow hat interacting playfully with "free" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a tiny turtle wearing a leaf hat reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 14/20 · id 14 (6aaa0a87652527b6e03497ac) ===
-DOWNLOAD NAME: dict-6aaa0a87652527b6e03497ac
-WORD: 京都 (きょうと) — Kyoto / Киото
+=== CARD 14/20 · id 14 (6aace751284ac1cbb8050dfd) ===
+DOWNLOAD NAME: dict-6aace751284ac1cbb8050dfd
+WORD: いくら — how much / хэд (үнэ)
 REFERENCES: none
 PROMPT:
-A funny kid-friendly storybook scene clearly featuring "Kyoto" as the big star in the center: a round orange tabby kitten with tiny paws and big curious eyes interacting playfully with "Kyoto" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a tiny mouse holding a mini acorn reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
+A heartwarming and funny picture-book moment representing "how much": a bouncy little green frog wearing a comically small yellow hat and a tiny surprised sparrow acting out "how much" together with oversized cheerful gestures, funny expressive faces, sparkles and motion lines in a sunny neighborhood park. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 15/20 · id 15 (6aaa0a86652527b6e03497a9) ===
-DOWNLOAD NAME: dict-6aaa0a86652527b6e03497a9
-WORD: 大阪 (おおさか) — Osaka / Осака
+=== CARD 15/20 · id 15 (6aace751284ac1cbb8050dfa) ===
+DOWNLOAD NAME: dict-6aace751284ac1cbb8050dfa
+WORD: お箸 (おはし) — chopsticks / савх
 REFERENCES: none
 PROMPT:
-A funny kid-friendly storybook scene clearly featuring "Osaka" as the big star in the center: a bouncy little green frog wearing a comically small yellow hat interacting playfully with "Osaka" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a tiny mouse holding a mini acorn reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
+A funny kid-friendly storybook scene clearly featuring "chopsticks" as the big star in the center: a round orange tabby kitten with tiny paws and big curious eyes interacting playfully with "chopsticks" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a tiny surprised sparrow reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 16/20 · id 16 (6aaa0a86652527b6e03497a6) ===
-DOWNLOAD NAME: dict-6aaa0a86652527b6e03497a6
-WORD: 東京 (とうきょう) — Tokyo / Токио
+=== CARD 16/20 · id 16 (6aace750284ac1cbb8050df5) ===
+DOWNLOAD NAME: dict-6aace750284ac1cbb8050df5
+WORD: 枚 (まい) — counter (flat objects) / хавтгай зүйлийн тоолол
 REFERENCES: none
 PROMPT:
-A funny kid-friendly storybook scene clearly featuring "Tokyo" as the big star in the center: a chubby clumsy brown bear cub wearing a tiny red scarf interacting playfully with "Tokyo" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a wide-eyed baby chick reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
+A whimsical counting illustration for "counter": a plump little yellow duckling with ruffled head feathers trying to balance and juggle cute smiling apples and stars representing "counter", with one wobbling on top of its head while a tiny surprised sparrow cheers from the ground. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 17/20 · id 17 (6aaa0a86652527b6e03497a3) ===
-DOWNLOAD NAME: dict-6aaa0a86652527b6e03497a3
-WORD: ほとんど — almost; most / бараг; ихэнх
+=== CARD 17/20 · id 17 (6aace750284ac1cbb8050df2) ===
+DOWNLOAD NAME: dict-6aace750284ac1cbb8050df2
+WORD: 付ける (つける) — to attach; to add / хавсаргах; нэмэх
 REFERENCES: none
 PROMPT:
-A funny storybook scene showing "almost / most": a playful baby red fox with a huge fluffy tail enthusiastically trying to almost / most in a comically exaggerated way, stumbling slightly with a silly surprised grin, while a cheerful smiling butterfly watches and giggles nearby in a bright sunny cartoon setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
+A funny storybook scene showing "to attach / to add": a cheerful baby panda with rosy cheeks and a silly grin enthusiastically trying to attach / to add in a comically exaggerated way, stumbling slightly with a silly surprised grin, while a giggling little ladybug watches and giggles nearby in a bright sunny cartoon setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 18/20 · id 18 (6aaa0a85652527b6e03497a0) ===
-DOWNLOAD NAME: dict-6aaa0a85652527b6e03497a0
-WORD: 観光客 (かんこうきゃく) — tourist / аялагч жуулчин
+=== CARD 18/20 · id 18 (6aace750284ac1cbb8050def) ===
+DOWNLOAD NAME: dict-6aace750284ac1cbb8050def
+WORD: 袋 (ふくろ) — bag / уут
 REFERENCES: none
 PROMPT:
-A funny kid-friendly storybook scene clearly featuring "tourist" as the big star in the center: a cheerful baby panda with rosy cheeks and a silly grin interacting playfully with "tourist" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a tiny surprised sparrow reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
+A funny kid-friendly storybook scene clearly featuring "bag" as the big star in the center: a chubby clumsy brown bear cub wearing a tiny red scarf interacting playfully with "bag" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a tiny turtle wearing a leaf hat reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 19/20 · id 19 (6aaa0a85652527b6e034979d) ===
-DOWNLOAD NAME: dict-6aaa0a85652527b6e034979d
-WORD: 外国人 (がいこくじん) — foreigner / гадаад хүн
+=== CARD 19/20 · id 19 (6aace750284ac1cbb8050dec) ===
+DOWNLOAD NAME: dict-6aace750284ac1cbb8050dec
+WORD: 温める (あたためる) — to heat up; to warm / халаах
 REFERENCES: none
 PROMPT:
-A funny kid-friendly storybook scene clearly featuring "foreigner" as the big star in the center: a cheeky smiling Shiba Inu puppy with oversized expressive eyes interacting playfully with "foreigner" in a slightly goofy, comical way (like peeking over it or balancing it awkwardly), with a cheerful smiling butterfly reacting happily beside them in a bright cheerful setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
+A funny storybook scene showing "to heat up / to warm": a cheeky smiling Shiba Inu puppy with oversized expressive eyes enthusiastically trying to heat up / to warm in a comically exaggerated way, stumbling slightly with a silly surprised grin, while a wide-eyed baby chick watches and giggles nearby in a bright sunny cartoon setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
 
-=== CARD 20/20 · id 20 (6aaa0a85652527b6e034979a) ===
-DOWNLOAD NAME: dict-6aaa0a85652527b6e034979a
-WORD: のんびり — relaxed; at leisure / тайван; амар
+=== CARD 20/20 · id 20 (6aace74f284ac1cbb8050de9) ===
+DOWNLOAD NAME: dict-6aace74f284ac1cbb8050de9
+WORD: お預かりします (おあずかりします) — I'll take/hold (your money) / (мөнгө) хүлээж авъя
 REFERENCES: none
 PROMPT:
-A funny storybook scene showing "relaxed / at leisure": a playful baby red fox with a huge fluffy tail enthusiastically trying to relaxed / at leisure in a comically exaggerated way, stumbling slightly with a silly surprised grin, while a tiny mouse holding a mini acorn watches and giggles nearby in a bright sunny cartoon setting. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
+A heartwarming and funny picture-book moment representing "I'll take/hold": a cheerful baby panda with rosy cheeks and a silly grin and a tiny mouse holding a mini acorn acting out "I'll take/hold" together with oversized cheerful gestures, funny expressive faces, sparkles and motion lines in a sunny neighborhood park. Colorful 2D children's picture-book cartoon illustration, expressive funny characters, vibrant warm colors, bold clean ink outlines, soft watercolor-gouache shading, whimsical storybook charm, 3:4 vertical portrait composition, high resolution.
 NEGATIVE: no text, no letters, no Japanese characters, no kanji, no hiragana, no katakana, no numbers, no captions, no speech bubbles with words, no watermark, no signature, no scary elements, no photorealism, no 3D CGI, no blurry details.
