@@ -10,7 +10,8 @@
     "seed:admin": "node --env-file=.env.local scripts/seed-admin.mjs",
     "seed:weekly-words": "node --env-file=.env scripts/seed-weekly-words.mjs",
     "gen:dict-prompts": "node --env-file=.env.local scripts/generate-dictionary-prompts.mjs",
-    "upload:dict-images": "node --env-file=.env.local scripts/upload-dictionary-images.mjs"
+    "upload:dict-images": "node --env-file=.env.local scripts/upload-dictionary-images.mjs",
+    "fetch:jlpt": "node scripts/fetch-jlpt-data.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.111.0",
