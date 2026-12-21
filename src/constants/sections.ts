@@ -17,6 +17,7 @@ export const SECTION_CATALOG: SectionMeta[] = [
   { href: "/jlpt",       icon: "🎓", label: "JLPT Mock",   keywords: ["jlpt", "n5", "n4", "mock", "шалгалт", "япон", "тест", "сонсгол", "listening", "kanji", "grammar", "dokkai", "choukai"], color: "#6366f1", bg: "from-indigo-500 to-sky-500" },
   { href: "/logo",       icon: "🏷️", label: "Logo",        keywords: ["logo", "лого", "kanji", "канжи", "хаяг", "тэмдэг", "sign"], color: "#f59e0b", bg: "from-amber-500 to-orange-600" },
   { href: "/driving-test", icon: "🚗", label: "Driving Test", color: "#0ea5e9", bg: "from-sky-500 to-blue-600" },
+  { href: "/driving-test-new", icon: "🚘", label: "Driving Exam", keywords: ["driving", "karimen", "honmen", "exam", "жолоо", "шалгалт", "тест", "仮免", "本免"], color: "#2563eb", bg: "from-blue-500 to-indigo-600" },
   { href: "/flashcards", icon: "🃏", label: "Flashcards",  color: "#ec4899", bg: "from-pink-400 to-rose-500" },
   { href: "/alphabet",   icon: "あ", label: "Alphabet",    color: "#f97316", bg: "from-orange-400 to-amber-500" },
   { href: "/kanji",      icon: "漢", label: "Kanji",       keywords: ["kanji", "ханз", "канжи", "漢字", "level"], color: "#ef4444", bg: "from-red-500 to-orange-500" },

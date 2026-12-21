@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+    <rect x="16" y="16" width="208" height="208" rx="16" fill="#5A636E"/>
+    <!-- Roadway on right, pedestrian strip on left separated by TWO solid white lines -->
+    <line x1="92" y1="24" x2="92" y2="216" stroke="#FFFFFF" stroke-width="10"/>
+    <line x1="116" y1="24" x2="116" y2="216" stroke="#FFFFFF" stroke-width="10"/>
+    <!-- Small pedestrian silhouette in left strip -->
+    <circle cx="54" cy="96" r="10" fill="#E2E8F0"/>
+    <path d="M54 108 L54 134 M54 114 L42 128 M54 114 L66 128 M54 134 L44 156 M54 134 L64 156" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round"/>
+  </svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+    <circle cx="120" cy="94" r="78" fill="#FFFFFF" stroke="#D91E18" stroke-width="16"/>
+    <!-- Left lane straight arrow (blue) -->
+    <path d="M98 138 L98 62 M84 78 L98 58 L112 78" fill="none" stroke="#005BAC" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Right overtaking curved arrow (blue) -->
+    <path d="M104 132 C142 126, 152 94, 134 68" fill="none" stroke="#005BAC" stroke-width="10" stroke-linecap="round"/>
+    <line x1="68" y1="42" x2="172" y2="146" stroke="#D91E18" stroke-width="14"/>
+    <!-- End auxiliary sign (left-pointing red arrow) -->
+    <rect x="40" y="186" width="160" height="44" rx="5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+    <path d="M174 208 L78 208 M96 195 L72 208 L96 221" fill="none" stroke="#D91E18" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>

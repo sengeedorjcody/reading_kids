@@ -52,6 +52,7 @@ for (const q of QUESTIONS) {
 const stage1ItemIds = new Set(ITEMS.filter((i) => i.stage === 1).map((i) => i.id));
 const STAGE1_POOL: DrivingQuestion[] = QUESTIONS.filter((q) => stage1ItemIds.has(q.item));
 const ALL_POOL: DrivingQuestion[] = QUESTIONS;
+const SIGN_POOL: DrivingQuestion[] = byItem.get(519) ?? [];
 
 // Primary source item IDs for the first exams (matching PDF/book mock exam order).
 const KARIMEN_PRIMARY_ITEMS: Record<number, number> = {
@@ -127,9 +128,11 @@ export function getExamDefinition(category: ExamCategory, no: number): ExamDefin
   if (category === "karimen") {
     const primaryId = KARIMEN_PRIMARY_ITEMS[no];
     const primary = primaryId ? byItem.get(primaryId) ?? [] : [];
+    // Include 4 official road-sign/marking questions (item 519) per Karimen exam, rotated deterministically
+    const signSlice = seededShuffle(SIGN_POOL, 5190 + no * 37).slice(0, 4);
     // Exam 9 prioritizes our newest Karimen set (516) first, then Stage 1 pool.
     const extraFirst = no === 9 ? byItem.get(516) ?? [] : [];
-    const regular = takeUnique([...primary, ...extraFirst], STAGE1_POOL, 50, 1000 + no * 131);
+    const regular = takeUnique([...primary, ...signSlice, ...extraFirst], STAGE1_POOL, 50, 1000 + no * 131);
     const def: ExamDefinition = {
       category: "karimen",
       no,
@@ -145,9 +148,11 @@ export function getExamDefinition(category: ExamCategory, no: number): ExamDefin
 
   const primaryId = HONMEN_PRIMARY_ITEMS[no];
   const primary = primaryId ? byItem.get(primaryId) ?? [] : [];
+  // Include 6 official road-sign/marking questions (item 519) per Honmen exam, rotated deterministically
+  const signSlice = seededShuffle(SIGN_POOL, 6190 + no * 53).slice(0, 6);
   // Exam 8 prioritizes our newest Honmen sets (517 + 518 = 80 qs) first, then full pool.
   const extraFirst = no === 8 ? [...(byItem.get(517) ?? []), ...(byItem.get(518) ?? [])] : [];
-  const regular = takeUnique([...primary, ...extraFirst], ALL_POOL, 90, 2000 + no * 193);
+  const regular = takeUnique([...primary, ...signSlice, ...extraFirst], ALL_POOL, 90, 2000 + no * 193);
   const hazards = pickHazards(no);
 
   const entries: ExamEntry[] = [

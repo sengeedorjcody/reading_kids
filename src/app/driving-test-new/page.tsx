@@ -81,7 +81,7 @@ export default function DrivingTestNewPage() {
   const [quitOpen, setQuitOpen] = useState(false);
   const [reviewFilter, setReviewFilter] = useState<"wrong" | "all">("wrong");
   const [bestScores, setBestScores] = useState<Record<string, BestRecord>>({});
-  const [showNumbers, setShowNumbers] = useState(true);
+  const [showNumbers, setShowNumbers] = useState(false);
 
   const {
     showJa,
@@ -163,7 +163,7 @@ export default function DrivingTestNewPage() {
     setRegAns({});
     setHazAns({});
     setRemaining(def.durationSec);
-    setShowNumbers(true);
+    setShowNumbers(false);
     setScreen("exam");
     window.scrollTo({ top: 0 });
   }
@@ -640,10 +640,10 @@ export default function DrivingTestNewPage() {
   const lowTime = remaining <= 5 * 60;
 
   return (
-    <div className="min-h-screen bg-[#FAF6E6] text-[#111827] pb-12">
-      <div className="max-w-4xl mx-auto px-3 sm:px-6 pt-4">
+    <div className="h-[100dvh] sm:h-auto sm:min-h-screen bg-[#FAF6E6] text-[#111827] flex flex-col overflow-hidden sm:overflow-visible sm:pb-12">
+      <div className="max-w-4xl w-full mx-auto px-3 sm:px-6 pt-2 sm:pt-4 pb-2 sm:pb-0 flex-1 min-h-0 flex flex-col">
         {/* Top utility bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div className="flex flex-wrap items-center justify-between gap-1.5 mb-2 sm:mb-3 shrink-0">
           <button
             type="button"
             onClick={() => setQuitOpen(true)}
@@ -654,13 +654,15 @@ export default function DrivingTestNewPage() {
           {langToolbar}
         </div>
 
-        {/* Title (like "Honmen exam no 1") */}
-        <h1 className="text-2xl sm:text-3xl font-black text-[#111827] mb-3">{exam.title}</h1>
+        {/* Title hidden on mobile during exam to fit full viewport height */}
+        <h1 className="hidden sm:block text-2xl sm:text-3xl font-black text-[#111827] mb-3 shrink-0">
+          {exam.title}
+        </h1>
 
         {/* Centered Timer + Score Button (exact layout from screenshot 1) */}
-        <div className="flex items-center justify-center gap-4 mb-4">
+        <div className="flex items-center justify-center gap-3 sm:gap-4 mb-2 sm:mb-4 shrink-0">
           <div
-            className={`px-4 py-2 rounded-lg font-mono font-bold text-base sm:text-lg text-white shadow-xs ${
+            className={`px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-lg font-mono font-bold text-sm sm:text-lg text-white shadow-xs ${
               lowTime ? "bg-rose-600 animate-pulse" : "bg-[#4B5968]"
             }`}
           >
@@ -669,29 +671,29 @@ export default function DrivingTestNewPage() {
           <button
             type="button"
             onClick={() => scoreExam(exam, regAns, hazAns)}
-            className="px-8 sm:px-10 py-2 rounded-lg bg-[#3374AC] hover:bg-[#2A6294] active:scale-[0.98] text-white font-bold text-base sm:text-lg shadow-xs transition-all"
+            className="px-7 sm:px-10 py-1.5 sm:py-2 rounded-lg bg-[#3374AC] hover:bg-[#2A6294] active:scale-[0.98] text-white font-bold text-sm sm:text-lg shadow-xs transition-all"
           >
             Score
           </button>
         </div>
 
-        {/* Numbered Question Circle Grid Box (1..50 or 1..95) */}
-        <div className="bg-white border border-slate-500 rounded-lg p-2.5 sm:p-3 mb-3">
-          <div className="flex items-center justify-between mb-1.5 sm:hidden">
-            <span className="font-mn text-xs font-bold text-slate-500">
+        {/* Numbered Question Circle Grid Box (auto-collapsed on mobile, expanded on desktop) */}
+        <div className="bg-white border border-slate-500 rounded-lg px-2.5 py-1.5 sm:p-3 mb-2 sm:mb-3 shrink-0">
+          <button
+            type="button"
+            onClick={() => setShowNumbers((v) => !v)}
+            className="w-full flex items-center justify-between sm:hidden"
+          >
+            <span className="font-mn text-xs font-bold text-slate-600">
               Хариулсан: {answeredCount} / {exam.entries.length}
             </span>
-            <button
-              type="button"
-              onClick={() => setShowNumbers((v) => !v)}
-              className="font-mn text-xs font-bold text-[#2B6CB0]"
-            >
+            <span className="font-mn text-xs font-bold text-[#2B6CB0]">
               {showNumbers ? "Нуух ▲" : "Дугаар харуулах ▼"}
-            </button>
-          </div>
+            </span>
+          </button>
           <div
             className={`${
-              showNumbers ? "flex" : "hidden sm:flex"
+              showNumbers ? "flex mt-2 max-h-28 overflow-y-auto" : "hidden sm:flex"
             } flex-wrap gap-1 sm:gap-1.5`}
           >
             {exam.entries.map((e, i) => {
@@ -704,6 +706,7 @@ export default function DrivingTestNewPage() {
                   onClick={() => {
                     stop();
                     setIdx(i);
+                    setShowNumbers(false);
                   }}
                   title={`Question ${e.num}`}
                   className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-bold flex items-center justify-center border transition-colors ${
@@ -722,32 +725,32 @@ export default function DrivingTestNewPage() {
         </div>
 
         {/* Main Question Box */}
-        <div className="bg-white border border-slate-500 rounded-lg p-4 sm:p-6 flex flex-col justify-between min-h-[380px] sm:min-h-[440px]">
-          <div>
+        <div className="bg-white border border-slate-500 rounded-lg p-3.5 sm:p-6 flex-1 min-h-0 flex flex-col justify-between sm:min-h-[440px]">
+          <div className="flex-1 min-h-0 overflow-y-auto pr-0.5">
             {/* Question Header + Audio */}
-            <div className="flex items-start justify-between gap-3 mb-3">
-              <div className="space-y-2 flex-1">
+            <div className="flex items-start justify-between gap-2 sm:gap-3 mb-2 sm:mb-3">
+              <div className="space-y-1.5 sm:space-y-2 flex-1">
                 {entry.kind === "regular" ? (
                   <>
                     {(showEn || !anyLang) && (
-                      <p className={`font-bold text-[#111827] leading-relaxed ${ts.ja}`}>
+                      <p className={`font-bold text-[#111827] leading-snug sm:leading-relaxed ${ts.ja}`}>
                         Question {entry.num}. {entry.question.en}
                       </p>
                     )}
                     {showMn && (
-                      <p className={`font-mn font-bold text-slate-800 leading-relaxed ${ts.sub}`}>
+                      <p className={`font-mn font-bold text-slate-800 leading-snug sm:leading-relaxed ${ts.sub}`}>
                         {!showEn && anyLang ? `Асуулт ${entry.num}. ` : ""}
                         {entry.question.mn}
                       </p>
                     )}
                     {showJa && (
-                      <p className={`font-bold text-slate-800 leading-relaxed ${ts.ja}`}>
+                      <p className={`font-bold text-slate-800 leading-snug sm:leading-relaxed ${ts.ja}`}>
                         {!showEn && !showMn ? `問${entry.num}. ` : ""}
                         {entry.question.ja}
                       </p>
                     )}
                     {showRomaji && entry.question.romaji && (
-                      <p className={`text-slate-500 leading-relaxed ${ts.explain}`}>
+                      <p className={`text-slate-500 leading-snug sm:leading-relaxed ${ts.explain}`}>
                         {entry.question.romaji}
                       </p>
                     )}
@@ -758,17 +761,17 @@ export default function DrivingTestNewPage() {
                       ⚠️ Danger Prediction · 2 points
                     </div>
                     {(showEn || !anyLang) && (
-                      <p className={`font-bold text-[#111827] leading-relaxed ${ts.ja}`}>
+                      <p className={`font-bold text-[#111827] leading-snug sm:leading-relaxed ${ts.ja}`}>
                         Question {entry.num}. {entry.hazard.en}
                       </p>
                     )}
                     {showMn && (
-                      <p className={`font-mn font-bold text-slate-800 leading-relaxed ${ts.sub}`}>
+                      <p className={`font-mn font-bold text-slate-800 leading-snug sm:leading-relaxed ${ts.sub}`}>
                         {entry.hazard.mn}
                       </p>
                     )}
                     {showJa && (
-                      <p className={`font-bold text-slate-800 leading-relaxed ${ts.ja}`}>
+                      <p className={`font-bold text-slate-800 leading-snug sm:leading-relaxed ${ts.ja}`}>
                         {entry.hazard.ja}
                       </p>
                     )}
@@ -782,7 +785,7 @@ export default function DrivingTestNewPage() {
                   speak(entry.kind === "regular" ? entry.question.ja : entry.hazard.ja, "ja-JP")
                 }
                 aria-label="Унших (Япон)"
-                className="shrink-0 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-base"
+                className="shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-sm sm:text-base"
               >
                 🔊
               </button>
@@ -790,46 +793,48 @@ export default function DrivingTestNewPage() {
 
             {/* Illustration */}
             {entry.kind === "regular" && entry.question.image && (
-              <div className="my-3 max-w-md mx-auto">
+              <div className={`my-2 sm:my-3 ${entry.question.image.endsWith(".svg") ? "max-w-[140px] sm:max-w-[180px]" : "max-w-md mx-auto"}`}>
                 <QuestionImage
                   src={entry.question.image}
-                  imgClassName="max-h-56 sm:max-h-64"
+                  className={entry.question.image.endsWith(".svg") ? "!bg-transparent !rounded-none !mb-0" : "!mb-0"}
+                  imgClassName="max-h-40 sm:max-h-64 object-contain"
                 />
               </div>
             )}
             {entry.kind === "hazard" && entry.image && (
-              <div className="my-3 max-w-md mx-auto">
+              <div className="my-2 sm:my-3 max-w-md mx-auto">
                 <QuestionImage
                   src={entry.image}
-                  imgClassName="max-h-56 sm:max-h-64"
+                  className="!mb-0"
+                  imgClassName="max-h-36 sm:max-h-60 object-contain"
                 />
               </div>
             )}
 
             {/* Hazard 3 sub-statements */}
             {entry.kind === "hazard" && (
-              <div className="space-y-3 mt-4">
+              <div className="space-y-2 sm:space-y-3 mt-2 sm:mt-4">
                 {entry.hazard.statements.map((st, sIdx) => {
                   const subIndex = sIdx as 0 | 1 | 2;
                   const chosen = hazAns[entry.num]?.[subIndex] ?? null;
                   return (
                     <div
                       key={sIdx}
-                      className="rounded-lg border border-slate-300 bg-slate-50 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      className="rounded-lg border border-slate-300 bg-slate-50 p-2.5 sm:p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3"
                     >
-                      <div className="space-y-1 flex-1">
+                      <div className="space-y-0.5 sm:space-y-1 flex-1">
                         {(showEn || !anyLang) && (
-                          <p className="font-semibold text-slate-900 text-sm">
+                          <p className="font-semibold text-slate-900 text-xs sm:text-sm">
                             ({sIdx + 1}) {st.en}
                           </p>
                         )}
                         {showMn && (
-                          <p className="font-mn text-slate-800 text-sm">
+                          <p className="font-mn text-slate-800 text-xs sm:text-sm">
                             {!showEn && anyLang ? `(${sIdx + 1}) ` : ""}
                             {st.mn}
                           </p>
                         )}
-                        {showJa && <p className="text-slate-700 text-sm">{st.ja}</p>}
+                        {showJa && <p className="text-slate-700 text-xs sm:text-sm">{st.ja}</p>}
                         {showRomaji && st.romaji && (
                           <p className="text-slate-500 text-xs">{st.romaji}</p>
                         )}
@@ -838,7 +843,7 @@ export default function DrivingTestNewPage() {
                         <button
                           type="button"
                           onClick={() => answerHazard(entry.num, subIndex, true)}
-                          className={`w-16 py-2 rounded-md border text-lg font-extrabold transition-colors ${
+                          className={`flex-1 sm:flex-none sm:w-16 py-1.5 sm:py-2 rounded-md border text-base sm:text-lg font-extrabold transition-colors ${
                             chosen === true
                               ? "bg-blue-100 border-blue-600 text-[#2563EB] ring-2 ring-blue-500"
                               : "bg-[#E5E7EB] hover:bg-[#D8DCE3] border-slate-500 text-[#2563EB]"
@@ -849,7 +854,7 @@ export default function DrivingTestNewPage() {
                         <button
                           type="button"
                           onClick={() => answerHazard(entry.num, subIndex, false)}
-                          className={`w-16 py-2 rounded-md border text-lg font-extrabold transition-colors ${
+                          className={`flex-1 sm:flex-none sm:w-16 py-1.5 sm:py-2 rounded-md border text-base sm:text-lg font-extrabold transition-colors ${
                             chosen === false
                               ? "bg-red-100 border-red-600 text-[#DC2626] ring-2 ring-red-500"
                               : "bg-[#E5E7EB] hover:bg-[#D8DCE3] border-slate-500 text-[#DC2626]"
@@ -867,11 +872,11 @@ export default function DrivingTestNewPage() {
 
           {/* Regular Question Big O / X Buttons (exact style from screenshot 1) */}
           {entry.kind === "regular" && (
-            <div className="grid grid-cols-2 gap-3 mt-6">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3 mt-2.5 sm:mt-6 shrink-0">
               <button
                 type="button"
                 onClick={() => answerRegular(entry.num, true)}
-                className={`py-3 sm:py-3.5 rounded-md border text-2xl sm:text-3xl font-bold transition-all active:scale-[0.99] ${
+                className={`py-2.5 sm:py-3.5 rounded-md border text-2xl sm:text-3xl font-bold transition-all active:scale-[0.99] ${
                   regAns[entry.num] === true
                     ? "bg-blue-100 border-blue-600 text-[#2563EB] ring-2 ring-blue-500"
                     : "bg-[#E5E7EB] hover:bg-[#D8DCE3] border-slate-500 text-[#2563EB]"
@@ -882,7 +887,7 @@ export default function DrivingTestNewPage() {
               <button
                 type="button"
                 onClick={() => answerRegular(entry.num, false)}
-                className={`py-3 sm:py-3.5 rounded-md border text-2xl sm:text-3xl font-bold transition-all active:scale-[0.99] ${
+                className={`py-2.5 sm:py-3.5 rounded-md border text-2xl sm:text-3xl font-bold transition-all active:scale-[0.99] ${
                   regAns[entry.num] === false
                     ? "bg-red-100 border-red-600 text-[#DC2626] ring-2 ring-red-500"
                     : "bg-[#E5E7EB] hover:bg-[#D8DCE3] border-slate-500 text-[#DC2626]"
@@ -895,23 +900,23 @@ export default function DrivingTestNewPage() {
         </div>
 
         {/* Prev / Next Navigation Footer */}
-        <div className="flex items-center justify-between gap-3 mt-3">
+        <div className="flex items-center justify-between gap-2 mt-2 sm:mt-3 shrink-0">
           <button
             type="button"
             onClick={goPrev}
             disabled={idx === 0}
-            className="font-mn px-4 py-2 rounded-lg bg-white border border-slate-400 text-slate-800 font-bold text-sm hover:bg-slate-100 disabled:opacity-40"
+            className="font-mn whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-lg bg-white border border-slate-400 text-slate-800 font-bold text-xs sm:text-sm hover:bg-slate-100 disabled:opacity-40"
           >
             ← Өмнөх
           </button>
-          <span className="font-mn text-xs font-bold text-slate-600">
-            {idx + 1} / {exam.entries.length} · Хариулсан: {answeredCount}
+          <span className="font-mn text-xs font-bold text-slate-600 whitespace-nowrap">
+            {idx + 1} / {exam.entries.length}
           </span>
           <button
             type="button"
             onClick={goNext}
             disabled={idx === exam.entries.length - 1}
-            className="font-mn px-4 py-2 rounded-lg bg-white border border-slate-400 text-slate-800 font-bold text-sm hover:bg-slate-100 disabled:opacity-40"
+            className="font-mn whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-lg bg-white border border-slate-400 text-slate-800 font-bold text-xs sm:text-sm hover:bg-slate-100 disabled:opacity-40"
           >
             Дараагийн →
           </button>

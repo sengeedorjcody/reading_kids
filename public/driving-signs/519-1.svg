@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+    <path d="M120 18 L214 148 L214 216 Q214 224 206 224 L34 224 Q26 224 26 216 L26 148 Z" fill="#005BAC" stroke="#FFFFFF" stroke-width="6"/>
+    <path d="M120 24 L208 148 L208 214 Q208 218 204 218 L36 218 Q32 218 32 214 L32 148 Z" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+    <!-- Pedestrian -->
+    <circle cx="120" cy="68" r="11" fill="#FFFFFF"/>
+    <path d="M112 84 L128 84 L134 114 L124 114 L121 98 L116 114 L106 114 Z" fill="#FFFFFF"/>
+    <path d="M112 86 L98 104 M128 86 L142 102" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+    <path d="M115 112 L106 142 M125 112 L135 142" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+    <!-- Bicycle -->
+    <circle cx="88" cy="182" r="20" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+    <circle cx="156" cy="182" r="20" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+    <path d="M88 182 L114 156 L144 156 L156 182 M114 156 L122 182 L88 182 M144 156 L138 144 L152 144 M106 148 L120 148" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Crosswalk bars -->
+    <rect x="44" y="206" width="152" height="7" fill="#FFFFFF"/>
+  </svg>

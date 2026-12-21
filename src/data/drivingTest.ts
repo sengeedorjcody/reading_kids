@@ -89,6 +89,7 @@ export const ITEMS: DrivingItem[] = [
   { id: 516, stage: 1, num: 0, ja: "追加テスト：仮免厳選 6", mn: "Нэмэлт тест: түр үнэмлэхийн шинэ асуултууд", en: "Extra: new Karimen questions" },
   { id: 517, stage: 2, num: 0, ja: "追加テスト：本免厳選 5", mn: "Нэмэлт тест: үндсэн үнэмлэхийн шинэ асуултууд 1", en: "Extra: new Honmen questions 1" },
   { id: 518, stage: 2, num: 0, ja: "追加テスト：本免厳選 6", mn: "Нэмэлт тест: үндсэн үнэмлэхийн шинэ асуултууд 2", en: "Extra: new Honmen questions 2" },
+  { id: 519, stage: 1, num: 0, ja: "追加テスト：標識・標示問題", mn: "Нэмэлт тест: замын тэмдэг, тэмдэглэгээ", en: "Extra: road signs & markings" },
 ];
 
 // Illustrations live in S3 under `driving-test/<item>-<no>.jpeg`. Set
@@ -154,6 +155,7 @@ const IMAGE_NOS: Record<number, number[]> = {
   518: Array.from({ length: 40 }, (_, i) => i + 1),
 };
 function imageUrl(item: number, no: number): string | undefined {
+  if (item === 519 && no >= 1 && no <= 24) return `/driving-signs/519-${no}.svg`;
   if (!IMAGE_BASE || !IMAGE_NOS[item]?.includes(no)) return undefined;
   return `${IMAGE_BASE}/${item}-${no}.jpeg`;
 }
@@ -412,6 +414,7 @@ import * as item515 from "./driving/item515";
 import * as item516 from "./driving/item516";
 import * as item517 from "./driving/item517";
 import * as item518 from "./driving/item518";
+import * as item519 from "./driving/item519";
 
 export function itemLabel(id: number): string {
   const it = ITEMS.find((x) => x.id === id);
@@ -475,4 +478,5 @@ export const QUESTIONS: DrivingQuestion[] = [
   ...build(516, item516.ROWS, item516.NOTES, item516.EN, item516.NOTES_EN, item516.FIGURE_NOS),
   ...build(517, item517.ROWS, item517.NOTES, item517.EN, item517.NOTES_EN, item517.FIGURE_NOS),
   ...build(518, item518.ROWS, item518.NOTES, item518.EN, item518.NOTES_EN, item518.FIGURE_NOS),
+  ...build(519, item519.ROWS, item519.NOTES, item519.EN, item519.NOTES_EN, item519.FIGURE_NOS),
 ];
