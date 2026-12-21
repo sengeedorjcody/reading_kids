@@ -41,24 +41,42 @@ function speechText(kunyomi: string): string {
 }
 
 // ── 1. CANDY CRUSH-STYLE WINDING LEVEL MAP ────────────────────────────────────
-// Compact coordinates in a 340 x 970 virtual canvas, Level 1 at bottom -> Level 13 at top
+// Dynamically generates a compact S-curve layout for any number of levels (Level 1 at bottom -> top)
 const MAP_W = 340;
-const MAP_H = 970;
-const NODE_POSITIONS: Array<{ x: number; y: number; color: string; ring: string }> = [
-  { x: 170, y: 910, color: "from-orange-400 to-rose-500", ring: "border-orange-200" },   // L1
-  { x: 255, y: 838, color: "from-amber-400 to-orange-500", ring: "border-amber-200" },   // L2
-  { x: 95,  y: 768, color: "from-emerald-400 to-teal-500", ring: "border-emerald-200" }, // L3
-  { x: 245, y: 698, color: "from-green-400 to-emerald-600", ring: "border-green-200" },  // L4
-  { x: 90,  y: 626, color: "from-sky-400 to-blue-500", ring: "border-sky-200" },         // L5
-  { x: 250, y: 554, color: "from-pink-400 to-rose-500", ring: "border-pink-200" },       // L6
-  { x: 95,  y: 482, color: "from-violet-400 to-purple-600", ring: "border-violet-200" }, // L7
-  { x: 245, y: 410, color: "from-indigo-400 to-blue-600", ring: "border-indigo-200" },   // L8
-  { x: 100, y: 338, color: "from-fuchsia-400 to-pink-600", ring: "border-fuchsia-200" }, // L9
-  { x: 245, y: 266, color: "from-red-500 to-amber-500", ring: "border-yellow-200" },     // L10
-  { x: 100, y: 196, color: "from-teal-400 to-cyan-500", ring: "border-teal-200" },       // L11
-  { x: 245, y: 126, color: "from-purple-500 to-indigo-600", ring: "border-purple-200" }, // L12
-  { x: 165, y: 56,  color: "from-amber-500 to-pink-500", ring: "border-amber-200" },     // L13
+const STEP_Y = 72;
+const TOP_PAD = 58;
+const BOTTOM_PAD = 62;
+
+const NODE_PALETTE = [
+  { color: "from-orange-400 to-rose-500", ring: "border-orange-200" },
+  { color: "from-amber-400 to-orange-500", ring: "border-amber-200" },
+  { color: "from-emerald-400 to-teal-500", ring: "border-emerald-200" },
+  { color: "from-green-400 to-emerald-600", ring: "border-green-200" },
+  { color: "from-sky-400 to-blue-500", ring: "border-sky-200" },
+  { color: "from-pink-400 to-rose-500", ring: "border-pink-200" },
+  { color: "from-violet-400 to-purple-600", ring: "border-violet-200" },
+  { color: "from-indigo-400 to-blue-600", ring: "border-indigo-200" },
+  { color: "from-fuchsia-400 to-pink-600", ring: "border-fuchsia-200" },
+  { color: "from-red-500 to-amber-500", ring: "border-yellow-200" },
+  { color: "from-teal-400 to-cyan-500", ring: "border-teal-200" },
+  { color: "from-purple-500 to-indigo-600", ring: "border-purple-200" },
 ];
+
+function computeMapLayout(count: number) {
+  const mapH = TOP_PAD + Math.max(0, count - 1) * STEP_Y + BOTTOM_PAD;
+  const positions = Array.from({ length: count }, (_, idx) => {
+    const y = mapH - BOTTOM_PAD - idx * STEP_Y;
+    let x: number;
+    if (idx === 0 || idx === count - 1) {
+      x = 170;
+    } else {
+      x = idx % 2 === 1 ? 250 : 92;
+    }
+    const pal = NODE_PALETTE[idx % NODE_PALETTE.length];
+    return { x, y, ...pal };
+  });
+  return { mapH, positions, pathD: buildSmoothPath(positions) };
+}
 
 function buildSmoothPath(pts: Array<{ x: number; y: number }>): string {
   if (pts.length === 0) return "";
@@ -71,8 +89,6 @@ function buildSmoothPath(pts: Array<{ x: number; y: number }>): string {
   }
   return d;
 }
-
-const WINDING_PATH_D = buildSmoothPath(NODE_POSITIONS);
 
 function Kanji1SagaMap({
   levels,
@@ -94,6 +110,7 @@ function Kanji1SagaMap({
   }, [progress.currentLevel]);
 
   const completedSet = new Set(progress.completedLevels);
+  const { mapH, positions, pathD } = computeMapLayout(levels.length);
 
   return (
     <div className="min-h-[100dvh] w-full bg-gradient-to-b from-sky-300 via-emerald-300 to-lime-400 relative overflow-x-hidden pb-12">
@@ -144,16 +161,16 @@ function Kanji1SagaMap({
         {/* SVG Path + Interactive Level Nodes */}
         <div
           className="relative w-full mx-auto"
-          style={{ aspectRatio: `${MAP_W} / ${MAP_H}` }}
+          style={{ aspectRatio: `${MAP_W} / ${mapH}` }}
         >
           <svg
-            viewBox={`0 0 ${MAP_W} ${MAP_H}`}
+            viewBox={`0 0 ${MAP_W} ${mapH}`}
             className="absolute inset-0 w-full h-full pointer-events-none"
             preserveAspectRatio="none"
           >
             {/* Outer path shadow */}
             <path
-              d={WINDING_PATH_D}
+              d={pathD}
               fill="none"
               stroke="rgba(15, 23, 42, 0.16)"
               strokeWidth="22"
@@ -162,7 +179,7 @@ function Kanji1SagaMap({
             />
             {/* Cream candy road base */}
             <path
-              d={WINDING_PATH_D}
+              d={pathD}
               fill="none"
               stroke="#fef9c3"
               strokeWidth="20"
@@ -170,7 +187,7 @@ function Kanji1SagaMap({
             />
             {/* Dashed white candy stripes */}
             <path
-              d={WINDING_PATH_D}
+              d={pathD}
               fill="none"
               stroke="#ffffff"
               strokeWidth="11"
@@ -180,7 +197,7 @@ function Kanji1SagaMap({
           </svg>
 
           {levels.map((lvl, idx) => {
-            const pos = NODE_POSITIONS[idx] || NODE_POSITIONS[0];
+            const pos = positions[idx] || positions[0];
             const isCurrent = progress.currentLevel === lvl.level;
             const isDone = completedSet.has(lvl.level);
 
@@ -192,7 +209,7 @@ function Kanji1SagaMap({
                 }`}
                 style={{
                   left: `${(pos.x / MAP_W) * 100}%`,
-                  top: `${(pos.y / MAP_H) * 100}%`,
+                  top: `${(pos.y / mapH) * 100}%`,
                 }}
               >
                 {/* Bouncing player marker on Current Level */}
@@ -330,7 +347,15 @@ function ReelsKanjiSlide({
               >
                 <div className="text-6xl mb-3 drop-shadow">{item.emoji}</div>
                 <div
-                  className="text-[110px] font-black leading-none drop-shadow-lg"
+                  className={`font-black leading-none drop-shadow-lg text-center ${
+                    item.kanji.length >= 4
+                      ? "text-5xl"
+                      : item.kanji.length === 3
+                        ? "text-6xl"
+                        : item.kanji.length === 2
+                          ? "text-7xl"
+                          : "text-[110px]"
+                  }`}
                   style={{ fontFamily: "var(--font-noto-serif-jp), serif" }}
                 >
                   {item.kanji}
@@ -373,7 +398,15 @@ function ReelsKanjiSlide({
 
             <div className="space-y-3 my-auto">
               <div
-                className="text-7xl font-black text-gray-900 leading-none"
+                className={`font-black text-gray-900 leading-none ${
+                  item.kanji.length >= 4
+                    ? "text-4xl"
+                    : item.kanji.length === 3
+                      ? "text-5xl"
+                      : item.kanji.length === 2
+                        ? "text-6xl"
+                        : "text-7xl"
+                }`}
                 style={{ fontFamily: "var(--font-noto-serif-jp), serif" }}
               >
                 {item.kanji}

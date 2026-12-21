@@ -86,6 +86,9 @@ export const ITEMS: DrivingItem[] = [
   { id: 513, stage: 2, num: 0, ja: "追加テスト：本免模試 2", mn: "Нэмэлт тест: үндсэн үнэмлэхийн загвар шалгалт 2", en: "Extra: driver's licence test 2" },
   { id: 514, stage: 2, num: 0, ja: "追加テスト：本免模試 3", mn: "Нэмэлт тест: үндсэн үнэмлэхийн загвар шалгалт 3", en: "Extra: driver's licence test 3" },
   { id: 515, stage: 2, num: 0, ja: "追加テスト：本免模試 4", mn: "Нэмэлт тест: үндсэн үнэмлэхийн загвар шалгалт 4", en: "Extra: driver's licence test 4" },
+  { id: 516, stage: 1, num: 0, ja: "追加テスト：仮免厳選 6", mn: "Нэмэлт тест: түр үнэмлэхийн шинэ асуултууд", en: "Extra: new Karimen questions" },
+  { id: 517, stage: 2, num: 0, ja: "追加テスト：本免厳選 5", mn: "Нэмэлт тест: үндсэн үнэмлэхийн шинэ асуултууд 1", en: "Extra: new Honmen questions 1" },
+  { id: 518, stage: 2, num: 0, ja: "追加テスト：本免厳選 6", mn: "Нэмэлт тест: үндсэн үнэмлэхийн шинэ асуултууд 2", en: "Extra: new Honmen questions 2" },
 ];
 
 // Illustrations live in S3 under `driving-test/<item>-<no>.jpeg`. Set
@@ -403,6 +406,9 @@ import * as item512 from "./driving/item512";
 import * as item513 from "./driving/item513";
 import * as item514 from "./driving/item514";
 import * as item515 from "./driving/item515";
+import * as item516 from "./driving/item516";
+import * as item517 from "./driving/item517";
+import * as item518 from "./driving/item518";
 
 export function itemLabel(id: number): string {
   const it = ITEMS.find((x) => x.id === id);
@@ -463,4 +469,7 @@ export const QUESTIONS: DrivingQuestion[] = [
   ...build(513, item513.ROWS, item513.NOTES, item513.EN, item513.NOTES_EN, item513.FIGURE_NOS),
   ...build(514, item514.ROWS, item514.NOTES, item514.EN, item514.NOTES_EN, item514.FIGURE_NOS),
   ...build(515, item515.ROWS, item515.NOTES, item515.EN, item515.NOTES_EN, item515.FIGURE_NOS),
+  ...build(516, item516.ROWS, item516.NOTES, item516.EN, item516.NOTES_EN, item516.FIGURE_NOS),
+  ...build(517, item517.ROWS, item517.NOTES, item517.EN, item517.NOTES_EN, item517.FIGURE_NOS),
+  ...build(518, item518.ROWS, item518.NOTES, item518.EN, item518.NOTES_EN, item518.FIGURE_NOS),
 ];
