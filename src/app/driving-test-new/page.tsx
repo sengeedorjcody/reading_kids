@@ -17,7 +17,6 @@ import QuitDialog, { useBackGuard } from "@/components/QuitDialog";
 
 type Screen = "menu" | "exam" | "result";
 
-// Regular answer: boolean; Hazard answer: [boolean|null, boolean|null, boolean|null]
 type RegularAnswers = Record<number, boolean>;
 type HazardAnswers = Record<number, [boolean | null, boolean | null, boolean | null]>;
 
@@ -129,7 +128,6 @@ export default function DrivingTestNewPage() {
     [stop]
   );
 
-  // Refs for auto-scoring when countdown hits 0
   const regRef = useRef(regAns);
   const hazRef = useRef(hazAns);
   regRef.current = regAns;
@@ -180,7 +178,43 @@ export default function DrivingTestNewPage() {
     setIdx((i) => Math.max(0, i - 1));
   }, [exam, stop]);
 
-  // Keyboard navigation during exam
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const questionAreaRef = useRef<HTMLDivElement | null>(null);
+
+  function handleTouchStart(e: React.TouchEvent) {
+    if (e.touches.length !== 1) return;
+    touchStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  }
+
+  function handleTouchEnd(e: React.TouchEvent) {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - start.x;
+    const dy = e.changedTouches[0].clientY - start.y;
+    const absX = Math.abs(dx);
+    const absY = Math.abs(dy);
+
+    // Horizontal swipe: left → next, right → prev
+    if (absX >= 48 && absX > absY * 1.2) {
+      if (dx < 0) goNext();
+      else goPrev();
+      return;
+    }
+
+    // Vertical swipe: up → next, down → prev (when not scrolling inside overflowing content)
+    if (absY >= 56 && absY > absX * 1.2) {
+      const el = questionAreaRef.current;
+      if (dy < 0) {
+        const atBottom = !el || el.scrollTop + el.clientHeight >= el.scrollHeight - 4;
+        if (atBottom) goNext();
+      } else {
+        const atTop = !el || el.scrollTop <= 4;
+        if (atTop) goPrev();
+      }
+    }
+  }
+
   useEffect(() => {
     if (screen !== "exam" || quitOpen) return;
     const onKey = (e: KeyboardEvent) => {
@@ -201,7 +235,6 @@ export default function DrivingTestNewPage() {
   function answerRegular(num: number, val: boolean) {
     if (!exam) return;
     setRegAns((prev) => ({ ...prev, [num]: val }));
-    // Auto-advance to the next question like karimen-honmen.com
     if (idx < exam.entries.length - 1) {
       stop();
       setTimeout(() => {
@@ -226,27 +259,25 @@ export default function DrivingTestNewPage() {
   }, [exam, regAns, hazAns]);
 
   const langToolbar = (
-    <div className="flex items-center flex-wrap gap-1.5">
-      <div className="flex items-center gap-0.5 bg-white border border-slate-300 rounded-full p-0.5 shadow-xs">
-        <button
-          type="button"
-          onClick={() => stepTextSize(-1)}
-          disabled={textSize === TEXT_SIZES[0]}
-          aria-label="Текстийг жижигрүүлэх"
-          className="px-2 py-0.5 rounded-full text-xs font-extrabold text-slate-700 hover:bg-slate-100 disabled:opacity-30"
-        >
-          A-
-        </button>
-        <button
-          type="button"
-          onClick={() => stepTextSize(1)}
-          disabled={textSize === TEXT_SIZES[TEXT_SIZES.length - 1]}
-          aria-label="Текстийг томруулах"
-          className="px-2 py-0.5 rounded-full text-xs font-extrabold text-slate-700 hover:bg-slate-100 disabled:opacity-30"
-        >
-          A+
-        </button>
-      </div>
+    <div className="flex items-center gap-1">
+      <button
+        type="button"
+        onClick={() => stepTextSize(-1)}
+        disabled={textSize === TEXT_SIZES[0]}
+        aria-label="Текстийг жижигрүүлэх"
+        className="px-2 py-1 rounded-full text-xs font-extrabold bg-white/10 text-white/80 disabled:opacity-30"
+      >
+        A-
+      </button>
+      <button
+        type="button"
+        onClick={() => stepTextSize(1)}
+        disabled={textSize === TEXT_SIZES[TEXT_SIZES.length - 1]}
+        aria-label="Текстийг томруулах"
+        className="px-2 py-1 rounded-full text-xs font-extrabold bg-white/10 text-white/80 disabled:opacity-30"
+      >
+        A+
+      </button>
       {(
         [
           ["JP", showJa, setShowJa],
@@ -259,10 +290,8 @@ export default function DrivingTestNewPage() {
           key={label}
           type="button"
           onClick={() => setter(!active)}
-          className={`px-2.5 py-1 rounded-full text-xs font-extrabold border transition-colors ${
-            active
-              ? "bg-[#3374AC] text-white border-[#3374AC]"
-              : "bg-white text-slate-600 border-slate-300 hover:bg-slate-100"
+          className={`px-2.5 py-1 rounded-full text-xs font-extrabold transition-colors ${
+            active ? "bg-white text-slate-900" : "bg-white/10 text-white/60"
           }`}
         >
           {label}
@@ -277,105 +306,91 @@ export default function DrivingTestNewPage() {
     const honmenList = Array.from({ length: HONMEN_EXAM_COUNT }, (_, i) => i + 1);
 
     return (
-      <div className="min-h-screen bg-[#FAF6E6] text-[#111827] pb-16">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-5">
-          {/* Top navigation */}
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-7 pb-3 border-b border-[#E7E0C5]">
-            <Link
-              href="/driving-test"
-              className="font-mn text-sm font-bold text-[#2B6CB0] hover:underline"
-            >
-              ← Жолооны тест рүү буцах
-            </Link>
-            {langToolbar}
-          </div>
-
-          {/* Karimen Exam List */}
-          <section className="mb-12">
-            <div className="text-xs font-extrabold tracking-widest uppercase text-[#2B6CB0] mb-1">
-              PRACTICE EXAM LIST
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-black text-[#111827] mb-1">
-              Karimen Exam List
-            </h1>
-            <p className="font-mn text-sm text-slate-600 mb-5">
-              Түр үнэмлэхийн шалгалт · 50 асуулт · 30 минут · 45/50 (90%) тэнцэнэ
-            </p>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5">
-              {karimenList.map((n) => {
-                const best = bestScores[`karimen-${n}`];
-                return (
-                  <button
-                    key={n}
-                    type="button"
-                    onClick={() => startExam("karimen", n)}
-                    className="group flex items-center justify-between gap-2 text-left rounded-xl px-4 py-3.5 bg-[#DCEEFF] hover:bg-[#CBE4FF] active:scale-[0.98] transition-all shadow-sm border border-[#C6E0FA]"
-                  >
-                    <span className="font-bold text-[#235789] text-sm sm:text-base flex items-center gap-2">
-                      <span aria-hidden="true">📝</span>
-                      <span>Exam {n}</span>
-                    </span>
-                    {best && (
-                      <span
-                        className={`text-[11px] font-extrabold px-2 py-0.5 rounded-full ${
-                          best.passed
-                            ? "bg-emerald-600 text-white"
-                            : "bg-rose-500 text-white"
-                        }`}
-                      >
-                        {best.score}/{best.maxScore}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* Honmen Exam List */}
-          <section>
-            <div className="text-xs font-extrabold tracking-widest uppercase text-[#2B6CB0] mb-1">
-              PRACTICE EXAM LIST
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#111827] mb-1">
-              Honmen Exam List
-            </h2>
-            <p className="font-mn text-sm text-slate-600 mb-5">
-              Үндсэн үнэмлэхийн шалгалт · 95 асуулт (90 энгийн + 5 аюул таамаглах × 2 оноо) · 50 минут · 90/100 тэнцэнэ
-            </p>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5">
-              {honmenList.map((n) => {
-                const best = bestScores[`honmen-${n}`];
-                return (
-                  <button
-                    key={n}
-                    type="button"
-                    onClick={() => startExam("honmen", n)}
-                    className="group flex items-center justify-between gap-2 text-left rounded-xl px-4 py-3.5 bg-[#DCEEFF] hover:bg-[#CBE4FF] active:scale-[0.98] transition-all shadow-sm border border-[#C6E0FA]"
-                  >
-                    <span className="font-bold text-[#235789] text-sm sm:text-base flex items-center gap-2">
-                      <span aria-hidden="true">📝</span>
-                      <span>Exam {n}</span>
-                    </span>
-                    {best && (
-                      <span
-                        className={`text-[11px] font-extrabold px-2 py-0.5 rounded-full ${
-                          best.passed
-                            ? "bg-emerald-600 text-white"
-                            : "bg-rose-500 text-white"
-                        }`}
-                      >
-                        {best.score}/{best.maxScore}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </section>
+      <div className="min-h-screen px-4 py-6 max-w-4xl mx-auto text-white pb-16">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <Link href="/driving-test" className="font-mn text-white/60 text-sm font-bold hover:text-white">
+            ← Жолооны тест рүү буцах
+          </Link>
+          {langToolbar}
         </div>
+
+        {/* Karimen Exam List */}
+        <section className="mb-10">
+          <div className="text-xs font-extrabold tracking-widest uppercase text-sky-400 mb-1">
+            PRACTICE EXAM LIST
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-black mb-1">Karimen Exam List</h1>
+          <p className="font-mn text-sm text-white/60 font-bold mb-4">
+            Түр үнэмлэхийн шалгалт · 50 асуулт · 30 минут · 45/50 (90%) тэнцэнэ
+          </p>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+            {karimenList.map((n) => {
+              const best = bestScores[`karimen-${n}`];
+              return (
+                <button
+                  key={n}
+                  type="button"
+                  onClick={() => startExam("karimen", n)}
+                  className="flex items-center justify-between gap-2 text-left rounded-2xl px-4 py-3.5 bg-white/10 hover:bg-white/15 border border-white/10 active:scale-[0.98] transition-all"
+                >
+                  <span className="font-bold text-white text-sm sm:text-base flex items-center gap-2">
+                    <span aria-hidden="true">📝</span>
+                    <span>Exam {n}</span>
+                  </span>
+                  {best && (
+                    <span
+                      className={`text-[11px] font-extrabold px-2 py-0.5 rounded-full ${
+                        best.passed ? "bg-emerald-500 text-white" : "bg-rose-500 text-white"
+                      }`}
+                    >
+                      {best.score}/{best.maxScore}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Honmen Exam List */}
+        <section>
+          <div className="text-xs font-extrabold tracking-widest uppercase text-orange-400 mb-1">
+            PRACTICE EXAM LIST
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-black mb-1">Honmen Exam List</h2>
+          <p className="font-mn text-sm text-white/60 font-bold mb-4">
+            Үндсэн үнэмлэхийн шалгалт · 95 асуулт (90 энгийн + 5 аюул таамаглах × 2 оноо) · 50 минут · 90/100 тэнцэнэ
+          </p>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+            {honmenList.map((n) => {
+              const best = bestScores[`honmen-${n}`];
+              return (
+                <button
+                  key={n}
+                  type="button"
+                  onClick={() => startExam("honmen", n)}
+                  className="flex items-center justify-between gap-2 text-left rounded-2xl px-4 py-3.5 bg-white/10 hover:bg-white/15 border border-white/10 active:scale-[0.98] transition-all"
+                >
+                  <span className="font-bold text-white text-sm sm:text-base flex items-center gap-2">
+                    <span aria-hidden="true">📝</span>
+                    <span>Exam {n}</span>
+                  </span>
+                  {best && (
+                    <span
+                      className={`text-[11px] font-extrabold px-2 py-0.5 rounded-full ${
+                        best.passed ? "bg-emerald-500 text-white" : "bg-rose-500 text-white"
+                      }`}
+                    >
+                      {best.score}/{best.maxScore}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </section>
       </div>
     );
   }
@@ -385,7 +400,7 @@ export default function DrivingTestNewPage() {
   // ── RESULT SCREEN ───────────────────────────────────────────────────────────
   if (screen === "result") {
     let score = 0;
-    let wrongEntries: ExamEntry[] = [];
+    const wrongEntries: ExamEntry[] = [];
     for (const entry of exam.entries) {
       if (isEntryCorrect(entry, regAns, hazAns)) {
         score += entry.kind === "hazard" ? 2 : 1;
@@ -398,296 +413,287 @@ export default function DrivingTestNewPage() {
     const shownList = reviewFilter === "wrong" ? wrongEntries : exam.entries;
 
     return (
-      <div className="min-h-screen bg-[#FAF6E6] text-[#111827] pb-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-            <button
-              type="button"
-              onClick={() => setScreen("menu")}
-              className="font-mn text-sm font-bold text-[#2B6CB0] hover:underline"
-            >
-              ← Шалгалтын жагсаалт
-            </button>
-            {langToolbar}
-          </div>
-
-          {/* Score Summary Card */}
-          <div
-            className={`rounded-2xl p-6 mb-6 border-2 bg-white shadow-sm ${
-              passed ? "border-emerald-500" : "border-rose-500"
-            }`}
-          >
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <div className="text-sm font-bold text-slate-500">{exam.title}</div>
-                <div
-                  className={`font-mn text-2xl sm:text-3xl font-black mt-1 ${
-                    passed ? "text-emerald-600" : "text-rose-600"
-                  }`}
-                >
-                  {passed ? "🎉 ТЭНЦЛЭЭ (合格)" : "❌ ТЭНЦСЭНГҮЙ (不合格)"}
-                </div>
-                <div className="font-mn text-sm text-slate-600 mt-1">
-                  Тэнцэх босго: {exam.passScore} / {exam.maxScore} · Хариулсан: {answeredCount}/{exam.entries.length} · Хугацаа: {fmtCountdown(usedSec)}
-                </div>
-              </div>
-              <div className="text-right">
-                <div className="text-4xl sm:text-5xl font-black text-[#111827]">
-                  {score}
-                  <span className="text-xl font-bold text-slate-400"> / {exam.maxScore}</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-3 mt-5">
-              <button
-                type="button"
-                onClick={() => startExam(exam.category, exam.no)}
-                className="font-mn px-5 py-2.5 rounded-lg bg-[#3374AC] hover:bg-[#2A6294] text-white font-bold text-sm"
-              >
-                🔄 Дахин өгөх
-              </button>
-              <button
-                type="button"
-                onClick={() => setScreen("menu")}
-                className="font-mn px-5 py-2.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm"
-              >
-                📋 Жагсаалт руу буцах
-              </button>
-            </div>
-          </div>
-
-          {/* Filter tabs */}
-          <div className="flex gap-2 mb-4">
-            <button
-              type="button"
-              onClick={() => setReviewFilter("wrong")}
-              className={`font-mn px-4 py-2 rounded-lg text-sm font-bold border ${
-                reviewFilter === "wrong"
-                  ? "bg-rose-600 text-white border-rose-600"
-                  : "bg-white text-slate-700 border-slate-300"
-              }`}
-            >
-              Алдсан / Хариулаагүй ({wrongEntries.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => setReviewFilter("all")}
-              className={`font-mn px-4 py-2 rounded-lg text-sm font-bold border ${
-                reviewFilter === "all"
-                  ? "bg-[#3374AC] text-white border-[#3374AC]"
-                  : "bg-white text-slate-700 border-slate-300"
-              }`}
-            >
-              Бүх асуулт ({exam.entries.length})
-            </button>
-          </div>
-
-          {/* Review list */}
-          {shownList.length === 0 ? (
-            <div className="font-mn bg-white rounded-xl border border-slate-300 p-8 text-center text-emerald-700 font-bold">
-              Бүх асуултад зөв хариулсан байна! 🎉
-            </div>
-          ) : (
-            <div className="space-y-3">
-              {shownList.map((entry) => {
-                const ok = isEntryCorrect(entry, regAns, hazAns);
-                if (entry.kind === "regular") {
-                  const q = entry.question;
-                  const mine = regAns[entry.num];
-                  return (
-                    <div
-                      key={entry.num}
-                      className={`bg-white rounded-xl border p-4 shadow-xs ${
-                        ok ? "border-emerald-300" : "border-rose-300"
-                      }`}
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <span className="font-extrabold text-sm text-slate-800">
-                          Question {entry.num}
-                        </span>
-                        <div className="flex items-center gap-2 text-xs font-bold">
-                          <span className="font-mn text-slate-500">
-                            Таны хариулт:{" "}
-                            <strong className={mine === undefined ? "text-slate-400" : mine ? "text-blue-600" : "text-red-600"}>
-                              {mine === undefined ? "—" : mine ? "O" : "X"}
-                            </strong>
-                          </span>
-                          <span className="font-mn text-slate-500">
-                            Зөв:{" "}
-                            <strong className={q.answer ? "text-blue-600" : "text-red-600"}>
-                              {q.answer ? "O" : "X"}
-                            </strong>
-                          </span>
-                          <span
-                            className={`px-2 py-0.5 rounded-full ${
-                              ok ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"
-                            }`}
-                          >
-                            {ok ? "Зөв" : "Буруу"}
-                          </span>
-                        </div>
-                      </div>
-
-                      {showEn && <p className="font-semibold text-slate-900 text-sm mb-1">{q.en}</p>}
-                      {showMn && <p className="font-mn text-slate-800 text-sm mb-1">{q.mn}</p>}
-                      {showJa && <p className="text-slate-700 text-sm mb-1">{q.ja}</p>}
-                      {showRomaji && q.romaji && (
-                        <p className="text-slate-500 text-xs mb-1">{q.romaji}</p>
-                      )}
-
-                      {q.image && (
-                        <div className="my-2 max-w-xs">
-                          <QuestionImage src={q.image} />
-                        </div>
-                      )}
-
-                      {(q.explainMn || q.explainEn || q.explainJa) && (
-                        <div className="mt-2 pt-2 border-t border-slate-100 text-xs space-y-1 text-slate-600">
-                          {showMn && q.explainMn && <p className="font-mn">💡 {q.explainMn}</p>}
-                          {showEn && q.explainEn && <p>💡 {q.explainEn}</p>}
-                          {showJa && q.explainJa && <p>{q.explainJa}</p>}
-                        </div>
-                      )}
-                    </div>
-                  );
-                }
-
-                // Hazard entry review
-                const h = entry.hazard;
-                const mine = hazAns[entry.num] ?? [null, null, null];
-                return (
-                  <div
-                    key={entry.num}
-                    className={`bg-white rounded-xl border p-4 shadow-xs ${
-                      ok ? "border-emerald-300" : "border-rose-300"
-                    }`}
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                      <span className="font-extrabold text-sm text-slate-800">
-                        Question {entry.num} · ⚠️ Danger Prediction (2 pts)
-                      </span>
-                      <span
-                        className={`text-xs font-bold px-2 py-0.5 rounded-full ${
-                          ok ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"
-                        }`}
-                      >
-                        {ok ? "+2 оноо" : "0 оноо"}
-                      </span>
-                    </div>
-
-                    {showEn && <p className="font-semibold text-slate-900 text-sm mb-1">{h.en}</p>}
-                    {showMn && <p className="font-mn text-slate-800 text-sm mb-1">{h.mn}</p>}
-                    {showJa && <p className="text-slate-700 text-sm mb-1">{h.ja}</p>}
-
-                    {entry.image && (
-                      <div className="my-2 max-w-xs">
-                        <QuestionImage src={entry.image} />
-                      </div>
-                    )}
-
-                    <div className="space-y-1.5 mt-2">
-                      {h.statements.map((st, sIdx) => {
-                        const myVal = mine[sIdx];
-                        const subOk = myVal === st.answer;
-                        return (
-                          <div
-                            key={sIdx}
-                            className={`text-xs p-2 rounded-lg border ${
-                              subOk
-                                ? "bg-emerald-50/70 border-emerald-200"
-                                : "bg-rose-50/70 border-rose-200"
-                            }`}
-                          >
-                            <div className="flex justify-between gap-2">
-                              <span className="font-bold">({sIdx + 1})</span>
-                              <span className="font-mn">
-                                Та:{" "}
-                                <strong>{myVal === null ? "—" : myVal ? "O" : "X"}</strong> · Зөв:{" "}
-                                <strong className={st.answer ? "text-blue-600" : "text-red-600"}>
-                                  {st.answer ? "O" : "X"}
-                                </strong>
-                              </span>
-                            </div>
-                            {showEn && <p className="mt-0.5">{st.en}</p>}
-                            {showMn && <p className="font-mn mt-0.5">{st.mn}</p>}
-                            {showJa && <p className="mt-0.5">{st.ja}</p>}
-                          </div>
-                        );
-                      })}
-                    </div>
-
-                    {(h.explainMn || h.explainEn || h.explainJa) && (
-                      <div className="mt-2 pt-2 border-t border-slate-100 text-xs space-y-1 text-slate-600">
-                        {showMn && h.explainMn && <p className="font-mn">💡 {h.explainMn}</p>}
-                        {showEn && h.explainEn && <p>💡 {h.explainEn}</p>}
-                        {showJa && h.explainJa && <p>{h.explainJa}</p>}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      </div>
-    );
-  }
-
-  // ── EXAM RUNNER SCREEN (matches karimen-honmen.com layout) ─────────────────
-  const entry = exam.entries[idx];
-  const anyLang = showJa || showRomaji || showMn || showEn;
-  const lowTime = remaining <= 5 * 60;
-
-  return (
-    <div className="h-[100dvh] sm:h-auto sm:min-h-screen bg-[#FAF6E6] text-[#111827] flex flex-col overflow-hidden sm:overflow-visible sm:pb-12">
-      <div className="max-w-4xl w-full mx-auto px-3 sm:px-6 pt-2 sm:pt-4 pb-2 sm:pb-0 flex-1 min-h-0 flex flex-col">
-        {/* Top utility bar */}
-        <div className="flex flex-wrap items-center justify-between gap-1.5 mb-2 sm:mb-3 shrink-0">
+      <div className="min-h-screen px-4 py-6 max-w-2xl mx-auto text-white pb-16">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
           <button
             type="button"
-            onClick={() => setQuitOpen(true)}
-            className="font-mn text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900"
+            onClick={() => setScreen("menu")}
+            className="font-mn text-sm font-bold text-white/70 hover:text-white"
           >
-            ✕ Гарах
+            ← Шалгалтын жагсаалт
           </button>
           {langToolbar}
         </div>
 
-        {/* Title hidden on mobile during exam to fit full viewport height */}
-        <h1 className="hidden sm:block text-2xl sm:text-3xl font-black text-[#111827] mb-3 shrink-0">
-          {exam.title}
-        </h1>
-
-        {/* Centered Timer + Score Button (exact layout from screenshot 1) */}
-        <div className="flex items-center justify-center gap-3 sm:gap-4 mb-2 sm:mb-4 shrink-0">
-          <div
-            className={`px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-lg font-mono font-bold text-sm sm:text-lg text-white shadow-xs ${
-              lowTime ? "bg-rose-600 animate-pulse" : "bg-[#4B5968]"
-            }`}
-          >
-            {fmtCountdown(remaining)}
+        <div className="text-center mb-5">
+          <div className="text-5xl mb-2">{passed ? "🎉" : "💪"}</div>
+          <div className="text-sm font-bold text-white/60 mb-1">{exam.title}</div>
+          <div className="text-4xl font-black">
+            {score} / {exam.maxScore}
           </div>
+          <div className={`font-mn font-bold mt-1 ${passed ? "text-emerald-400" : "text-rose-400"}`}>
+            {passed ? "Тэнцлээ! (合格)" : `Тэнцэхийн тулд ${exam.passScore}/${exam.maxScore} хэрэгтэй`}
+          </div>
+          <div className="font-mn text-white/50 text-xs font-bold mt-1">
+            Хариулсан: {answeredCount}/{exam.entries.length} · ⏱ {fmtCountdown(usedSec)}
+          </div>
+        </div>
+
+        <div className="flex gap-2 mb-5">
           <button
             type="button"
-            onClick={() => scoreExam(exam, regAns, hazAns)}
-            className="px-7 sm:px-10 py-1.5 sm:py-2 rounded-lg bg-[#3374AC] hover:bg-[#2A6294] active:scale-[0.98] text-white font-bold text-sm sm:text-lg shadow-xs transition-all"
+            onClick={() => setScreen("menu")}
+            className="font-mn flex-1 rounded-2xl py-3 font-black bg-white/10 active:scale-95 transition-transform"
           >
-            Score
+            Цэс
+          </button>
+          <button
+            type="button"
+            onClick={() => startExam(exam.category, exam.no)}
+            className="font-mn flex-1 rounded-2xl py-3 font-black bg-gradient-to-r from-orange-500 to-rose-500 active:scale-95 transition-transform"
+          >
+            Дахин өгөх
           </button>
         </div>
 
-        {/* Numbered Question Circle Grid Box (auto-collapsed on mobile, expanded on desktop) */}
-        <div className="bg-white border border-slate-500 rounded-lg px-2.5 py-1.5 sm:p-3 mb-2 sm:mb-3 shrink-0">
+        <div className="flex gap-2 mb-4">
+          <button
+            type="button"
+            onClick={() => setReviewFilter("wrong")}
+            className={`font-mn px-4 py-2 rounded-xl text-sm font-bold ${
+              reviewFilter === "wrong" ? "bg-rose-500 text-white" : "bg-white/10 text-white/70"
+            }`}
+          >
+            Алдсан / Хариулаагүй ({wrongEntries.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => setReviewFilter("all")}
+            className={`font-mn px-4 py-2 rounded-xl text-sm font-bold ${
+              reviewFilter === "all" ? "bg-white text-slate-900" : "bg-white/10 text-white/70"
+            }`}
+          >
+            Бүх асуулт ({exam.entries.length})
+          </button>
+        </div>
+
+        {shownList.length === 0 ? (
+          <div className="font-mn rounded-2xl bg-white/10 p-6 text-center text-emerald-300 font-bold">
+            Бүх асуултад зөв хариулсан байна! 🎉
+          </div>
+        ) : (
+          <div className="grid gap-3">
+            {shownList.map((entry) => {
+              const ok = isEntryCorrect(entry, regAns, hazAns);
+              if (entry.kind === "regular") {
+                const q = entry.question;
+                const mine = regAns[entry.num];
+                return (
+                  <div key={entry.num} className="rounded-2xl bg-white text-slate-800 p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                      <span className="text-xs font-black text-slate-400">Question {entry.num}</span>
+                      <div className="flex items-center gap-2 text-xs font-bold">
+                        <span className="font-mn text-slate-500">
+                          Та:{" "}
+                          <strong className={mine === undefined ? "text-slate-400" : mine ? "text-blue-600" : "text-red-600"}>
+                            {mine === undefined ? "—" : mine ? "O" : "X"}
+                          </strong>
+                        </span>
+                        <span className="font-mn text-slate-500">
+                          Зөв:{" "}
+                          <strong className={q.answer ? "text-blue-600" : "text-red-600"}>
+                            {q.answer ? "O" : "X"}
+                          </strong>
+                        </span>
+                        <span
+                          className={`px-2 py-0.5 rounded-full ${
+                            ok ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"
+                          }`}
+                        >
+                          {ok ? "Зөв" : "Буруу"}
+                        </span>
+                      </div>
+                    </div>
+
+                    {q.image && (
+                      <div className={`my-2 ${q.image.endsWith(".svg") ? "max-w-[120px]" : "max-w-xs"}`}>
+                        <QuestionImage
+                          src={q.image}
+                          className={q.image.endsWith(".svg") ? "!bg-transparent !rounded-none" : ""}
+                          imgClassName="object-contain"
+                        />
+                      </div>
+                    )}
+
+                    {showJa && <p className="font-bold leading-relaxed text-sm">{q.ja}</p>}
+                    {showRomaji && q.romaji && (
+                      <p className="text-xs text-sky-700 mt-0.5 leading-relaxed">{q.romaji}</p>
+                    )}
+                    {showMn && <p className="font-mn text-sm text-slate-700 mt-1">{q.mn}</p>}
+                    {showEn && <p className="text-sm text-slate-500 mt-0.5">{q.en}</p>}
+
+                    {(q.explainMn || q.explainEn || q.explainJa) && (
+                      <div className="mt-2 pt-2 border-t border-slate-100 text-xs space-y-1 text-slate-500">
+                        {showMn && q.explainMn && <p className="font-mn">💡 {q.explainMn}</p>}
+                        {showEn && q.explainEn && <p>💡 {q.explainEn}</p>}
+                        {showJa && q.explainJa && <p>{q.explainJa}</p>}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
+              const h = entry.hazard;
+              const mine = hazAns[entry.num] ?? [null, null, null];
+              return (
+                <div key={entry.num} className="rounded-2xl bg-white text-slate-800 p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                    <span className="text-xs font-black text-amber-600">
+                      Question {entry.num} · ⚠️ Danger Prediction (2 pts)
+                    </span>
+                    <span
+                      className={`text-xs font-bold px-2 py-0.5 rounded-full ${
+                        ok ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"
+                      }`}
+                    >
+                      {ok ? "+2 оноо" : "0 оноо"}
+                    </span>
+                  </div>
+
+                  {entry.image && (
+                    <div className="my-2 max-w-xs">
+                      <QuestionImage src={entry.image} imgClassName="object-contain" />
+                    </div>
+                  )}
+
+                  {showJa && <p className="font-bold text-sm">{h.ja}</p>}
+                  {showMn && <p className="font-mn text-sm text-slate-700 mt-0.5">{h.mn}</p>}
+                  {showEn && <p className="text-sm text-slate-500 mt-0.5">{h.en}</p>}
+
+                  <div className="space-y-1.5 mt-2">
+                    {h.statements.map((st, sIdx) => {
+                      const myVal = mine[sIdx];
+                      const subOk = myVal === st.answer;
+                      return (
+                        <div
+                          key={sIdx}
+                          className={`text-xs p-2 rounded-xl border ${
+                            subOk
+                              ? "bg-emerald-50 border-emerald-200"
+                              : "bg-rose-50 border-rose-200"
+                          }`}
+                        >
+                          <div className="flex justify-between gap-2">
+                            <span className="font-bold">({sIdx + 1})</span>
+                            <span className="font-mn">
+                              Та: <strong>{myVal === null ? "—" : myVal ? "O" : "X"}</strong> · Зөв:{" "}
+                              <strong className={st.answer ? "text-blue-600" : "text-red-600"}>
+                                {st.answer ? "O" : "X"}
+                              </strong>
+                            </span>
+                          </div>
+                          {showMn && <p className="font-mn mt-0.5">{st.mn}</p>}
+                          {showEn && <p className="mt-0.5 text-slate-600">{st.en}</p>}
+                          {showJa && <p className="mt-0.5">{st.ja}</p>}
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {(h.explainMn || h.explainEn || h.explainJa) && (
+                    <div className="mt-2 pt-2 border-t border-slate-100 text-xs space-y-1 text-slate-500">
+                      {showMn && h.explainMn && <p className="font-mn">💡 {h.explainMn}</p>}
+                      {showEn && h.explainEn && <p>💡 {h.explainEn}</p>}
+                      {showJa && h.explainJa && <p>{h.explainJa}</p>}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  // ── EXAM RUNNER SCREEN (dark navy driving-test style + blue O / red X) ─────
+  const entry = exam.entries[idx];
+  const anyLang = showJa || showRomaji || showMn || showEn;
+  const lowTime = remaining <= 5 * 60;
+  const progressPct = ((idx + 1) / exam.entries.length) * 100;
+
+  return (
+    <div className="h-[100dvh] sm:h-auto sm:min-h-screen text-white flex flex-col overflow-hidden sm:overflow-visible">
+      <div className="max-w-xl sm:max-w-2xl w-full mx-auto px-3 sm:px-5 pt-2.5 sm:pt-4 pb-3 flex-1 min-h-0 flex flex-col">
+        {/* Top bar (matches /driving-test) */}
+        <div className="flex items-center justify-between gap-2 mb-2 shrink-0 flex-wrap">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setQuitOpen(true)}
+              className="font-mn text-sm sm:text-base font-extrabold text-white/85 hover:text-white whitespace-nowrap py-0.5"
+            >
+              ✕ Гарах
+            </button>
+            <span className="text-sm sm:text-base font-extrabold text-white/85 whitespace-nowrap">
+              {idx + 1} / {exam.entries.length} ·{" "}
+              <span className={lowTime ? "text-rose-400 animate-pulse" : ""}>
+                ⏱ {fmtCountdown(remaining)}
+              </span>
+            </span>
+          </div>
+
+          <div className="flex items-center gap-1.5 flex-wrap">
+            {langToolbar}
+            <button
+              type="button"
+              onClick={() => scoreExam(exam, regAns, hazAns)}
+              className="px-3.5 py-1 rounded-full bg-[#3374AC] hover:bg-[#2A6294] active:scale-95 text-white font-extrabold text-xs sm:text-sm transition-all"
+            >
+              Score
+            </button>
+          </div>
+        </div>
+
+        {/* Progress bar */}
+        <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden mb-2.5 shrink-0">
+          <div
+            className="h-full rounded-full bg-gradient-to-r from-orange-500 to-rose-500 transition-all duration-200"
+            style={{ width: `${progressPct}%` }}
+          />
+        </div>
+
+        {/* Prev / Next bar at top (exact /driving-test layout) */}
+        <div className="flex items-center gap-2 mb-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={goPrev}
+            disabled={idx === 0}
+            className="font-mn whitespace-nowrap px-4 py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-extrabold text-sm disabled:opacity-35 active:scale-95 transition-all"
+          >
+            ← Өмнөх
+          </button>
+          <button
+            type="button"
+            onClick={goNext}
+            disabled={idx === exam.entries.length - 1}
+            className="font-mn flex-1 py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-extrabold text-sm disabled:opacity-35 active:scale-95 transition-all"
+          >
+            Дараагийн →
+          </button>
+        </div>
+
+        {/* Collapsible Number Selector (auto-collapsed on mobile, expanded on desktop) */}
+        <div className="rounded-2xl bg-white/10 border border-white/10 px-3 py-1.5 sm:p-2.5 mb-2.5 shrink-0">
           <button
             type="button"
             onClick={() => setShowNumbers((v) => !v)}
             className="w-full flex items-center justify-between sm:hidden"
           >
-            <span className="font-mn text-xs font-bold text-slate-600">
+            <span className="font-mn text-xs font-bold text-white/75">
               Хариулсан: {answeredCount} / {exam.entries.length}
             </span>
-            <span className="font-mn text-xs font-bold text-[#2B6CB0]">
+            <span className="font-mn text-xs font-bold text-sky-300">
               {showNumbers ? "Нуух ▲" : "Дугаар харуулах ▼"}
             </span>
           </button>
@@ -709,12 +715,12 @@ export default function DrivingTestNewPage() {
                     setShowNumbers(false);
                   }}
                   title={`Question ${e.num}`}
-                  className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-bold flex items-center justify-center border transition-colors ${
+                  className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-extrabold flex items-center justify-center border transition-colors ${
                     active
-                      ? "bg-[#111827] text-white border-[#111827] scale-105"
+                      ? "bg-white text-slate-900 border-white scale-105"
                       : done
-                      ? "bg-[#DBEAFE] text-[#1D4ED8] border-[#3B82F6]"
-                      : "bg-white text-slate-800 border-slate-600 hover:bg-slate-100"
+                      ? "bg-sky-500/30 text-sky-200 border-sky-400"
+                      : "bg-white/5 text-white/70 border-white/20 hover:bg-white/15"
                   }`}
                 >
                   {e.num}
@@ -724,203 +730,175 @@ export default function DrivingTestNewPage() {
           </div>
         </div>
 
-        {/* Main Question Box */}
-        <div className="bg-white border border-slate-500 rounded-lg p-3.5 sm:p-6 flex-1 min-h-0 flex flex-col justify-between sm:min-h-[440px]">
-          <div className="flex-1 min-h-0 overflow-y-auto pr-0.5">
-            {/* Question Header + Audio */}
-            <div className="flex items-start justify-between gap-2 sm:gap-3 mb-2 sm:mb-3">
-              <div className="space-y-1.5 sm:space-y-2 flex-1">
-                {entry.kind === "regular" ? (
-                  <>
-                    {(showEn || !anyLang) && (
-                      <p className={`font-bold text-[#111827] leading-snug sm:leading-relaxed ${ts.ja}`}>
-                        Question {entry.num}. {entry.question.en}
-                      </p>
-                    )}
-                    {showMn && (
-                      <p className={`font-mn font-bold text-slate-800 leading-snug sm:leading-relaxed ${ts.sub}`}>
-                        {!showEn && anyLang ? `Асуулт ${entry.num}. ` : ""}
-                        {entry.question.mn}
-                      </p>
-                    )}
-                    {showJa && (
-                      <p className={`font-bold text-slate-800 leading-snug sm:leading-relaxed ${ts.ja}`}>
-                        {!showEn && !showMn ? `問${entry.num}. ` : ""}
-                        {entry.question.ja}
-                      </p>
-                    )}
-                    {showRomaji && entry.question.romaji && (
-                      <p className={`text-slate-500 leading-snug sm:leading-relaxed ${ts.explain}`}>
-                        {entry.question.romaji}
-                      </p>
-                    )}
-                  </>
-                ) : (
-                  <>
-                    <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 mb-1">
-                      ⚠️ Danger Prediction · 2 points
-                    </div>
-                    {(showEn || !anyLang) && (
-                      <p className={`font-bold text-[#111827] leading-snug sm:leading-relaxed ${ts.ja}`}>
-                        Question {entry.num}. {entry.hazard.en}
-                      </p>
-                    )}
-                    {showMn && (
-                      <p className={`font-mn font-bold text-slate-800 leading-snug sm:leading-relaxed ${ts.sub}`}>
-                        {entry.hazard.mn}
-                      </p>
-                    )}
-                    {showJa && (
-                      <p className={`font-bold text-slate-800 leading-snug sm:leading-relaxed ${ts.ja}`}>
-                        {entry.hazard.ja}
-                      </p>
-                    )}
-                  </>
-                )}
-              </div>
-
-              <button
-                type="button"
-                onClick={() =>
-                  speak(entry.kind === "regular" ? entry.question.ja : entry.hazard.ja, "ja-JP")
-                }
-                aria-label="Унших (Япон)"
-                className="shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-sm sm:text-base"
-              >
-                🔊
-              </button>
-            </div>
-
-            {/* Illustration */}
-            {entry.kind === "regular" && entry.question.image && (
-              <div className={`my-2 sm:my-3 ${entry.question.image.endsWith(".svg") ? "max-w-[140px] sm:max-w-[180px]" : "max-w-md mx-auto"}`}>
-                <QuestionImage
-                  src={entry.question.image}
-                  className={entry.question.image.endsWith(".svg") ? "!bg-transparent !rounded-none !mb-0" : "!mb-0"}
-                  imgClassName="max-h-40 sm:max-h-64 object-contain"
-                />
-              </div>
-            )}
-            {entry.kind === "hazard" && entry.image && (
-              <div className="my-2 sm:my-3 max-w-md mx-auto">
-                <QuestionImage
-                  src={entry.image}
-                  className="!mb-0"
-                  imgClassName="max-h-36 sm:max-h-60 object-contain"
-                />
-              </div>
-            )}
-
-            {/* Hazard 3 sub-statements */}
-            {entry.kind === "hazard" && (
-              <div className="space-y-2 sm:space-y-3 mt-2 sm:mt-4">
-                {entry.hazard.statements.map((st, sIdx) => {
-                  const subIndex = sIdx as 0 | 1 | 2;
-                  const chosen = hazAns[entry.num]?.[subIndex] ?? null;
-                  return (
-                    <div
-                      key={sIdx}
-                      className="rounded-lg border border-slate-300 bg-slate-50 p-2.5 sm:p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3"
-                    >
-                      <div className="space-y-0.5 sm:space-y-1 flex-1">
-                        {(showEn || !anyLang) && (
-                          <p className="font-semibold text-slate-900 text-xs sm:text-sm">
-                            ({sIdx + 1}) {st.en}
-                          </p>
-                        )}
-                        {showMn && (
-                          <p className="font-mn text-slate-800 text-xs sm:text-sm">
-                            {!showEn && anyLang ? `(${sIdx + 1}) ` : ""}
-                            {st.mn}
-                          </p>
-                        )}
-                        {showJa && <p className="text-slate-700 text-xs sm:text-sm">{st.ja}</p>}
-                        {showRomaji && st.romaji && (
-                          <p className="text-slate-500 text-xs">{st.romaji}</p>
-                        )}
-                      </div>
-                      <div className="flex gap-2 shrink-0">
-                        <button
-                          type="button"
-                          onClick={() => answerHazard(entry.num, subIndex, true)}
-                          className={`flex-1 sm:flex-none sm:w-16 py-1.5 sm:py-2 rounded-md border text-base sm:text-lg font-extrabold transition-colors ${
-                            chosen === true
-                              ? "bg-blue-100 border-blue-600 text-[#2563EB] ring-2 ring-blue-500"
-                              : "bg-[#E5E7EB] hover:bg-[#D8DCE3] border-slate-500 text-[#2563EB]"
-                          }`}
-                        >
-                          O
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => answerHazard(entry.num, subIndex, false)}
-                          className={`flex-1 sm:flex-none sm:w-16 py-1.5 sm:py-2 rounded-md border text-base sm:text-lg font-extrabold transition-colors ${
-                            chosen === false
-                              ? "bg-red-100 border-red-600 text-[#DC2626] ring-2 ring-red-500"
-                              : "bg-[#E5E7EB] hover:bg-[#D8DCE3] border-slate-500 text-[#DC2626]"
-                          }`}
-                        >
-                          X
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
+        {/* Transparent Question Area (stretches to fill height, white text on dark background) */}
+        <div
+          ref={questionAreaRef}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          className="text-white px-1 py-2 sm:p-2 flex-1 min-h-0 flex flex-col overflow-y-auto overscroll-contain touch-pan-y"
+        >
+          {/* Top row: label + audio button */}
+          <div className="flex items-center justify-between gap-2 mb-2 shrink-0">
+            <span className="text-xs font-black text-white/50">
+              {exam.title} · Q{entry.num}
+              {entry.kind === "hazard" ? " · ⚠️ 2 оноо" : ""}
+            </span>
+            <button
+              type="button"
+              onClick={() =>
+                speak(entry.kind === "regular" ? entry.question.ja : entry.hazard.ja, "ja-JP")
+              }
+              aria-label="Унших (Япон)"
+              className="shrink-0 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-base"
+            >
+              🔊
+            </button>
           </div>
 
-          {/* Regular Question Big O / X Buttons (exact style from screenshot 1) */}
-          {entry.kind === "regular" && (
-            <div className="grid grid-cols-2 gap-2.5 sm:gap-3 mt-2.5 sm:mt-6 shrink-0">
-              <button
-                type="button"
-                onClick={() => answerRegular(entry.num, true)}
-                className={`py-2.5 sm:py-3.5 rounded-md border text-2xl sm:text-3xl font-bold transition-all active:scale-[0.99] ${
-                  regAns[entry.num] === true
-                    ? "bg-blue-100 border-blue-600 text-[#2563EB] ring-2 ring-blue-500"
-                    : "bg-[#E5E7EB] hover:bg-[#D8DCE3] border-slate-500 text-[#2563EB]"
-                }`}
-              >
-                O
-              </button>
-              <button
-                type="button"
-                onClick={() => answerRegular(entry.num, false)}
-                className={`py-2.5 sm:py-3.5 rounded-md border text-2xl sm:text-3xl font-bold transition-all active:scale-[0.99] ${
-                  regAns[entry.num] === false
-                    ? "bg-red-100 border-red-600 text-[#DC2626] ring-2 ring-red-500"
-                    : "bg-[#E5E7EB] hover:bg-[#D8DCE3] border-slate-500 text-[#DC2626]"
-                }`}
-              >
-                X
-              </button>
+          {/* Illustration on top */}
+          {entry.kind === "regular" && entry.question.image && (
+            <div
+              className={`mb-3 shrink-0 ${
+                entry.question.image.endsWith(".svg")
+                  ? "max-w-[150px] sm:max-w-[180px] mx-auto bg-white/95 p-2 rounded-2xl"
+                  : "w-full"
+              }`}
+            >
+              <QuestionImage
+                src={entry.question.image}
+                className={entry.question.image.endsWith(".svg") ? "!bg-transparent !rounded-none !mb-0" : "!bg-transparent !mb-0"}
+                imgClassName="max-h-48 sm:max-h-64 object-contain rounded-2xl"
+              />
             </div>
           )}
+          {entry.kind === "hazard" && entry.image && (
+            <div className="mb-3 shrink-0">
+              <QuestionImage
+                src={entry.image}
+                className="!bg-transparent !mb-0"
+                imgClassName="max-h-40 sm:max-h-56 object-contain rounded-2xl"
+              />
+            </div>
+          )}
+
+          {/* Question Text (white on dark navy) */}
+          <div className="space-y-1.5">
+            {entry.kind === "regular" ? (
+              <>
+                {showJa && (
+                  <p className={`font-bold text-white leading-snug ${ts.ja}`}>
+                    {entry.question.ja}
+                  </p>
+                )}
+                {showRomaji && entry.question.romaji && (
+                  <p className={`text-sky-300 leading-snug ${ts.explain}`}>
+                    {entry.question.romaji}
+                  </p>
+                )}
+                {showMn && (
+                  <p className={`font-mn font-bold text-white/95 leading-snug ${ts.sub}`}>
+                    {entry.question.mn}
+                  </p>
+                )}
+                {(showEn || !anyLang) && (
+                  <p className={`text-white/70 leading-snug ${ts.sub}`}>
+                    {entry.question.en}
+                  </p>
+                )}
+              </>
+            ) : (
+              <>
+                {showJa && (
+                  <p className={`font-bold text-white leading-snug ${ts.ja}`}>
+                    {entry.hazard.ja}
+                  </p>
+                )}
+                {showMn && (
+                  <p className={`font-mn font-bold text-white/95 leading-snug ${ts.sub}`}>
+                    {entry.hazard.mn}
+                  </p>
+                )}
+                {(showEn || !anyLang) && (
+                  <p className={`text-white/70 leading-snug ${ts.sub}`}>
+                    {entry.hazard.en}
+                  </p>
+                )}
+
+                {/* Hazard 3 sub-statements with blue O / red X */}
+                <div className="space-y-2 pt-2">
+                  {entry.hazard.statements.map((st, sIdx) => {
+                    const subIndex = sIdx as 0 | 1 | 2;
+                    const chosen = hazAns[entry.num]?.[subIndex] ?? null;
+                    return (
+                      <div
+                        key={sIdx}
+                        className="rounded-2xl border border-white/15 bg-white/10 p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                      >
+                        <div className="space-y-0.5 flex-1">
+                          {showJa && <p className="font-bold text-white text-xs sm:text-sm">({sIdx + 1}) {st.ja}</p>}
+                          {showMn && <p className="font-mn text-white/90 text-xs sm:text-sm">{!showJa ? `(${sIdx + 1}) ` : ""}{st.mn}</p>}
+                          {(showEn || !anyLang) && <p className="text-white/65 text-xs">{st.en}</p>}
+                        </div>
+                        <div className="flex gap-2 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => answerHazard(entry.num, subIndex, true)}
+                            className={`flex-1 sm:flex-none sm:w-16 py-1.5 rounded-xl border text-lg font-extrabold transition-colors ${
+                              chosen === true
+                                ? "bg-blue-100 border-blue-500 text-[#2563EB] ring-2 ring-blue-400"
+                                : "bg-[#E5E7EB] hover:bg-[#D8DCE3] border-slate-400 text-[#2563EB]"
+                            }`}
+                          >
+                            O
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => answerHazard(entry.num, subIndex, false)}
+                            className={`flex-1 sm:flex-none sm:w-16 py-1.5 rounded-xl border text-lg font-extrabold transition-colors ${
+                              chosen === false
+                                ? "bg-red-100 border-red-500 text-[#DC2626] ring-2 ring-red-400"
+                                : "bg-[#E5E7EB] hover:bg-[#D8DCE3] border-slate-400 text-[#DC2626]"
+                            }`}
+                          >
+                            X
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </>
+            )}
+          </div>
         </div>
 
-        {/* Prev / Next Navigation Footer */}
-        <div className="flex items-center justify-between gap-2 mt-2 sm:mt-3 shrink-0">
-          <button
-            type="button"
-            onClick={goPrev}
-            disabled={idx === 0}
-            className="font-mn whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-lg bg-white border border-slate-400 text-slate-800 font-bold text-xs sm:text-sm hover:bg-slate-100 disabled:opacity-40"
-          >
-            ← Өмнөх
-          </button>
-          <span className="font-mn text-xs font-bold text-slate-600 whitespace-nowrap">
-            {idx + 1} / {exam.entries.length}
-          </span>
-          <button
-            type="button"
-            onClick={goNext}
-            disabled={idx === exam.entries.length - 1}
-            className="font-mn whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-lg bg-white border border-slate-400 text-slate-800 font-bold text-xs sm:text-sm hover:bg-slate-100 disabled:opacity-40"
-          >
-            Дараагийн →
-          </button>
-        </div>
+        {/* Keep current Blue O / Red X buttons cleanly below the card */}
+        {entry.kind === "regular" && (
+          <div className="grid grid-cols-2 gap-3 mt-3 shrink-0">
+            <button
+              type="button"
+              onClick={() => answerRegular(entry.num, true)}
+              className={`py-4 sm:py-5 rounded-2xl border text-3xl sm:text-4xl font-bold transition-all active:scale-[0.98] ${
+                regAns[entry.num] === true
+                  ? "bg-blue-100 border-blue-500 text-[#2563EB] ring-2 ring-blue-400"
+                  : "bg-[#E5E7EB] hover:bg-[#D8DCE3] border-slate-400 text-[#2563EB]"
+              }`}
+            >
+              O
+            </button>
+            <button
+              type="button"
+              onClick={() => answerRegular(entry.num, false)}
+              className={`py-4 sm:py-5 rounded-2xl border text-3xl sm:text-4xl font-bold transition-all active:scale-[0.98] ${
+                regAns[entry.num] === false
+                  ? "bg-red-100 border-red-500 text-[#DC2626] ring-2 ring-red-400"
+                  : "bg-[#E5E7EB] hover:bg-[#D8DCE3] border-slate-400 text-[#DC2626]"
+              }`}
+            >
+              X
+            </button>
+          </div>
+        )}
       </div>
 
       {quitOpen && (
