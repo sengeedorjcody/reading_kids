@@ -298,6 +298,16 @@ export default function DrivingTestPage() {
         </button>
 
         <Link
+          href="/driving-test-new"
+          className="block w-full text-left rounded-3xl p-5 mb-3 bg-gradient-to-r from-sky-500 to-blue-600 active:scale-[0.98] transition-transform"
+        >
+          <div className="font-black text-lg">📋 Karimen · Honmen Exam (Шинэ формат)</div>
+          <div className="font-mn text-white/90 text-sm font-bold">
+            Karimen 1–16 (50 асуулт · 30 мин) · Honmen 1–16 (95 асуулт · 50 мин)
+          </div>
+        </Link>
+
+        <Link
           href="/driving-test/hazard"
           className="block w-full text-left rounded-3xl p-5 mb-3 bg-gradient-to-r from-amber-500 to-orange-600 active:scale-[0.98] transition-transform"
         >
