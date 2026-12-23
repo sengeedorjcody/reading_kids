@@ -15,7 +15,7 @@ html {
   scroll-behavior: smooth;
   background-color: #1a1a2e;
   overscroll-behavior: none;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Japanese font rendering */
@@ -27,7 +27,7 @@ body {
   color: #ffffff;
   background-color: #1a1a2e;
   overscroll-behavior: none;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* ── Dark-theme: white cards restore dark text for readability ── */
