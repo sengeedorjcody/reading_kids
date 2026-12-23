@@ -75,7 +75,7 @@ export default function DrivingTestPage() {
   const [questions, setQuestions] = useState<DrivingQuestion[]>([]);
   const [idx, setIdx] = useState(0);
   const [answers, setAnswers] = useState<Record<string, boolean>>({});
-  const { showJa, setShowJa, showRomaji, setShowRomaji, showMn, setShowMn, showEn, setShowEn, textSize, stepTextSize } = useLangPrefs();
+  const { showJa, setShowJa, showRomaji, setShowRomaji, showMn, setShowMn, showEn, setShowEn, showImage, setShowImage, textSize, stepTextSize } = useLangPrefs();
   const ts = TEXT_SIZE_CLASSES[textSize];
   const [wrongIds, setWrongIds] = useState<string[]>([]);
   const [elapsed, setElapsed] = useState(0);
@@ -553,6 +553,13 @@ export default function DrivingTestPage() {
           >
             EN
           </button>
+          <button
+            onClick={() => setShowImage((v) => !v)}
+            aria-label="Зураг харах эсэх"
+            className={`text-xs font-black px-2.5 py-1 rounded-full ${showImage ? "bg-white text-slate-800" : "bg-white/10 text-white/70"}`}
+          >
+            🖼
+          </button>
         </div>
       </div>
       <div className="h-1.5 rounded-full bg-white/10 mb-3 lg:mb-3 overflow-hidden shrink-0">
@@ -564,7 +571,7 @@ export default function DrivingTestPage() {
 
       <div className="flex-1 min-h-0 flex flex-col lg:grid lg:grid-cols-12 lg:gap-5">
         {/* Left column on large screens: full-fit question illustration */}
-        {q.image && (
+        {q.image && showImage && (
           <div className="hidden lg:flex lg:col-span-7 lg:min-h-0 items-start justify-center overflow-hidden">
             <QuestionImage
               src={q.image}
@@ -577,7 +584,7 @@ export default function DrivingTestPage() {
         {/* Right column on large screens (single column on mobile) */}
         <div
           className={`flex flex-col lg:min-h-0 ${
-            q.image ? "lg:col-span-5" : "lg:col-span-12 lg:max-w-2xl lg:mx-auto lg:w-full"
+            q.image && showImage ? "lg:col-span-5" : "lg:col-span-12 lg:max-w-2xl lg:mx-auto lg:w-full"
           }`}
         >
           <div className="mb-3 flex gap-2 shrink-0">
@@ -612,10 +619,19 @@ export default function DrivingTestPage() {
                 🔊
               </button>
             </div>
-            {q.image && (
+            {q.image && showImage && (
               <div className="lg:hidden">
                 <QuestionImage src={q.image} />
               </div>
+            )}
+            {q.image && !showImage && (
+              <button
+                type="button"
+                onClick={() => setShowImage(true)}
+                className="font-mn mb-2 px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-600"
+              >
+                🖼 Зураг харах
+              </button>
             )}
             {showJa && <p className={`${ts.ja} font-bold leading-relaxed`}>{q.ja}</p>}
             {showRomaji && q.romaji && <p className={`${ts.sub} text-sky-700 mt-2 lg:mt-1.5 leading-relaxed font-medium`}>{q.romaji}</p>}

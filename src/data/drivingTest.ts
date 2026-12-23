@@ -154,7 +154,25 @@ const IMAGE_NOS: Record<number, number[]> = {
   517: Array.from({ length: 40 }, (_, i) => i + 1),
   518: Array.from({ length: 40 }, (_, i) => i + 1),
 };
+// Crisp full-color local SVG replacements for black-and-white scanned PDF traffic signals/signs
+// where color (red / yellow / green / blue) is required to answer the question accurately.
+const LOCAL_SIGNAL_OVERRIDES: Record<string, string> = {
+  "503-2": "/driving-signs/signal-flashing-red.svg",
+  "504-2": "/driving-signs/signal-flashing-yellow.svg",
+  "505-6": "/driving-signs/signal-red-green-right.svg",
+  "506-24": "/driving-signs/signal-red-green-right.svg",
+  "506-42": "/driving-signs/signal-flashing-yellow.svg",
+  "508-26": "/driving-signs/signal-red-yellow-left.svg",
+  "509-26": "/driving-signs/signal-red-green-right.svg",
+  "510-16": "/driving-signs/signal-green.svg",
+  "511-29": "/driving-signs/signal-red-green-up.svg",
+  "513-12": "/driving-signs/519-9.svg",
+  "513-30": "/driving-signs/sign-left-turn-ok.svg",
+};
+
 function imageUrl(item: number, no: number): string | undefined {
+  const override = LOCAL_SIGNAL_OVERRIDES[`${item}-${no}`];
+  if (override) return override;
   if (item === 519 && no >= 1 && no <= 24) return `/driving-signs/519-${no}.svg`;
   if (!IMAGE_BASE || !IMAGE_NOS[item]?.includes(no)) return undefined;
   return `${IMAGE_BASE}/${item}-${no}.jpeg`;

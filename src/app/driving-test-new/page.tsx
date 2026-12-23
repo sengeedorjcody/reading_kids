@@ -91,6 +91,8 @@ export default function DrivingTestNewPage() {
     setShowMn,
     showEn,
     setShowEn,
+    showImage,
+    setShowImage,
     textSize,
     stepTextSize,
   } = useLangPrefs();
@@ -284,6 +286,7 @@ export default function DrivingTestNewPage() {
           ["Romaji", showRomaji, setShowRomaji],
           ["MN", showMn, setShowMn],
           ["EN", showEn, setShowEn],
+          ["🖼", showImage, setShowImage],
         ] as const
       ).map(([label, active, setter]) => (
         <button
@@ -757,28 +760,50 @@ export default function DrivingTestNewPage() {
 
           {/* Illustration on top */}
           {entry.kind === "regular" && entry.question.image && (
-            <div
-              className={`mb-3 shrink-0 ${
-                entry.question.image.endsWith(".svg")
-                  ? "max-w-[150px] sm:max-w-[180px] mx-auto bg-white/95 p-2 rounded-2xl"
-                  : "w-full"
-              }`}
-            >
-              <QuestionImage
-                src={entry.question.image}
-                className={entry.question.image.endsWith(".svg") ? "!bg-transparent !rounded-none !mb-0" : "!bg-transparent !mb-0"}
-                imgClassName="max-h-48 sm:max-h-64 object-contain rounded-2xl"
-              />
-            </div>
+            showImage ? (
+              <div
+                className={`mb-3 shrink-0 ${
+                  entry.question.image.includes("/signal-")
+                    ? "max-w-[260px] sm:max-w-[300px] mx-auto"
+                    : entry.question.image.endsWith(".svg")
+                    ? "max-w-[155px] sm:max-w-[185px] mx-auto bg-white/95 p-2 rounded-2xl"
+                    : "w-full"
+                }`}
+              >
+                <QuestionImage
+                  src={entry.question.image}
+                  className={entry.question.image.endsWith(".svg") ? "!bg-transparent !rounded-none !mb-0" : "!bg-transparent !mb-0"}
+                  imgClassName="max-h-48 sm:max-h-64 object-contain rounded-2xl"
+                />
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setShowImage(true)}
+                className="font-mn self-start mb-2.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/15 text-xs font-bold text-white/75"
+              >
+                🖼 Зураг харах
+              </button>
+            )
           )}
           {entry.kind === "hazard" && entry.image && (
-            <div className="mb-3 shrink-0">
-              <QuestionImage
-                src={entry.image}
-                className="!bg-transparent !mb-0"
-                imgClassName="max-h-40 sm:max-h-56 object-contain rounded-2xl"
-              />
-            </div>
+            showImage ? (
+              <div className="mb-3 shrink-0">
+                <QuestionImage
+                  src={entry.image}
+                  className="!bg-transparent !mb-0"
+                  imgClassName="max-h-40 sm:max-h-56 object-contain rounded-2xl"
+                />
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setShowImage(true)}
+                className="font-mn self-start mb-2.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/15 text-xs font-bold text-white/75"
+              >
+                🖼 Зураг харах
+              </button>
+            )
           )}
 
           {/* Question Text (white on dark navy) */}

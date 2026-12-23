@@ -20,6 +20,7 @@ export function useLangPrefs() {
   const [showRomaji, setShowRomaji] = useState(false);
   const [showMn, setShowMn] = useState(true);
   const [showEn, setShowEn] = useState(false);
+  const [showImage, setShowImage] = useState(true);
   const [textSize, setTextSize] = useState<TextSize>("md");
   const [loaded, setLoaded] = useState(false);
 
@@ -28,11 +29,12 @@ export function useLangPrefs() {
     try {
       const raw = localStorage.getItem(KEY);
       if (raw) {
-        const v = JSON.parse(raw) as { ja?: boolean; romaji?: boolean; mn?: boolean; en?: boolean; size?: TextSize };
+        const v = JSON.parse(raw) as { ja?: boolean; romaji?: boolean; mn?: boolean; en?: boolean; img?: boolean; size?: TextSize };
         if (typeof v.ja === "boolean") setShowJa(v.ja);
         if (typeof v.romaji === "boolean") setShowRomaji(v.romaji);
         if (typeof v.mn === "boolean") setShowMn(v.mn);
         if (typeof v.en === "boolean") setShowEn(v.en);
+        if (typeof v.img === "boolean") setShowImage(v.img);
         if (v.size && TEXT_SIZES.includes(v.size)) setTextSize(v.size);
       }
     } catch {
@@ -44,11 +46,11 @@ export function useLangPrefs() {
   useEffect(() => {
     if (!loaded) return;
     try {
-      localStorage.setItem(KEY, JSON.stringify({ ja: showJa, romaji: showRomaji, mn: showMn, en: showEn, size: textSize }));
+      localStorage.setItem(KEY, JSON.stringify({ ja: showJa, romaji: showRomaji, mn: showMn, en: showEn, img: showImage, size: textSize }));
     } catch {
       /* ignore */
     }
-  }, [loaded, showJa, showRomaji, showMn, showEn, textSize]);
+  }, [loaded, showJa, showRomaji, showMn, showEn, showImage, textSize]);
 
   function stepTextSize(delta: -1 | 1) {
     setTextSize((cur) => {
@@ -63,6 +65,7 @@ export function useLangPrefs() {
     showRomaji, setShowRomaji,
     showMn, setShowMn,
     showEn, setShowEn,
+    showImage, setShowImage,
     textSize, setTextSize, stepTextSize,
   };
 }
