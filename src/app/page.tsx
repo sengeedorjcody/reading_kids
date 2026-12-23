@@ -105,20 +105,31 @@ export default function HomePage() {
 
   useEffect(() => {
     Promise.all([
-      fetch("/api/home-layout").then((r) => r.json()).catch(() => ({})),
-      fetch("/api/sections").then((r) => r.json()).catch(() => ({})),
+      fetch("/api/home-layout", { cache: "no-store" }).then((r) => r.json()).catch(() => ({})),
+      fetch("/api/sections", { cache: "no-store" }).then((r) => r.json()).catch(() => ({})),
     ]).then(([layoutData, sectionsData]) => {
       const homeHiddenList: string[] = sectionsData.homeHidden ?? sectionsData.hidden ?? [];
       setHiddenHrefs(new Set(homeHiddenList));
 
+      const savedLayout: HomeItem[] = Array.isArray(layoutData.items) ? layoutData.items : [];
+      const folders = savedLayout
+        .filter((i) => i.type === "folder")
+        .map((f) => ({
+          ...f,
+          appHrefs: (f.appHrefs ?? []).filter((h) => APPS_BY_HREF.has(h)),
+        }))
+        .filter((f) => (f.appHrefs ?? []).length > 0);
+      const folderHrefs = new Set(folders.flatMap((f) => f.appHrefs ?? []));
+
       let merged: HomeItem[];
-      if (layoutData.items && layoutData.items.length > 0) {
-        merged = mergeWithDefaults(layoutData.items);
-      } else if (Array.isArray(sectionsData.homeOrder) && sectionsData.homeOrder.length > 0) {
-        const orderedItems: HomeItem[] = sectionsData.homeOrder
-          .filter((h: string) => APPS_BY_HREF.has(h))
+      if (Array.isArray(sectionsData.homeOrder) && sectionsData.homeOrder.length > 0) {
+        // Canonical order from /admin/sections (includes newly added catalog items in their exact slot)
+        const orderedApps: HomeItem[] = sectionsData.homeOrder
+          .filter((h: string) => APPS_BY_HREF.has(h) && !folderHrefs.has(h))
           .map((href: string) => ({ id: href, type: "app" as const, href }));
-        merged = mergeWithDefaults(orderedItems);
+        merged = mergeWithDefaults([...orderedApps, ...folders]);
+      } else if (savedLayout.length > 0) {
+        merged = mergeWithDefaults(savedLayout);
       } else {
         merged = defaultItems();
       }

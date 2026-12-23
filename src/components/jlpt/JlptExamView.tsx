@@ -81,11 +81,42 @@ function StemText({ html }: { html: string }) {
   );
 }
 
+interface KanjiMeaningInfo {
+  kanji: string;
+  mn: string;
+  en: string;
+  onyomi: string;
+  kunyomi: string;
+  strokes?: number;
+}
+
 interface JlptHelpData {
   stem?: { mn?: string; en?: string; romaji?: string };
   passage?: { mn?: string; en?: string; romaji?: string };
   choices?: { mn?: string[]; en?: string[]; romaji?: string[] };
   explanationMn?: string;
+  kanjiInfo?: KanjiMeaningInfo[];
+}
+
+/** Extract unique kanji characters from a question stem, prioritizing underlined <u>...</u> kanji first. */
+function extractQuestionKanji(stemHtml: string): string[] {
+  const seen = new Set<string>();
+  const ordered: string[] = [];
+  const pushKanji = (text: string) => {
+    for (const ch of text) {
+      if (/[\u4e00-\u9faf]/.test(ch) && !seen.has(ch)) {
+        seen.add(ch);
+        ordered.push(ch);
+      }
+    }
+  };
+  const uRegex = /<u>([\s\S]*?)<\/u>/gi;
+  let m: RegExpExecArray | null;
+  while ((m = uRegex.exec(stemHtml)) !== null) {
+    pushKanji(stripHtml(m[1]));
+  }
+  pushKanji(stripHtml(stemHtml));
+  return ordered.slice(0, 8);
 }
 
 const HELP_PREFS_KEY = "jlptHelpPrefs.v1";
@@ -164,9 +195,11 @@ export default function JlptExamView({
     setShowHint(false);
   }, [idx]);
 
-  // Fetch MN / EN / Romaji help on demand and cache per question
+  // Fetch MN / EN / Romaji / Kanji meanings on demand and cache per question
   useEffect(() => {
-    const needAny = showMn || showEn || showRomaji;
+    const kanjiChars = extractQuestionKanji(q.stemHtml);
+    const wantKanji = showHint && kanjiChars.length > 0;
+    const needAny = showMn || showEn || showRomaji || wantKanji;
     if (!needAny) {
       setHelpData(helpCacheRef.current.get(q.id) ?? null);
       setHelpLoading(false);
@@ -177,8 +210,9 @@ export default function JlptExamView({
     const hasMn = !showMn || cached?.stem?.mn !== undefined;
     const hasEn = !showEn || cached?.stem?.en !== undefined;
     const hasRomaji = !showRomaji || cached?.stem?.romaji !== undefined;
+    const hasKanji = !wantKanji || cached?.kanjiInfo !== undefined;
 
-    if (cached && hasMn && hasEn && hasRomaji) {
+    if (cached && hasMn && hasEn && hasRomaji && hasKanji) {
       setHelpData(cached);
       setHelpLoading(false);
       return;
@@ -194,9 +228,11 @@ export default function JlptExamView({
         passage: q.passageText,
         choices: q.choices,
         explanation: q.explanation,
+        kanjiChars: wantKanji && !hasKanji ? kanjiChars : undefined,
         needMn: showMn && !hasMn,
         needEn: showEn && !hasEn,
         needRomaji: showRomaji && !hasRomaji,
+        needKanji: wantKanji && !hasKanji,
       }),
     })
       .then((res) => (res.ok ? (res.json() as Promise<JlptHelpData>) : null))
@@ -204,7 +240,10 @@ export default function JlptExamView({
         if (cancelled || !incoming) return;
         const prev = helpCacheRef.current.get(q.id) ?? {};
         const merged: JlptHelpData = {
-          stem: { ...prev.stem, ...incoming.stem },
+          stem:
+            prev.stem || incoming.stem
+              ? { ...prev.stem, ...incoming.stem }
+              : undefined,
           passage:
             prev.passage || incoming.passage
               ? { ...prev.passage, ...incoming.passage }
@@ -214,6 +253,7 @@ export default function JlptExamView({
               ? { ...prev.choices, ...incoming.choices }
               : undefined,
           explanationMn: incoming.explanationMn ?? prev.explanationMn,
+          kanjiInfo: incoming.kanjiInfo ?? prev.kanjiInfo,
         };
         helpCacheRef.current.set(q.id, merged);
         setHelpData(merged);
@@ -228,7 +268,17 @@ export default function JlptExamView({
     return () => {
       cancelled = true;
     };
-  }, [q.id, q.stemHtml, q.passageText, q.choices, q.explanation, showMn, showEn, showRomaji]);
+  }, [
+    q.id,
+    q.stemHtml,
+    q.passageText,
+    q.choices,
+    q.explanation,
+    showMn,
+    showEn,
+    showRomaji,
+    showHint,
+  ]);
 
   const submitNow = useCallback(() => {
     if (finishedRef.current) return;
@@ -477,11 +527,11 @@ export default function JlptExamView({
           )}
         </div>
 
-        {/* Toggleable Hint / Explanation Card */}
+        {/* Toggleable Hint / Kanji Meanings & Explanation Card */}
         {showHint && (
-          <div className="rounded-2xl border border-emerald-400/35 bg-emerald-950/35 p-4 text-xs sm:text-sm space-y-1.5">
+          <div className="rounded-2xl border border-emerald-400/35 bg-emerald-950/35 p-4 text-xs sm:text-sm space-y-3">
             <div className="font-bold text-emerald-300 flex items-center justify-between">
-              <span>💡 Тусламж / Тайлбар</span>
+              <span>💡 Тусламж・Ханзны утга</span>
               <button
                 type="button"
                 onClick={() => setShowHint(false)}
@@ -490,20 +540,78 @@ export default function JlptExamView({
                 ✕
               </button>
             </div>
-            {q.explanation ? (
-              <>
+
+            {/* Kanji Meanings Breakdown */}
+            {helpData?.kanjiInfo && helpData.kanjiInfo.length > 0 && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {helpData.kanjiInfo.map((k) => {
+                  const hideReading =
+                    q.category === "moji" && q.mondai === 1 && !isAnswered;
+                  return (
+                    <div
+                      key={k.kanji}
+                      className="flex items-start gap-3 rounded-xl border border-white/10 bg-slate-900/60 p-2.5"
+                    >
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-500/20 border border-amber-400/40 text-2xl font-bold text-amber-200 font-jp">
+                        {k.kanji}
+                      </div>
+                      <div className="min-w-0 flex-1 space-y-0.5">
+                        {k.mn && (
+                          <div className="font-bold text-amber-200 leading-snug">
+                            🇲🇳 {k.mn}
+                          </div>
+                        )}
+                        {k.en && (
+                          <div className="text-[11px] text-sky-200/90 leading-snug">
+                            🇬🇧 {k.en}
+                          </div>
+                        )}
+                        {!hideReading && (k.onyomi || k.kunyomi) && (
+                          <div className="text-[11px] text-slate-300 font-jp pt-0.5">
+                            {k.onyomi && <span className="mr-2">音: {k.onyomi}</span>}
+                            {k.kunyomi && <span>訓: {k.kunyomi}</span>}
+                          </div>
+                        )}
+                        {k.strokes && (
+                          <div className="text-[10px] text-slate-400">
+                            {k.strokes} зурлага
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            {helpLoading && !helpData?.kanjiInfo && (
+              <div className="text-xs text-slate-300 animate-pulse">
+                Ханзны утга ачааллаж байна...
+              </div>
+            )}
+
+            {/* Question Explanation (shown after answering on reading questions, or immediately on other questions) */}
+            {q.explanation && !(q.category === "moji" && q.mondai === 1 && !isAnswered) && (
+              <div className="pt-2 border-t border-white/10 space-y-1">
+                <div className="text-[11px] font-semibold text-emerald-300/90">
+                  📝 Тайлбар
+                </div>
                 <div className="text-slate-100 leading-relaxed">{q.explanation}</div>
                 {showMn && helpData?.explanationMn && (
-                  <div className="text-amber-200/90 leading-relaxed pt-1 border-t border-white/10">
+                  <div className="text-amber-200/90 leading-relaxed pt-1">
                     🇲🇳 {helpData.explanationMn}
                   </div>
                 )}
-              </>
-            ) : (
-              <div className="text-slate-300">
-                Энэ асуултад нэмэлт тайлбар байхгүй байна. Дээрх 🇲🇳 Монгол / 🇬🇧 English / Aa Romaji товчоор орчуулга болон дуудлагыг харна уу.
               </div>
             )}
+
+            {!q.explanation &&
+              (!helpData?.kanjiInfo || helpData.kanjiInfo.length === 0) &&
+              !helpLoading && (
+                <div className="text-slate-300">
+                  Энэ асуултад ханз болон нэмэлт тайлбар алга. Дээрх 🇲🇳 Монгол / 🇬🇧 English / Aa Romaji товчоор орчуулгыг харна уу.
+                </div>
+              )}
           </div>
         )}
 

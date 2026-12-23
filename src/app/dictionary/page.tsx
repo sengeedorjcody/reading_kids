@@ -219,7 +219,7 @@ export default function DictionaryPage() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search in Japanese, romaji, or English..."
-          className="w-full pl-12 pr-4 py-4 text-lg border-2 border-gray-200 rounded-2xl focus:border-purple-400 focus:outline-none"
+          className="w-full pl-12 pr-12 py-4 text-lg bg-white text-gray-900 placeholder:text-gray-400 border-2 border-gray-200 rounded-2xl focus:border-purple-400 focus:outline-none"
         />
         {search && (
           <button
