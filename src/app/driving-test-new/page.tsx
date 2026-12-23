@@ -763,7 +763,7 @@ export default function DrivingTestNewPage() {
             showImage ? (
               <div
                 className={`mb-3 shrink-0 ${
-                  entry.question.image.includes("/signal-")
+                  /\/(signal|mark|diag|compare)-/.test(entry.question.image)
                     ? "max-w-[260px] sm:max-w-[300px] mx-auto"
                     : entry.question.image.endsWith(".svg")
                     ? "max-w-[155px] sm:max-w-[185px] mx-auto bg-white/95 p-2 rounded-2xl"

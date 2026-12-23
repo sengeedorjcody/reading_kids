@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" width="260" height="220">
+    <rect x="8" y="8" width="244" height="204" rx="14" fill="#5A636E"/>
+    
+    <line x1="40" y1="16" x2="40" y2="204" stroke="#FFFFFF" stroke-width="6"/>
+    <line x1="220" y1="16" x2="220" y2="204" stroke="#FFFFFF" stroke-width="6" stroke-dasharray="18 14"/>
+    <text x="130" y="90" text-anchor="middle" font-family="Hiragino Kaku Gothic ProN, sans-serif" font-weight="900" font-size="44" fill="#FFFFFF">バス</text>
+    <text x="130" y="156" text-anchor="middle" font-family="Hiragino Kaku Gothic ProN, sans-serif" font-weight="900" font-size="44" fill="#FFFFFF">優先</text>
+  
+  </svg>

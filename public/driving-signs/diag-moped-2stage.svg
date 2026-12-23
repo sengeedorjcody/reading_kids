@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" width="300" height="220">
+    <rect x="8" y="8" width="284" height="204" rx="14" fill="#5A636E"/>
+    
+    <!-- 3-lane vertical + horizontal intersection -->
+    <rect x="8" y="64" width="284" height="92" fill="#5A636E"/>
+    <rect x="92" y="8" width="116" height="204" fill="#5A636E"/>
+    <!-- Lane lines -->
+    <line x1="118" y1="156" x2="118" y2="212" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="8 6"/>
+    <line x1="144" y1="156" x2="144" y2="212" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="8 6"/>
+    <line x1="168" y1="156" x2="168" y2="212" stroke="#FACC15" stroke-width="3"/>
+    <!-- Green signal C on far right -->
+    <rect x="234" y="74" width="38" height="16" rx="4" fill="#1E293B"/>
+    <circle cx="242" cy="82" r="5" fill="#00B67A"/>
+    <text x="254" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="16" fill="#FACC15">C</text>
+    <!-- Path A -> B -> right -->
+    <circle cx="104" cy="186" r="10" fill="#38BDF8"/>
+    <text x="80" y="192" font-family="Arial, sans-serif" font-weight="900" font-size="18" fill="#FACC15">A</text>
+    <path d="M104 176 L104 92 L226 92" fill="none" stroke="#38BDF8" stroke-width="5" stroke-dasharray="8 5"/>
+    <path d="M214 82 L230 92 L214 102" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="104" cy="92" r="8" fill="#FACC15"/>
+    <text x="82" y="90" font-family="Arial, sans-serif" font-weight="900" font-size="18" fill="#FACC15">B</text>
+  
+  </svg>

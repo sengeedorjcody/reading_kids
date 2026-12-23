@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" width="260" height="220">
+    <rect x="8" y="8" width="244" height="204" rx="14" fill="#5A636E"/>
+    
+    <line x1="16" y1="62" x2="244" y2="62" stroke="#FFFFFF" stroke-width="8"/>
+    <line x1="16" y1="158" x2="244" y2="158" stroke="#FFFFFF" stroke-width="8"/>
+    <!-- White bicycle silhouette in center -->
+    <circle cx="96" cy="126" r="18" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+    <circle cx="164" cy="126" r="18" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+    <path d="M96 126 L122 98 L152 98 L164 126 M122 98 L130 126 L96 126 M152 98 L146 86 L160 86" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  </svg>

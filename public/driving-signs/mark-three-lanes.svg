@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" width="300" height="220">
+    <rect x="8" y="8" width="284" height="204" rx="14" fill="#5A636E"/>
+    
+    <line x1="104" y1="16" x2="104" y2="204" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="14 10"/>
+    <line x1="196" y1="16" x2="196" y2="204" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="14 10"/>
+    <!-- Left lane: left arrow -->
+    <path d="M68 176 L68 106 Q68 88 52 88 L36 88 M48 74 L32 88 L48 102" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Middle lane: straight arrow -->
+    <path d="M150 176 L150 56 M134 76 L150 52 L166 76" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Right lane: right arrow -->
+    <path d="M232 176 L232 106 Q232 88 248 88 L264 88 M252 74 L268 88 L252 102" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  </svg>

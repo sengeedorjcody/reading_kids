@@ -154,9 +154,10 @@ const IMAGE_NOS: Record<number, number[]> = {
   517: Array.from({ length: 40 }, (_, i) => i + 1),
   518: Array.from({ length: 40 }, (_, i) => i + 1),
 };
-// Crisp full-color local SVG replacements for black-and-white scanned PDF traffic signals/signs
-// where color (red / yellow / green / blue) is required to answer the question accurately.
-const LOCAL_SIGNAL_OVERRIDES: Record<string, string> = {
+// Crisp neutral full-color local SVG figures for "shown in the figure" questions
+// (replaces B&W scanned traffic signals and AI-generated illustrations that spoiled answers).
+const LOCAL_FIGURE_OVERRIDES: Record<string, string> = {
+  // Color traffic signals & signs (replacing B&W scans)
   "503-2": "/driving-signs/signal-flashing-red.svg",
   "504-2": "/driving-signs/signal-flashing-yellow.svg",
   "505-6": "/driving-signs/signal-red-green-right.svg",
@@ -168,10 +169,46 @@ const LOCAL_SIGNAL_OVERRIDES: Record<string, string> = {
   "511-29": "/driving-signs/signal-red-green-up.svg",
   "513-12": "/driving-signs/519-9.svg",
   "513-30": "/driving-signs/sign-left-turn-ok.svg",
+  // Neutral pavement markings, signs & diagrams (replacing spoiler illustrations on FIGURE_NOS)
+  "507-22": "/driving-signs/mark-straight-left.svg",
+  "507-42": "/driving-signs/mark-no-entry-zone.svg",
+  "507-47": "/driving-signs/compare-overtake-sign-mark.svg",
+  "508-3": "/driving-signs/mark-straight-only.svg",
+  "508-21": "/driving-signs/mark-bus-priority.svg",
+  "508-30": "/driving-signs/mark-no-entry-zone.svg",
+  "509-11": "/driving-signs/mark-obstacle-ahead.svg",
+  "509-20": "/driving-signs/mark-straight-left.svg",
+  "509-27": "/driving-signs/diag-moped-2stage.svg",
+  "510-11": "/driving-signs/mark-lane-change-ab.svg",
+  "510-37": "/driving-signs/mark-no-stop-zone.svg",
+  "510-43": "/driving-signs/mark-speed50-end.svg",
+  "511-20": "/driving-signs/diag-crosswalk-xy.svg",
+  "511-26": "/driving-signs/diag-moped-direct.svg",
+  "511-43": "/driving-signs/mark-speed50.svg",
+  "511-50": "/driving-signs/compare-uturn-start-end.svg",
+  "512-5": "/driving-signs/mark-no-stop-zone.svg",
+  "512-38": "/driving-signs/519-23.svg",
+  "513-8": "/driving-signs/mark-three-lanes.svg",
+  "513-18": "/driving-signs/sign-parking-6m.svg",
+  "513-37": "/driving-signs/mark-lane-change-ab.svg",
+  "513-51": "/driving-signs/mark-right-turn-guide.svg",
+  "514-6": "/driving-signs/mark-uturn-end.svg",
+  "514-10": "/driving-signs/519-23.svg",
+  "514-34": "/driving-signs/519-12.svg",
+  "514-37": "/driving-signs/diag-signal-ab.svg",
+  "514-54": "/driving-signs/diag-merge-ab.svg",
+  "514-65": "/driving-signs/mark-curve-white-dashed.svg",
+  "514-72": "/driving-signs/519-3.svg",
+  "515-2": "/driving-signs/mark-yellow-curb-dashed.svg",
+  "515-6": "/driving-signs/519-24.svg",
+  "515-34": "/driving-signs/mark-bicycle-crossing.svg",
+  "515-55": "/driving-signs/mark-right-turn-abc.svg",
+  "515-61": "/driving-signs/519-24.svg",
+  "515-66": "/driving-signs/mark-bus-exclusive.svg",
 };
 
 function imageUrl(item: number, no: number): string | undefined {
-  const override = LOCAL_SIGNAL_OVERRIDES[`${item}-${no}`];
+  const override = LOCAL_FIGURE_OVERRIDES[`${item}-${no}`];
   if (override) return override;
   if (item === 519 && no >= 1 && no <= 24) return `/driving-signs/519-${no}.svg`;
   if (!IMAGE_BASE || !IMAGE_NOS[item]?.includes(no)) return undefined;

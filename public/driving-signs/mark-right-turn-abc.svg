@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200">
+    <rect x="8" y="8" width="284" height="184" rx="14" fill="#5A636E"/>
+    
+    <!-- A: Center diamond -->
+    <text x="58" y="42" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="22" fill="#FACC15">A</text>
+    <polygon points="58,76 84,116 58,156 32,116" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+    <!-- B: Curved dashed arc -->
+    <text x="150" y="42" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="22" fill="#FACC15">B</text>
+    <path d="M126 164 Q128 96 178 96" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-dasharray="12 10"/>
+    <!-- C: Curved arrow -->
+    <text x="242" y="42" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="22" fill="#FACC15">C</text>
+    <path d="M220 164 Q222 96 266 96 M252 82 L270 96 L252 110" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  </svg>

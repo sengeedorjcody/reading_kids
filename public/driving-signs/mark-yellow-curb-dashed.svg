@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" width="260" height="220">
+    <rect x="8" y="8" width="244" height="204" rx="14" fill="#5A636E"/>
+    
+    <!-- Sidewalk on left -->
+    <rect x="8" y="8" width="90" height="204" rx="10" fill="#CBD5E1"/>
+    <!-- Yellow dashed line along curb edge -->
+    <line x1="98" y1="20" x2="98" y2="200" stroke="#FACC15" stroke-width="12" stroke-dasharray="26 18"/>
+    <text x="53" y="118" text-anchor="middle" font-family="Hiragino Kaku Gothic ProN, sans-serif" font-weight="800" font-size="20" fill="#334155">歩道</text>
+  
+  </svg>
