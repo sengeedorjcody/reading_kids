@@ -207,10 +207,10 @@ export default function JlptExamView({
     }
 
     const cached = helpCacheRef.current.get(q.id);
-    const hasMn = !showMn || cached?.stem?.mn !== undefined;
-    const hasEn = !showEn || cached?.stem?.en !== undefined;
-    const hasRomaji = !showRomaji || cached?.stem?.romaji !== undefined;
-    const hasKanji = !wantKanji || cached?.kanjiInfo !== undefined;
+    const hasMn = !showMn || Boolean(cached?.stem?.mn);
+    const hasEn = !showEn || Boolean(cached?.stem?.en);
+    const hasRomaji = !showRomaji || Boolean(cached?.stem?.romaji);
+    const hasKanji = !wantKanji || Boolean(cached?.kanjiInfo?.length);
 
     if (cached && hasMn && hasEn && hasRomaji && hasKanji) {
       setHelpData(cached);
@@ -681,15 +681,17 @@ export default function JlptExamView({
             )}
           </div>
 
-          {(showRomaji || showMn || showEn) && helpData?.stem && (
+          {((showRomaji && helpData?.stem?.romaji) ||
+            (showMn && helpData?.stem?.mn) ||
+            (showEn && helpData?.stem?.en)) && (
             <div className="pt-2 border-t border-white/10 space-y-1 text-xs sm:text-sm leading-snug">
-              {showRomaji && helpData.stem.romaji && (
+              {showRomaji && helpData?.stem?.romaji && (
                 <div className="text-violet-200/90 italic">{helpData.stem.romaji}</div>
               )}
-              {showMn && helpData.stem.mn && (
+              {showMn && helpData?.stem?.mn && (
                 <div className="text-amber-200/95">🇲🇳 {helpData.stem.mn}</div>
               )}
-              {showEn && helpData.stem.en && (
+              {showEn && helpData?.stem?.en && (
                 <div className="text-sky-200/90">🇬🇧 {helpData.stem.en}</div>
               )}
             </div>
