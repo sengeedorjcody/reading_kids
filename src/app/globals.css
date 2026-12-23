@@ -10,9 +10,12 @@
   --ink: #2d1f0e;
 }
 
-/* Smooth scrolling */
+/* Smooth scrolling & prevent white overscroll bounce on iOS/mobile */
 html {
   scroll-behavior: smooth;
+  background-color: #1a1a2e;
+  overscroll-behavior: none;
+  overflow-x: hidden;
 }
 
 /* Japanese font rendering */
@@ -22,6 +25,9 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   color: #ffffff;
+  background-color: #1a1a2e;
+  overscroll-behavior: none;
+  overflow-x: hidden;
 }
 
 /* ── Dark-theme: white cards restore dark text for readability ── */

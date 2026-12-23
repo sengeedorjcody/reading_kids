@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
-    statusBarStyle: "default",
+    statusBarStyle: "black-translucent",
     title: "Reading Kids",
   },
   icons: {
@@ -24,7 +24,8 @@ export const metadata: Metadata = {
 
 // Next 14 wants themeColor in `viewport`, not `metadata`.
 export const viewport: Viewport = {
-  themeColor: "#0f3460",
+  themeColor: "#1a1a2e",
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
@@ -58,7 +59,7 @@ export default function RootLayout({
         <AuthSessionProvider>
           <DevInspector>
             <NavigationLoader />
-            <main className="min-h-screen">{children}</main>
+            <main className="min-h-[100dvh]">{children}</main>
 
             <BottomNav />
           </DevInspector>
