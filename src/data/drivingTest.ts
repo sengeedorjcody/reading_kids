@@ -269,11 +269,24 @@ const LOCAL_FIGURE_OVERRIDES: Record<string, string> = {
   "515-78": "/driving-signs/sign-merge-left.svg",
 };
 
+// Item 303's non-figure S3 uploads (13..45) were shifted +1 along the non-figure sequence
+// because 303-12 was duplicated into 303-13 (and 303-46 was omitted). Map each question to its true S3 key.
+const ITEM303_S3_REMAP: Record<number, number | null> = {
+  13: 14, 14: 15, 15: 16, 16: 17, 17: 18, 18: 19, 19: 20, 20: 21, 21: 22, 22: 23, 23: 24, 24: 25, 25: 26,
+  26: 28, 28: 29, 29: 30, 30: 31, 31: 32, 32: 33, 33: 34, 34: 35,
+  35: 37, 37: 38, 38: 39, 39: 40, 40: 41, 41: 42, 42: 43, 43: 44, 44: 45, 45: 46,
+  46: null,
+};
+
 function imageUrl(item: number, no: number): string | undefined {
   const override = LOCAL_FIGURE_OVERRIDES[`${item}-${no}`];
   if (override) return override;
   if (item === 519 && no >= 1 && no <= 24) return `/driving-signs/519-${no}.svg`;
   if (!IMAGE_BASE || !IMAGE_NOS[item]?.includes(no)) return undefined;
+  if (item === 303 && no in ITEM303_S3_REMAP) {
+    const mapped = ITEM303_S3_REMAP[no];
+    return mapped === null ? undefined : `${IMAGE_BASE}/303-${mapped}.jpeg`;
+  }
   return `${IMAGE_BASE}/${item}-${no}.jpeg`;
 }
 
