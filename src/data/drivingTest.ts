@@ -166,6 +166,7 @@ const LOCAL_FIGURE_OVERRIDES: Record<string, string> = {
   "508-26": "/driving-signs/signal-red-yellow-left.svg",
   "509-26": "/driving-signs/signal-red-green-right.svg",
   "510-16": "/driving-signs/signal-green.svg",
+  "510-34": "/driving-signs/compare-three-red-signals.svg",
   "511-29": "/driving-signs/signal-red-green-up.svg",
   "513-12": "/driving-signs/519-9.svg",
   "513-30": "/driving-signs/sign-left-turn-ok.svg",
