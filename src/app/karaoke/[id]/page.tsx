@@ -114,6 +114,7 @@ export default function KaraokePlayerPage({
 
   const [currentTime, setCurrentTime] = useState(0);
   const [tracks, setTracks] = useState<TrackVisibility>(DEFAULT_VISIBILITY);
+  const [showDict, setShowDict] = useState(true);
   const [selection, setSelection] = useState<Selection | null>(null);
   const [dictEntry, setDictEntry] = useState<DictEntry | null>(null);
   const [lookupLoading, setLookupLoading] = useState(false);
@@ -145,8 +146,20 @@ export default function KaraokePlayerPage({
           mn: parsed.mn ?? true,
         });
       }
+      const savedDict = localStorage.getItem("karaoke-show-dict");
+      if (savedDict !== null) setShowDict(savedDict === "true");
     } catch {}
   }, []);
+
+  const toggleDict = () => {
+    setShowDict((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem("karaoke-show-dict", String(next));
+      } catch {}
+      return next;
+    });
+  };
 
   const toggleTrack = (key: keyof TrackVisibility) => {
     setTracks((prev) => {
@@ -311,6 +324,7 @@ export default function KaraokePlayerPage({
       }
 
       const fallback = candidates[candidates.length - 1];
+      setShowDict(true);
       setSelection({
         lineIndex,
         tokenStart: tokenIndex,
@@ -428,8 +442,21 @@ export default function KaraokePlayerPage({
           })}
         </div>
 
-        {/* SRT download + prev/next controls */}
+        {/* Dict toggle + SRT download + prev/next controls */}
         <div className="flex items-center gap-1 flex-shrink-0">
+          <button
+            type="button"
+            onClick={toggleDict}
+            aria-pressed={showDict}
+            title={showDict ? "Толь бичиг хаах" : "Толь бичиг нээх"}
+            className={`font-mn px-2.5 h-8 rounded-xl flex items-center justify-center text-xs font-bold border transition-all active:scale-95 ${
+              showDict
+                ? "bg-amber-500/25 text-amber-200 border-amber-400/40"
+                : "bg-white/5 text-white/45 border-white/10"
+            }`}
+          >
+            📖 Толь
+          </button>
           {song.srtUrl && (
             <a
               href={song.srtUrl}
@@ -541,9 +568,9 @@ export default function KaraokePlayerPage({
                       : "1px solid rgba(255,255,255,0.05)",
                   }}
                 >
-                  <div className="flex items-start gap-2">
+                  <div className="flex items-center justify-between gap-2 mb-1">
                     <span
-                      className={`text-[10px] font-mono font-bold mt-1 px-1.5 py-0.5 rounded flex-shrink-0 ${
+                      className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded ${
                         isActive
                           ? "bg-pink-500/40 text-pink-100"
                           : "bg-white/5 text-white/35"
@@ -551,83 +578,6 @@ export default function KaraokePlayerPage({
                     >
                       {formatTime(line.start)}
                     </span>
-
-                    <div className="flex-1 min-w-0 space-y-1">
-                      {/* Japanese line with tappable words */}
-                      {tracks.ja && (
-                        <div className="flex flex-wrap items-baseline leading-relaxed">
-                          {tokens.map((tok, ti) => {
-                            const isSelected =
-                              !!selection &&
-                              selection.lineIndex === i &&
-                              ti >= selection.tokenStart &&
-                              ti < selection.tokenEnd;
-                            return (
-                              <span
-                                key={ti}
-                                onClick={
-                                  tok.isWord
-                                    ? (e) => {
-                                        e.stopPropagation();
-                                        lookupAt(i, tokens, ti);
-                                      }
-                                    : undefined
-                                }
-                                className={`font-bold rounded px-0.5 transition-all whitespace-pre ${
-                                  tok.isWord
-                                    ? "cursor-pointer hover:bg-white/10"
-                                    : ""
-                                }`}
-                                style={{
-                                  color: isActive
-                                    ? "#ffffff"
-                                    : "rgba(255,255,255,0.78)",
-                                  fontSize: isActive ? 19 : 16,
-                                  background: isSelected
-                                    ? "rgba(251,191,36,0.38)"
-                                    : "transparent",
-                                }}
-                              >
-                                {tok.text}
-                              </span>
-                            );
-                          })}
-                        </div>
-                      )}
-
-                      {/* Romaji */}
-                      {tracks.romaji && (
-                        <p
-                          className={`text-xs sm:text-sm font-medium leading-snug ${
-                            isActive ? "text-pink-200" : "text-pink-300/60"
-                          }`}
-                        >
-                          {line.romaji}
-                        </p>
-                      )}
-
-                      {/* English */}
-                      {tracks.en && (
-                        <p
-                          className={`text-xs sm:text-sm leading-snug ${
-                            isActive ? "text-sky-200" : "text-sky-200/55"
-                          }`}
-                        >
-                          {line.en}
-                        </p>
-                      )}
-
-                      {/* Mongolian */}
-                      {tracks.mn && (
-                        <p
-                          className={`font-mn text-xs sm:text-sm leading-snug ${
-                            isActive ? "text-emerald-200" : "text-emerald-300/60"
-                          }`}
-                        >
-                          {line.mn}
-                        </p>
-                      )}
-                    </div>
 
                     {/* Speak Japanese line button */}
                     <button
@@ -637,10 +587,87 @@ export default function KaraokePlayerPage({
                         speak(line.ja.replace(/\s+/g, ""));
                       }}
                       title="Япон дуудлага сонсох"
-                      className="w-7 h-7 rounded-lg flex items-center justify-center text-xs text-white/50 hover:text-white hover:bg-white/10 active:scale-90 flex-shrink-0 transition-all"
+                      className="w-6 h-6 rounded-lg flex items-center justify-center text-xs text-white/50 hover:text-white hover:bg-white/10 active:scale-90 transition-all"
                     >
                       🔊
                     </button>
+                  </div>
+
+                  <div className="w-full space-y-1">
+                    {/* Japanese line with tappable words */}
+                    {tracks.ja && (
+                      <div className="flex flex-wrap items-baseline leading-relaxed">
+                        {tokens.map((tok, ti) => {
+                          const isSelected =
+                            !!selection &&
+                            selection.lineIndex === i &&
+                            ti >= selection.tokenStart &&
+                            ti < selection.tokenEnd;
+                          return (
+                            <span
+                              key={ti}
+                              onClick={
+                                tok.isWord
+                                  ? (e) => {
+                                      e.stopPropagation();
+                                      lookupAt(i, tokens, ti);
+                                    }
+                                  : undefined
+                              }
+                              className={`font-bold rounded px-0.5 transition-all whitespace-pre ${
+                                tok.isWord
+                                  ? "cursor-pointer hover:bg-white/10"
+                                  : ""
+                              }`}
+                              style={{
+                                color: isActive
+                                  ? "#ffffff"
+                                  : "rgba(255,255,255,0.78)",
+                                fontSize: isActive ? 19 : 16,
+                                background: isSelected
+                                  ? "rgba(251,191,36,0.38)"
+                                  : "transparent",
+                              }}
+                            >
+                              {tok.text}
+                            </span>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    {/* Romaji */}
+                    {tracks.romaji && (
+                      <p
+                        className={`text-xs sm:text-sm font-medium leading-snug ${
+                          isActive ? "text-pink-200" : "text-pink-300/60"
+                        }`}
+                      >
+                        {line.romaji}
+                      </p>
+                    )}
+
+                    {/* English */}
+                    {tracks.en && (
+                      <p
+                        className={`text-xs sm:text-sm leading-snug ${
+                          isActive ? "text-sky-200" : "text-sky-200/55"
+                        }`}
+                      >
+                        {line.en}
+                      </p>
+                    )}
+
+                    {/* Mongolian */}
+                    {tracks.mn && (
+                      <p
+                        className={`font-mn text-xs sm:text-sm leading-snug ${
+                          isActive ? "text-emerald-200" : "text-emerald-300/60"
+                        }`}
+                      >
+                        {line.mn}
+                      </p>
+                    )}
                   </div>
                 </div>
               );
@@ -648,7 +675,8 @@ export default function KaraokePlayerPage({
           )}
         </div>
 
-        {/* 3. Dictionary Column (always visible on desktop; compact drawer on mobile when a word is tapped) */}
+        {/* 3. Dictionary Column (toggleable; compact drawer on mobile when a word is tapped) */}
+        {showDict && (
         <div
           className={`${
             selection ? "block" : "hidden min-[900px]:block"
@@ -683,8 +711,9 @@ export default function KaraokePlayerPage({
                   </button>
                 </div>
                 <button
-                  onClick={() => setSelection(null)}
-                  className="min-[900px]:hidden w-7 h-7 rounded-lg bg-white/10 text-white/70 text-xs flex items-center justify-center"
+                  onClick={() => { setSelection(null); if (!isDesktop) setShowDict(false); }}
+                  title="Хаах"
+                  className="w-7 h-7 rounded-lg bg-white/10 text-white/70 hover:text-white text-xs flex items-center justify-center"
                 >
                   ✕
                 </button>
@@ -728,6 +757,7 @@ export default function KaraokePlayerPage({
             </div>
           )}
         </div>
+        )}
       </div>
     </div>
   );
