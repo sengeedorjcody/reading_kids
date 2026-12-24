@@ -4,6 +4,10 @@ import { authOptions } from "@/lib/auth";
 import { connectDB } from "@/lib/db/mongoose";
 import Reel from "@/lib/db/models/Reel";
 import { parseFacebookReelUrl, type ParsedFacebookReel } from "@/lib/reels/parseFacebookReelUrl";
+import { fetchFacebookPluginData } from "@/lib/reels/fetchFacebookPluginData";
+import { inferReelCategory } from "@/constants/reelCategories";
+
+export const dynamic = "force-dynamic";
 
 async function resolveShareLink(parsed: ParsedFacebookReel): Promise<ParsedFacebookReel> {
   if (!parsed.needsRedirectResolve) return parsed;
@@ -34,7 +38,15 @@ async function resolveShareLink(parsed: ParsedFacebookReel): Promise<ParsedFaceb
 export async function GET(req: NextRequest) {
   await connectDB();
   const { searchParams } = new URL(req.url);
-  const filter = searchParams.get("all") === "true" ? {} : { isActive: true };
+  const filter: Record<string, unknown> =
+    searchParams.get("all") === "true" ? {} : { isActive: true };
+
+  const channel = searchParams.get("channel");
+  if (channel) filter.channel = channel;
+
+  const category = searchParams.get("category");
+  if (category) filter.category = category;
+
   const reels = await Reel.find(filter).sort({ order: 1, createdAt: -1 }).lean();
   return NextResponse.json(JSON.parse(JSON.stringify(reels)));
 }
@@ -61,6 +73,9 @@ export async function POST(req: NextRequest) {
   }
 
   const title = typeof body.title === "string" ? body.title.trim() : "";
+  const explicitChannel = typeof body.channel === "string" ? body.channel.trim() : "";
+  const explicitCategory = typeof body.category === "string" ? body.category.trim() : "";
+
   const created = [];
   const existing = [];
   const invalid: string[] = [];
@@ -80,10 +95,32 @@ export async function POST(req: NextRequest) {
       continue;
     }
 
+    // Auto-extract channel & caption when adding small batches (<= 15 links)
+    let detectedChannel = "";
+    let detectedCaption = "";
+    if ((!explicitChannel || !explicitCategory) && cleanedInputs.length <= 15) {
+      const meta = await fetchFacebookPluginData(resolved.canonicalUrl);
+      detectedChannel = meta.channel ?? "";
+      detectedCaption = meta.caption ?? "";
+    }
+
+    const finalTitle = cleanedInputs.length === 1 ? title : "";
+    const finalChannel = explicitChannel || detectedChannel;
+    const finalCategory =
+      explicitCategory ||
+      inferReelCategory({
+        title: finalTitle,
+        caption: detectedCaption,
+        channel: finalChannel,
+      });
+
     const doc = await Reel.create({
       url: resolved.canonicalUrl,
       reelId: resolved.reelId,
-      title: cleanedInputs.length === 1 ? title : "",
+      title: finalTitle,
+      channel: finalChannel,
+      category: finalCategory,
+      caption: detectedCaption,
       order: typeof body.order === "number" ? body.order : 0,
       isActive: true,
     });

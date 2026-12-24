@@ -171,11 +171,11 @@ export default function JlptWordPopup({ word, onClose }: JlptWordPopupProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/65 p-3 sm:p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/65 p-3 sm:p-4 backdrop-blur-sm lg:inset-auto lg:top-20 lg:right-5 lg:w-[360px] lg:bg-transparent lg:p-0 lg:backdrop-blur-none"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md rounded-3xl border border-white/15 bg-[#161c38] p-5 text-white shadow-2xl space-y-3.5 animate-in fade-in slide-in-from-bottom-4 duration-150"
+        className="w-full max-w-md lg:max-w-none rounded-3xl border border-white/15 bg-[#161c38]/95 lg:backdrop-blur-md p-5 text-white shadow-2xl space-y-3.5 animate-in fade-in slide-in-from-bottom-4 lg:slide-in-from-top-2 duration-150"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
