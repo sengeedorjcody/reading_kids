@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+    <rect x="20" y="20" width="200" height="200" rx="16" fill="#005BAC"/>
+    <rect x="28" y="28" width="184" height="184" rx="10" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+    
+    <rect x="76" y="48" width="88" height="72" rx="12" fill="#FFFFFF"/>
+    <rect x="88" y="60" width="64" height="28" rx="4" fill="#005BAC"/>
+    <circle cx="94" cy="104" r="6" fill="#005BAC"/>
+    <circle cx="146" cy="104" r="6" fill="#005BAC"/>
+    <line x1="94" y1="126" x2="78" y2="152" stroke="#FFFFFF" stroke-width="7"/>
+    <line x1="146" y1="126" x2="162" y2="152" stroke="#FFFFFF" stroke-width="7"/>
+    <text x="120" y="190" text-anchor="middle" font-family="Hiragino Kaku Gothic ProN, sans-serif" font-weight="900" font-size="30" fill="#FFFFFF">軌道敷内可</text>
+  
+  </svg>

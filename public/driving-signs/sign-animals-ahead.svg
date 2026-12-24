@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+    <g transform="translate(120,120) rotate(45)">
+      <rect x="-76" y="-76" width="152" height="152" rx="14" fill="#F6C90E" stroke="#1A1A1A" stroke-width="10"/>
+    </g>
+    
+    <!-- Deer silhouette -->
+    <ellipse cx="122" cy="126" rx="26" ry="12" fill="#1A1A1A"/>
+    <path d="M142 120 L156 96 L168 92 M156 96 L154 80 M154 84 L164 78" fill="none" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round"/>
+    <path d="M102 134 L94 162 M112 134 L108 162 M134 134 L140 162 M142 132 L152 158" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round"/>
+  
+  </svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" width="360" height="200">
+    <g transform="translate(0, 10) scale(0.75)">
+      <polygon points="22,36 218,36 120,214" fill="#D91E18" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+      <text x="120" y="96" text-anchor="middle" font-family="Hiragino Kaku Gothic ProN, sans-serif" font-weight="900" font-size="34" fill="#FFFFFF">止まれ</text>
+      <text x="120" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="24" fill="#FFFFFF">STOP</text>
+    </g>
+    <g transform="translate(180, 10) scale(0.75)">
+      <polygon points="22,36 218,36 120,214" fill="#FFFFFF" stroke="#D91E18" stroke-width="20" stroke-linejoin="round"/>
+      <text x="120" y="98" text-anchor="middle" font-family="Hiragino Kaku Gothic ProN, sans-serif" font-weight="900" font-size="38" fill="#005BAC">徐行</text>
+    </g>
+  </svg>
