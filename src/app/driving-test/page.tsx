@@ -570,8 +570,8 @@ export default function DrivingTestPage() {
       </div>
 
       <div className="flex-1 min-h-0 flex flex-col lg:grid lg:grid-cols-12 lg:gap-5">
-        {/* Left column on large screens: full-fit question illustration */}
-        {q.image && showImage && (
+        {/* Left column on large screens: full-fit question illustration (always shown for figure questions) */}
+        {q.image && (showImage || q.requiresImage) && (
           <div className="hidden lg:flex lg:col-span-7 lg:min-h-0 items-start justify-center overflow-hidden">
             <QuestionImage
               src={q.image}
@@ -584,7 +584,7 @@ export default function DrivingTestPage() {
         {/* Right column on large screens (single column on mobile) */}
         <div
           className={`flex flex-col lg:min-h-0 ${
-            q.image && showImage ? "lg:col-span-5" : "lg:col-span-12 lg:max-w-2xl lg:mx-auto lg:w-full"
+            q.image && (showImage || q.requiresImage) ? "lg:col-span-5" : "lg:col-span-12 lg:max-w-2xl lg:mx-auto lg:w-full"
           }`}
         >
           <div className="mb-3 flex gap-2 shrink-0">
@@ -619,12 +619,12 @@ export default function DrivingTestPage() {
                 🔊
               </button>
             </div>
-            {q.image && showImage && (
+            {q.image && (showImage || q.requiresImage) && (
               <div className="lg:hidden">
                 <QuestionImage src={q.image} />
               </div>
             )}
-            {q.image && !showImage && (
+            {q.image && !showImage && !q.requiresImage && (
               <button
                 type="button"
                 onClick={() => setShowImage(true)}

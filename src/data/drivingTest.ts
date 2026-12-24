@@ -24,6 +24,8 @@ export interface DrivingQuestion {
   en: string;
   /** Illustration URL (only set when NEXT_PUBLIC_DRIVING_IMAGE_BASE is configured). */
   image?: string;
+  /** True when the question refers directly to a figure/sign/marking and cannot be answered without seeing its image. */
+  requiresImage?: boolean;
   answer: boolean;
   explainJa?: string;
   explainRomaji?: string;
@@ -281,10 +283,15 @@ export function hazardImageUrl(no: number): string | undefined {
 export type Row = [no: number, ja: string, mn: string, answer: boolean];
 export type Note = [nos: number[], ja: string, mn: string];
 
+const FIGURE_TEXT_RE = /shown in the figure|in figure \d|this (?:traffic )?(?:sign|marking|signal|hand signal)|図の|図[0-9０-９]|この標識|この標示|この信号|この手合図|このひし形|この2本の実線|この実線と破線/i;
+
 // `en` / `enNotes` are aligned by position with `rows` / `notes`.
 function build(item: number, rows: Row[], notes: Note[], en: string[], enNotes: string[], figureNos: number[] = []): DrivingQuestion[] {
+  const figSet = new Set(figureNos);
   return rows.map(([no, ja, mn, answer], i) => {
     const ni = notes.findIndex(([nos]) => nos.includes(no));
+    const enText = en[i];
+    const requiresImage = figSet.has(no) || FIGURE_TEXT_RE.test(`${ja} ${enText ?? ""}`);
     return {
       id: `${item}-${no}`,
       item,
@@ -292,15 +299,16 @@ function build(item: number, rows: Row[], notes: Note[], en: string[], enNotes: 
       ja,
       romaji: toRomaji(ja),
       mn,
-      en: en[i],
+      en: enText,
       image: imageUrl(item, no),
+      requiresImage: requiresImage || undefined,
       answer,
       explainJa: ni >= 0 ? notes[ni][1] : undefined,
       explainRomaji: ni >= 0 ? toRomaji(notes[ni][1]) : undefined,
       explainMn: ni >= 0 ? notes[ni][2] : undefined,
       explainEn: ni >= 0 ? enNotes[ni] : undefined,
     };
-  }).filter((q) => !figureNos.includes(q.no) || q.image); // figure-dependent questions stay hidden until their image exists
+  }).filter((q) => !figSet.has(q.no) || q.image); // figure-dependent questions stay hidden until their image exists
 }
 
 // ── 項目1 運転者の心得 ────────────────────────────────────────────────

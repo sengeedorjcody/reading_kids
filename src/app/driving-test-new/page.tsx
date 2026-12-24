@@ -758,9 +758,9 @@ export default function DrivingTestNewPage() {
             </button>
           </div>
 
-          {/* Illustration on top */}
+          {/* Illustration on top (always shown for figure-dependent & hazard questions even if 🖼 toggle is off) */}
           {entry.kind === "regular" && entry.question.image && (
-            showImage ? (
+            showImage || entry.question.requiresImage ? (
               <div
                 className={`mb-3 shrink-0 ${
                   /\/(signal|mark|diag|compare)-/.test(entry.question.image)
@@ -787,23 +787,13 @@ export default function DrivingTestNewPage() {
             )
           )}
           {entry.kind === "hazard" && entry.image && (
-            showImage ? (
-              <div className="mb-3 shrink-0">
-                <QuestionImage
-                  src={entry.image}
-                  className="!bg-transparent !mb-0"
-                  imgClassName="max-h-40 sm:max-h-56 object-contain rounded-2xl"
-                />
-              </div>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setShowImage(true)}
-                className="font-mn self-start mb-2.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/15 text-xs font-bold text-white/75"
-              >
-                🖼 Зураг харах
-              </button>
-            )
+            <div className="mb-3 shrink-0">
+              <QuestionImage
+                src={entry.image}
+                className="!bg-transparent !mb-0"
+                imgClassName="max-h-40 sm:max-h-56 object-contain rounded-2xl"
+              />
+            </div>
           )}
 
           {/* Question Text (white on dark navy) */}
