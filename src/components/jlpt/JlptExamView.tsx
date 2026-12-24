@@ -7,6 +7,7 @@ import {
 } from "@/types/jlpt";
 import { useSpeech } from "@/hooks/useSpeech";
 import QuitDialog, { useBackGuard } from "@/components/QuitDialog";
+import { getGrammarGuideMn } from "@/lib/jlptGrammarGuide";
 import JlptAudioPlayer from "./JlptAudioPlayer";
 
 export type ExamStyle = "practice" | "exam";
@@ -159,6 +160,12 @@ export default function JlptExamView({
   const selected = answers[q.id];
   const isAnswered = selected !== undefined;
   const isPracticeRevealed = examStyle === "practice" && isAnswered;
+  const grammarGuide = useMemo(() => getGrammarGuideMn(q), [q]);
+  const [revealFullRule, setRevealFullRule] = useState(false);
+
+  useEffect(() => {
+    setRevealFullRule(false);
+  }, [idx]);
 
   useBackGuard(true, () => setQuitOpen(true));
 
@@ -590,6 +597,46 @@ export default function JlptExamView({
               </div>
             )}
 
+            {/* Grammar Rule Guide ("Яагаад энэ дүрмийг ашигласан бэ?") */}
+            {grammarGuide && (
+              <div className="rounded-xl border border-violet-400/35 bg-violet-950/40 p-3 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-violet-200">
+                    🧩 Яагаад энэ дүрмийг ашигласан бэ?
+                  </span>
+                  {!isAnswered && !revealFullRule && (
+                    <button
+                      type="button"
+                      onClick={() => setRevealFullRule(true)}
+                      className="rounded-lg bg-violet-500/30 hover:bg-violet-500/45 px-2 py-0.5 text-[11px] font-semibold text-violet-100 transition"
+                    >
+                      Бүтэн тайлбар харах
+                    </button>
+                  )}
+                </div>
+
+                {!isAnswered && !revealFullRule ? (
+                  <div className="text-slate-100 leading-relaxed">
+                    💡 {grammarGuide.hintMn}
+                  </div>
+                ) : (
+                  <div className="space-y-1.5">
+                    <div className="font-bold text-amber-200 font-jp">
+                      {grammarGuide.title}
+                    </div>
+                    <div className="text-slate-100 leading-relaxed">
+                      {grammarGuide.whyMn}
+                    </div>
+                    {grammarGuide.formation && (
+                      <div className="rounded-lg bg-black/30 px-2.5 py-1.5 text-[11px] text-sky-200 font-jp">
+                        📐 Загвар: {grammarGuide.formation}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+
             {/* Question Explanation (shown after answering on reading questions, or immediately on other questions) */}
             {q.explanation && !(q.category === "moji" && q.mondai === 1 && !isAnswered) && (
               <div className="pt-2 border-t border-white/10 space-y-1">
@@ -606,6 +653,7 @@ export default function JlptExamView({
             )}
 
             {!q.explanation &&
+              !grammarGuide &&
               (!helpData?.kanjiInfo || helpData.kanjiInfo.length === 0) &&
               !helpLoading && (
                 <div className="text-slate-300">
@@ -764,19 +812,36 @@ export default function JlptExamView({
         {/* Practice Mode Explanation Box */}
         {isPracticeRevealed && (
           <div
-            className={`rounded-2xl border p-4 text-sm leading-relaxed ${
+            className={`rounded-2xl border p-4 text-sm leading-relaxed space-y-2 ${
               selected === q.correctIndex
                 ? "border-emerald-400/40 bg-emerald-950/40 text-emerald-100"
                 : "border-rose-400/40 bg-rose-950/40 text-rose-100"
             }`}
           >
-            <div className="font-bold mb-1">
+            <div className="font-bold">
               {selected === q.correctIndex
                 ? "✅ Зөв хариуллаа! (正解)"
                 : `❌ Буруу. Зөв хариу: ${CHOICE_NUMS[q.correctIndex]}. ${q.choices[q.correctIndex]}`}
             </div>
-            {q.explanation && (
-              <div className="text-slate-200/90 mt-1">{q.explanation}</div>
+
+            {grammarGuide ? (
+              <div className="space-y-1.5 pt-1 border-t border-white/10">
+                <div className="font-bold text-amber-200 font-jp text-xs sm:text-sm">
+                  🧩 {grammarGuide.title}
+                </div>
+                <div className="text-slate-100 text-xs sm:text-sm leading-relaxed">
+                  {grammarGuide.whyMn}
+                </div>
+                {grammarGuide.formation && (
+                  <div className="rounded-lg bg-black/25 px-2.5 py-1.5 text-[11px] text-sky-200 font-jp">
+                    📐 Загвар: {grammarGuide.formation}
+                  </div>
+                )}
+              </div>
+            ) : (
+              q.explanation && (
+                <div className="text-slate-200/90 mt-1">{q.explanation}</div>
+              )
             )}
           </div>
         )}
