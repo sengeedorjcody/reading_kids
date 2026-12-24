@@ -2,12 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useSpeech } from "@/hooks/useSpeech";
+import { isPunctuationToken, tokenizeBellaLine } from "@/lib/bellaTokenizer";
 
 interface JlptAudioPlayerProps {
   audioUrl?: string;
   scriptJa?: string;
   titleJa?: string;
   allowTranscript?: boolean;
+  onWordClick?: (word: string) => void;
 }
 
 function fmtSec(sec: number): string {
@@ -24,6 +26,7 @@ export default function JlptAudioPlayer({
   scriptJa,
   titleJa,
   allowTranscript = true,
+  onWordClick,
 }: JlptAudioPlayerProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [playing, setPlaying] = useState(false);
@@ -216,8 +219,33 @@ export default function JlptAudioPlayer({
             <span>{showScript ? "Скрипт нуух" : "Скрипт харах (スクリプト)"}</span>
           </button>
           {showScript && (
-            <div className="mt-2 rounded-xl bg-slate-900/70 p-3 text-sm leading-relaxed text-slate-200 whitespace-pre-line font-jp border border-white/10">
-              {scriptJa}
+            <div className="mt-2 rounded-xl bg-slate-900/70 p-3 text-sm leading-relaxed text-slate-200 font-jp border border-white/10 space-y-1">
+              {onWordClick ? (
+                scriptJa.split("\n").map((line, li) => (
+                  <div key={li}>
+                    {tokenizeBellaLine(line).map((tok, ti) =>
+                      isPunctuationToken(tok) ? (
+                        <span key={ti}>{tok}</span>
+                      ) : (
+                        <span
+                          key={ti}
+                          role="button"
+                          tabIndex={0}
+                          onClick={() => onWordClick(tok)}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") onWordClick(tok);
+                          }}
+                          className="cursor-pointer rounded px-0.5 hover:bg-sky-400/25 hover:text-sky-200 active:bg-sky-400/35 transition"
+                        >
+                          {tok}
+                        </span>
+                      )
+                    )}
+                  </div>
+                ))
+              ) : (
+                <div className="whitespace-pre-line">{scriptJa}</div>
+              )}
             </div>
           )}
         </div>

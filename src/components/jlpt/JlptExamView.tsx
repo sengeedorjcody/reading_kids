@@ -8,7 +8,9 @@ import {
 import { useSpeech } from "@/hooks/useSpeech";
 import QuitDialog, { useBackGuard } from "@/components/QuitDialog";
 import { getGrammarGuideMn } from "@/lib/jlptGrammarGuide";
+import { isPunctuationToken, tokenizeBellaLine } from "@/lib/bellaTokenizer";
 import JlptAudioPlayer from "./JlptAudioPlayer";
+import JlptWordPopup from "./JlptWordPopup";
 
 export type ExamStyle = "practice" | "exam";
 
@@ -44,8 +46,60 @@ function stripHtml(html: string): string {
   return html.replace(/<[^>]+>/g, "");
 }
 
-/** Safely renders <u>...</u> tags in question stems without dangerouslySetInnerHTML */
-function StemText({ html }: { html: string }) {
+/** Renders a Japanese string with every word tappable for dictionary lookup. */
+function TappableLine({
+  text,
+  onWordClick,
+  underlined = false,
+}: {
+  text: string;
+  onWordClick: (word: string) => void;
+  underlined?: boolean;
+}) {
+  const tokens = useMemo(() => tokenizeBellaLine(text), [text]);
+  return (
+    <>
+      {tokens.map((tok, i) => {
+        if (isPunctuationToken(tok) || /^[（()）\s　★＿_]+$/.test(tok)) {
+          return <span key={i}>{tok}</span>;
+        }
+        return (
+          <span
+            key={i}
+            role="button"
+            tabIndex={0}
+            onClick={(e) => {
+              e.stopPropagation();
+              onWordClick(tok);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onWordClick(tok);
+              }
+            }}
+            className={
+              underlined
+                ? "underline decoration-amber-400 decoration-2 underline-offset-4 font-bold text-amber-200 px-0.5 cursor-pointer rounded hover:bg-amber-400/20 active:bg-amber-400/30 transition"
+                : "cursor-pointer rounded px-0.5 hover:bg-sky-400/20 hover:text-sky-200 active:bg-sky-400/30 transition"
+            }
+          >
+            {tok}
+          </span>
+        );
+      })}
+    </>
+  );
+}
+
+/** Safely renders <u>...</u> tags in question stems with tap-to-lookup dictionary words */
+function StemText({
+  html,
+  onWordClick,
+}: {
+  html: string;
+  onWordClick: (word: string) => void;
+}) {
   const parts = useMemo(() => {
     const tokens: Array<{ text: string; underlined: boolean }> = [];
     const regex = /<u>([\s\S]*?)<\/u>/gi;
@@ -66,18 +120,14 @@ function StemText({ html }: { html: string }) {
 
   return (
     <span>
-      {parts.map((p, i) =>
-        p.underlined ? (
-          <span
-            key={i}
-            className="underline decoration-amber-400 decoration-2 underline-offset-4 font-bold text-amber-200 px-0.5"
-          >
-            {p.text}
-          </span>
-        ) : (
-          <span key={i}>{p.text}</span>
-        )
-      )}
+      {parts.map((p, i) => (
+        <TappableLine
+          key={i}
+          text={p.text}
+          underlined={p.underlined}
+          onWordClick={onWordClick}
+        />
+      ))}
     </span>
   );
 }
@@ -162,9 +212,11 @@ export default function JlptExamView({
   const isPracticeRevealed = examStyle === "practice" && isAnswered;
   const grammarGuide = useMemo(() => getGrammarGuideMn(q), [q]);
   const [revealFullRule, setRevealFullRule] = useState(false);
+  const [lookupWord, setLookupWord] = useState<string | null>(null);
 
   useEffect(() => {
     setRevealFullRule(false);
+    setLookupWord(null);
   }, [idx]);
 
   useBackGuard(true, () => setQuitOpen(true));
@@ -666,10 +718,15 @@ export default function JlptExamView({
         {/* Reading Passage (Dokkai) */}
         {q.passageText && (
           <div className="rounded-2xl border border-emerald-400/25 bg-slate-900/60 p-4 sm:p-5 space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-emerald-300">
-                📄 Унших эх (本文)
-              </span>
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-semibold text-emerald-300">
+                  📄 Унших эх (本文)
+                </span>
+                <span className="text-[10px] text-slate-400">
+                  • Үг дээр дарж толь бичиг харах
+                </span>
+              </div>
               <button
                 type="button"
                 onClick={() => speak(q.passageText!, "ja-JP")}
@@ -678,8 +735,16 @@ export default function JlptExamView({
                 🔊 Сонсох
               </button>
             </div>
-            <div className="text-base sm:text-[17px] leading-[1.95] text-slate-100 whitespace-pre-line font-jp">
-              {q.passageText}
+            <div className="text-base sm:text-[17px] leading-[2] text-slate-100 font-jp space-y-1.5">
+              {q.passageText.split("\n").map((line, li) =>
+                line.trim() ? (
+                  <div key={li}>
+                    <TappableLine text={line} onWordClick={setLookupWord} />
+                  </div>
+                ) : (
+                  <div key={li} className="h-2" />
+                )
+              )}
             </div>
             {(showRomaji || showMn || showEn) && helpData?.passage && (
               <div className="pt-2.5 mt-2 border-t border-white/10 space-y-1.5 text-xs sm:text-sm leading-relaxed">
@@ -704,6 +769,7 @@ export default function JlptExamView({
             scriptJa={q.scriptJa}
             titleJa={q.titleJa}
             allowTranscript={examStyle === "practice" || isAnswered || showHint}
+            onWordClick={setLookupWord}
           />
         )}
 
@@ -714,7 +780,7 @@ export default function JlptExamView({
               <span className="mr-2 inline-block rounded-lg bg-white/10 px-2 py-0.5 text-sm font-bold text-slate-300 align-middle">
                 Q{idx + 1}
               </span>
-              <StemText html={q.stemHtml} />
+              <StemText html={q.stemHtml} onWordClick={setLookupWord} />
             </div>
 
             {q.category !== "choukai" && (
@@ -934,6 +1000,8 @@ export default function JlptExamView({
           </div>
         </div>
       )}
+      {/* Word Dictionary Popup */}
+      <JlptWordPopup word={lookupWord} onClose={() => setLookupWord(null)} />
     </div>
   );
 }
