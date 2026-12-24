@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" width="260" height="220">
+  <rect x="8" y="8" width="244" height="204" rx="14" fill="#5A636E"/>
+  <!-- Outer lane borders -->
+  <line x1="24" y1="16" x2="24" y2="204" stroke="#FFFFFF" stroke-width="5"/>
+  <line x1="236" y1="16" x2="236" y2="204" stroke="#FFFFFF" stroke-width="5"/>
+  <!-- Center divider: white dashed on left, yellow solid on right -->
+  <line x1="122" y1="16" x2="122" y2="204" stroke="#FFFFFF" stroke-width="6" stroke-dasharray="18 14"/>
+  <line x1="138" y1="16" x2="138" y2="204" stroke="#FACC15" stroke-width="7"/>
+  <!-- Subtle upward direction arrows in both lanes -->
+  <path d="M52 72 L52 38 M44 48 L52 35 L60 48" fill="none" stroke="#CBD5E1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M208 184 L208 150 M200 160 L208 147 L216 160" fill="none" stroke="#CBD5E1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Neutral car in left lane (white dashed side) -->
+  <rect x="52" y="132" width="42" height="62" rx="10" fill="#38BDF8" stroke="#0F172A" stroke-width="3"/>
+  <rect x="58" y="144" width="30" height="14" rx="3" fill="#E0F2FE"/>
+  <rect x="58" y="170" width="30" height="10" rx="2" fill="#BAE6FD"/>
+  <!-- Neutral lane-change arrow from left (white dashed) to right (yellow solid) -->
+  <path d="M73 128 Q78 82 174 74" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+  <polygon points="190,72 168,61 170,86" fill="#FFFFFF"/>
+</svg>

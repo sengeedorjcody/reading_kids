@@ -326,6 +326,16 @@ export default function DrivingTestPage() {
         </Link>
 
         <Link
+          href="/driving-test/police-signals"
+          className="block w-full text-left rounded-3xl p-5 mb-3 bg-gradient-to-r from-indigo-500 to-blue-600 active:scale-[0.98] transition-transform"
+        >
+          <div className="font-black text-lg">👮 Цагдаагийн гар ба гэрэлт дохио</div>
+          <div className="font-mn text-white/90 text-sm font-bold">
+            警察官の手信号・灯火信号 — зурагтай дэлгэрэнгүй тайлбар ба шалгалтын занганууд
+          </div>
+        </Link>
+
+        <Link
           href="/driving-test/course"
           className="block w-full text-left rounded-3xl p-5 mb-3 bg-white/10 active:scale-[0.98] transition-transform"
         >

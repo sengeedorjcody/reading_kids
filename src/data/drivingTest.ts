@@ -159,6 +159,8 @@ const IMAGE_NOS: Record<number, number[]> = {
 // Crisp neutral full-color local SVG figures for "shown in the figure" questions
 // (replaces B&W scanned traffic signals and AI-generated illustrations that spoiled answers).
 const LOCAL_FIGURE_OVERRIDES: Record<string, string> = {
+  // Neutral lane-change diagram (replacing incorrect/spoiler AI image on 302-14)
+  "302-14": "/driving-signs/mark-lane-change-arrow.svg",
   // Color traffic signals & signs (replacing B&W scans)
   "503-2": "/driving-signs/signal-flashing-red.svg",
   "504-2": "/driving-signs/signal-flashing-yellow.svg",
