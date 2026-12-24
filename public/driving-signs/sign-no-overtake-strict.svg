@@ -1,8 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
-    <circle cx="120" cy="94" r="78" fill="#FFFFFF" stroke="#D91E18" stroke-width="16"/>
-    <path d="M98 136 L98 62 M84 78 L98 58 L112 78" fill="none" stroke="#005BAC" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M104 130 C142 124, 152 94, 134 68" fill="none" stroke="#005BAC" stroke-width="10" stroke-linecap="round"/>
-    <line x1="68" y1="42" x2="172" y2="146" stroke="#D91E18" stroke-width="14"/>
-    <rect x="36" y="184" width="168" height="46" rx="6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
-    <text x="120" y="217" text-anchor="middle" font-family="Hiragino Kaku Gothic ProN, sans-serif" font-weight="900" font-size="28" fill="#D91E18">追越し禁止</text>
-  </svg>
+  <circle cx="120" cy="94" r="78" fill="#FFFFFF" stroke="#D91E18" stroke-width="16"/>
+  
+  <g transform="translate(120,94) scale(0.74) translate(-120,-120)">
+    
+  <!-- Straight left arrow -->
+  <path d="M84 166 L84 82" fill="none" stroke="#005BAC" stroke-width="14" stroke-linecap="butt"/>
+  <polygon points="84,58 66,86 102,86" fill="#005BAC"/>
+  <!-- Curved overtaking arrow swinging right and back up -->
+  <path d="M114 166 C158 158, 168 118, 146 84" fill="none" stroke="#005BAC" stroke-width="14" stroke-linecap="round"/>
+  <polygon points="134,62 128,95 162,84" fill="#005BAC"/>
+
+  </g>
+
+  <line x1="68" y1="42" x2="172" y2="146" stroke="#D91E18" stroke-width="14"/>
+  <rect x="36" y="184" width="168" height="46" rx="6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+  <text x="120" y="217" text-anchor="middle" font-family="Hiragino Kaku Gothic ProN, sans-serif" font-weight="900" font-size="28" fill="#D91E18">追越し禁止</text>
+</svg>

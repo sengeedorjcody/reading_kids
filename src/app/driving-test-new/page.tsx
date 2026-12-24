@@ -519,7 +519,15 @@ export default function DrivingTestNewPage() {
                     </div>
 
                     {q.image && (
-                      <div className={`my-2 ${q.image.endsWith(".svg") ? "max-w-[120px]" : "max-w-xs"}`}>
+                      <div
+                        className={`my-2 ${
+                          /\/(signal|mark|diag|compare)-/.test(q.image)
+                            ? "max-w-[260px]"
+                            : q.image.endsWith(".svg")
+                            ? "max-w-[130px]"
+                            : "max-w-xs"
+                        }`}
+                      >
                         <QuestionImage
                           src={q.image}
                           className={q.image.endsWith(".svg") ? "!bg-transparent !rounded-none" : ""}
