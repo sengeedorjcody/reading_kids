@@ -267,6 +267,7 @@ const LOCAL_FIGURE_OVERRIDES: Record<string, string> = {
   "515-51": "/driving-signs/sign-weight-55t.svg",
   "515-70": "/driving-signs/sign-speed-40.svg",
   "515-78": "/driving-signs/sign-merge-left.svg",
+  "519-21": "/driving-signs/519-21-book.jpeg",
 };
 
 // Item 303's non-figure S3 uploads (13..45) were shifted +1 along the non-figure sequence
