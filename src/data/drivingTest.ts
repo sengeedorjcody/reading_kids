@@ -268,6 +268,7 @@ const LOCAL_FIGURE_OVERRIDES: Record<string, string> = {
   "515-70": "/driving-signs/sign-speed-40.svg",
   "515-78": "/driving-signs/sign-merge-left.svg",
   "519-21": "/driving-signs/519-21-book.jpeg",
+  "520-8": "/driving-signs/sign-width-23m.svg",
 };
 
 // Item 303's non-figure S3 uploads (13..45) were shifted +1 along the non-figure sequence
@@ -552,6 +553,7 @@ import * as item516 from "./driving/item516";
 import * as item517 from "./driving/item517";
 import * as item518 from "./driving/item518";
 import * as item519 from "./driving/item519";
+import * as item520 from "./driving/item520";
 
 export function itemLabel(id: number): string {
   const it = ITEMS.find((x) => x.id === id);
@@ -616,4 +618,5 @@ export const QUESTIONS: DrivingQuestion[] = [
   ...build(517, item517.ROWS, item517.NOTES, item517.EN, item517.NOTES_EN, item517.FIGURE_NOS),
   ...build(518, item518.ROWS, item518.NOTES, item518.EN, item518.NOTES_EN, item518.FIGURE_NOS),
   ...build(519, item519.ROWS, item519.NOTES, item519.EN, item519.NOTES_EN, item519.FIGURE_NOS),
+  ...build(520, item520.ROWS, item520.NOTES, item520.EN, item520.NOTES_EN, item520.FIGURE_NOS),
 ];
