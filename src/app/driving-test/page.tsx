@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSpeech } from "@/hooks/useSpeech";
 import { ITEMS, QUESTIONS, isNewItem, itemLabel, type DrivingQuestion } from "@/data/drivingTest";
+import { getExamDefinition } from "@/data/drivingExamSets";
 import { HAZARD } from "@/data/driving/hazard";
 import { TEXT_SIZE_CLASSES, TEXT_SIZES, useLangPrefs } from "@/hooks/useLangPrefs";
 import QuitDialog, { useBackGuard } from "@/components/QuitDialog";
@@ -35,6 +36,42 @@ const SHALGALT_1_IDS: readonly string[] = [
   "7-28",   // 17. Мотоциклийн урд тоормосыг дангаар нь барихгүй
   "503-15", // 18. Мотоциклийн тэнцвэр ба зөв суух байрлал
   "519-13", // 19. Улаан хүрээтэй өргөн хязгаарлах дугуй тэмдэг (最大幅)
+];
+
+// Full 50-question real-exam set ("Шалгалт 2"): Shalgalt 1 (19) + 31 highest-frequency exam topics.
+const SHALGALT_2_IDS: readonly string[] = [
+  ...SHALGALT_1_IDS,
+  "111-6",  // 20. Уулзвар/эргэлтээс 5м дотор зогсоол хориотой
+  "111-5",  // 21. Автобусны буудлаас 10м дотор
+  "202-1",  // 22. Гараашийн орц гарцаас 3м дотор
+  "111-16", // 23. Галын гидрантаас 5м дотор
+  "111-18", // 24. Баруун талд 3.5м сул зай
+  "111-21", // 25. 0.75м хажуугийн зурвас
+  "11-6",   // 26. Өгсүүр оройд гүйцэж түрүүлэх хориотой
+  "11-13",  // 27. Явган хүний гарцын өмнөх 30м
+  "11-2",   // 28. Давхар гүйцэж түрүүлэх (мопед онцгой)
+  "2-28",   // 29. Цагдаагийн дохио гэрлэн дохионоос давуу
+  "2-10",   // 30. Улаан анивчих дохионд бүрэн зогсоно
+  "508-26", // 31. Шар зүүн сум зөвхөн трамвай
+  "515-76", // 32. Бага ч гэсэн архи уусны дараа жолоодох хориотой
+  "518-2",  // 33. Согтуу хүнээр жолоодуулах/хамт суух хориотой
+  "303-10", // 34. Гар утсаар ярихдаа аюулгүй газарт зогсоно
+  "13-1",   // 35. Эрх түр хассан үед жолоодвол үнэмлэхгүй жолоодлого
+  "117-5",  // 36. Хурдны замын доод хурд ба онцгой нөхцөл
+  "513-20", // 37. Хурдны замд буцаж эргэх/ухрах хориотой
+  "402-77", // 38. Хурдны замд дугуйн даралт ба standing wave
+  "502-18", // 39. Сургуулийн автобусны хажуугаар удаашруулна
+  "201-5",  // 40. Хөтөч нохой / цагаан таягтай хүн — зогсох буюу удаашрах
+  "402-26", // 41. Явган хүний зам хөндлөн гарахын өмнө бүрэн зогсоно
+  "302-37", // 42. Яаралтай машинд уулзвараас гадна зүүн талд шахан зам тавина
+  "512-71", // 43. Баруун эргэхдээ эсрэг чиглэлийн шулуун ба зүүн эргэгчид зам тавина
+  "519-7",  // 44. 止まれ (Зогс) тэмдэг
+  "519-4",  // 45. Түр ба удаан зогсох хориотой тэмдэг
+  "519-2",  // 46. Орох хориотой тэмдэг
+  "519-5",  // 47. Доод хурд 30 тэмдэг
+  "519-11", // 48. Урд талд гол зам тэмдэглэгээ
+  "519-23", // 49. Явган зорчигчийн зурвас (хоёр үргэлжилсэн шугам)
+  "519-14", // 50. Хамгийн их өндөр 3.3м тэмдэг
 ];
 
 type Mode = "mock" | "item" | "wrong";
@@ -184,6 +221,18 @@ export default function DrivingTestPage() {
     const qs = SHALGALT_1_IDS.map((id) => byId.get(id)).filter((q): q is DrivingQuestion => Boolean(q));
     start("item", qs);
   }
+  function startShalgalt2() {
+    const byId = new Map(QUESTIONS.map((q) => [q.id, q]));
+    const qs = SHALGALT_2_IDS.map((id) => byId.get(id)).filter((q): q is DrivingQuestion => Boolean(q));
+    start("item", qs);
+  }
+  function startHonmenSet(no: number) {
+    const def = getExamDefinition("honmen", no);
+    const qs = def.entries
+      .filter((e): e is Extract<typeof e, { kind: "regular" }> => e.kind === "regular")
+      .map((e) => e.question);
+    start("item", qs);
+  }
 
   function finish(finalAnswers: Record<string, boolean>) {
     stop();
@@ -325,15 +374,44 @@ export default function DrivingTestPage() {
           </div>
         </button>
 
-        <button
-          onClick={startShalgalt1}
-          className="w-full text-left rounded-3xl p-5 mb-3 bg-gradient-to-r from-fuchsia-500 to-purple-600 active:scale-[0.98] transition-transform"
-        >
-          <div className="font-mn font-black text-lg">🎯 Шалгалт 1</div>
-          <div className="font-mn text-white/90 text-sm font-bold">
-            Бодит шалгалтын түүвэр · {SHALGALT_1_IDS.length} асуулт
-          </div>
-        </button>
+        <div className="grid grid-cols-2 gap-2.5 mb-3">
+          <button
+            onClick={startShalgalt1}
+            className="text-left rounded-3xl p-4 bg-gradient-to-r from-fuchsia-500 to-purple-600 active:scale-[0.98] transition-transform"
+          >
+            <div className="font-mn font-black text-base">🎯 Шалгалт 1</div>
+            <div className="font-mn text-white/90 text-xs font-bold mt-0.5">
+              Бодит түүвэр · {SHALGALT_1_IDS.length} асуулт
+            </div>
+          </button>
+          <button
+            onClick={startShalgalt2}
+            className="text-left rounded-3xl p-4 bg-gradient-to-r from-violet-500 to-indigo-600 active:scale-[0.98] transition-transform"
+          >
+            <div className="font-mn font-black text-base">🎯 Шалгалт 2</div>
+            <div className="font-mn text-white/90 text-xs font-bold mt-0.5">
+              Бүрэн багц · {SHALGALT_2_IDS.length} асуулт
+            </div>
+          </button>
+          <button
+            onClick={() => startHonmenSet(6)}
+            className="text-left rounded-3xl p-4 bg-gradient-to-r from-cyan-500 to-blue-600 active:scale-[0.98] transition-transform"
+          >
+            <div className="font-mn font-black text-base">🎯 Шалгалт 3</div>
+            <div className="font-mn text-white/90 text-xs font-bold mt-0.5">
+              Honmen 6 · 90 асуулт
+            </div>
+          </button>
+          <button
+            onClick={() => startHonmenSet(7)}
+            className="text-left rounded-3xl p-4 bg-gradient-to-r from-teal-500 to-emerald-600 active:scale-[0.98] transition-transform"
+          >
+            <div className="font-mn font-black text-base">🎯 Шалгалт 4</div>
+            <div className="font-mn text-white/90 text-xs font-bold mt-0.5">
+              Honmen 7 · 90 асуулт
+            </div>
+          </button>
+        </div>
 
         <Link
           href="/driving-test-new"
