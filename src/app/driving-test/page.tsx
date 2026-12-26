@@ -528,7 +528,7 @@ export default function DrivingTestPage() {
   const isCorrect = answered && answers[q.id] === q.answer;
   return (
     <div
-      className="min-h-screen lg:h-[100dvh] lg:overflow-hidden flex flex-col px-4 py-4 lg:px-6 lg:py-4 max-w-xl lg:max-w-6xl mx-auto text-white"
+      className="h-[100dvh] overflow-hidden flex flex-col px-3.5 py-2.5 lg:px-6 lg:py-4 max-w-xl lg:max-w-6xl mx-auto text-white"
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
@@ -547,20 +547,22 @@ export default function DrivingTestPage() {
           }}
         />
       )}
-      <div className="flex items-center justify-between mb-2 shrink-0">
-        <button
-          onClick={() => {
-            stop();
-            setScreen("menu");
-          }}
-          className="font-mn text-white/60 text-sm font-bold"
-        >
-          ✕ Гарах
-        </button>
-        <span className="text-white/60 text-sm font-black">
-          {idx + 1} / {questions.length} · ⏱ {fmtTime(elapsed)}
-        </span>
-        <div className="flex gap-1 items-center">
+      <div className="flex items-center justify-between gap-2 mb-2 shrink-0 flex-wrap">
+        <div className="flex items-center gap-3">
+          <button
+            onClick={() => {
+              stop();
+              setScreen("menu");
+            }}
+            className="font-mn text-white/85 hover:text-white text-sm sm:text-base font-extrabold whitespace-nowrap"
+          >
+            ✕ Гарах
+          </button>
+          <span className="text-white/85 text-sm sm:text-base font-extrabold whitespace-nowrap">
+            {idx + 1} / {questions.length} · ⏱ {fmtTime(elapsed)}
+          </span>
+        </div>
+        <div className="flex gap-1 items-center flex-wrap">
           <button
             onClick={() => stepTextSize(-1)}
             disabled={textSize === TEXT_SIZES[0]}
@@ -610,7 +612,7 @@ export default function DrivingTestPage() {
           </button>
         </div>
       </div>
-      <div className="h-1.5 rounded-full bg-white/10 mb-3 lg:mb-3 overflow-hidden shrink-0">
+      <div className="h-1.5 rounded-full bg-white/10 mb-2.5 lg:mb-3 overflow-hidden shrink-0">
         <div
           className="h-full bg-gradient-to-r from-orange-400 to-rose-500 transition-all"
           style={{ width: `${((idx + (answered ? 1 : 0)) / questions.length) * 100}%` }}
@@ -631,22 +633,22 @@ export default function DrivingTestPage() {
 
         {/* Right column on large screens (single column on mobile) */}
         <div
-          className={`flex flex-col lg:min-h-0 ${
+          className={`flex-1 min-h-0 flex flex-col ${
             q.image && (showImage || q.requiresImage) ? "lg:col-span-5" : "lg:col-span-12 lg:max-w-2xl lg:mx-auto lg:w-full"
           }`}
         >
-          <div className="mb-3 flex gap-2 shrink-0">
+          <div className="mb-2.5 flex gap-2 shrink-0">
             <button
               onClick={goPrev}
               disabled={idx === 0}
               aria-label="Өмнөх асуулт"
-              className="font-mn rounded-2xl px-5 py-3 lg:py-2.5 font-black bg-white/10 disabled:opacity-30 active:scale-95 transition-transform"
+              className="font-mn rounded-2xl px-4 py-2.5 font-extrabold text-sm bg-white/10 disabled:opacity-30 active:scale-95 transition-transform"
             >
               ← Өмнөх
             </button>
             <button
               onClick={() => goNext()}
-              className={`font-mn flex-1 rounded-2xl py-3 lg:py-2.5 font-black active:scale-95 transition-transform ${
+              className={`font-mn flex-1 rounded-2xl py-2.5 font-extrabold text-sm active:scale-95 transition-transform ${
                 showFeedback || idx + 1 >= questions.length
                   ? "bg-gradient-to-r from-orange-500 to-rose-500"
                   : "bg-white/10"
@@ -656,56 +658,72 @@ export default function DrivingTestPage() {
             </button>
           </div>
 
-          <div className="rounded-3xl bg-white text-slate-800 p-5 lg:p-4 shadow-xl lg:overflow-y-auto lg:min-h-0">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-black text-slate-400">{itemLabel(q.item)} · {q.no}問</span>
+          <div className="text-white px-1 py-1.5 flex-1 min-h-0 flex flex-col overflow-y-auto">
+            <div className="flex items-center justify-between mb-2 shrink-0">
+              <span className="text-xs font-black text-white/50">{itemLabel(q.item)} · {q.no}問</span>
               <button
                 onClick={() => speak(q.ja)}
                 aria-label="Унших"
-                className="w-9 h-9 rounded-full bg-slate-100 active:scale-90 transition-transform"
+                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 active:scale-90 transition-transform"
               >
                 🔊
               </button>
             </div>
             {q.image && (showImage || q.requiresImage) && (
-              <div className="lg:hidden">
-                <QuestionImage src={q.image} />
+              <div
+                className={`lg:hidden mb-3 shrink-0 ${
+                  /\/(signal|mark|diag|compare)-/.test(q.image)
+                    ? "max-w-[260px] mx-auto"
+                    : q.image.endsWith(".svg")
+                    ? "max-w-[155px] mx-auto bg-white/95 p-2 rounded-2xl"
+                    : "w-full"
+                }`}
+              >
+                <QuestionImage
+                  src={q.image}
+                  className="!bg-transparent !mb-0"
+                  imgClassName="max-h-48 object-contain rounded-2xl"
+                />
               </div>
             )}
             {q.image && !showImage && !q.requiresImage && (
               <button
                 type="button"
                 onClick={() => setShowImage(true)}
-                className="font-mn mb-2 px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-600"
+                className="font-mn self-start mb-2.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/15 text-xs font-bold text-white/75"
               >
                 🖼 Зураг харах
               </button>
             )}
-            {showJa && <p className={`${ts.ja} font-bold leading-relaxed`}>{q.ja}</p>}
-            {showRomaji && q.romaji && <p className={`${ts.sub} text-sky-700 mt-2 lg:mt-1.5 leading-relaxed font-medium`}>{q.romaji}</p>}
-            {showMn && <p className={`font-mn ${ts.sub} text-slate-500 mt-3 lg:mt-2 leading-relaxed`}>{q.mn}</p>}
-            {showEn && <p className={`${ts.sub} text-slate-400 mt-2 lg:mt-1.5 leading-relaxed`}>{q.en}</p>}
+            {showJa && <p className={`${ts.ja} font-bold text-white leading-snug`}>{q.ja}</p>}
+            {showRomaji && q.romaji && <p className={`${ts.sub} text-sky-300 mt-1.5 leading-snug font-medium`}>{q.romaji}</p>}
+            {showMn && <p className={`font-mn ${ts.sub} font-bold text-white/95 mt-2 leading-snug`}>{q.mn}</p>}
+            {showEn && <p className={`${ts.sub} text-white/70 mt-1.5 leading-snug`}>{q.en}</p>}
           </div>
 
-          <div className="grid grid-cols-2 gap-3 mt-4 lg:mt-3 shrink-0">
+          <div className="grid grid-cols-2 gap-3 mt-3 shrink-0">
             {([true, false] as const).map((v) => {
               const picked = answered && answers[q.id] === v;
-              let cls = "bg-white text-slate-800";
+              let cls = v
+                ? "bg-[#E5E7EB] hover:bg-[#D8DCE3] border-slate-400 text-[#2563EB]"
+                : "bg-[#E5E7EB] hover:bg-[#D8DCE3] border-slate-400 text-[#DC2626]";
               if (showFeedback) {
-                if (v === q.answer) cls = "bg-green-500 text-white";
-                else if (picked) cls = "bg-red-500 text-white";
-                else cls = "bg-white/20 text-white/50";
+                if (v === q.answer) cls = "bg-green-500 border-green-400 text-white";
+                else if (picked) cls = "bg-red-500 border-red-400 text-white";
+                else cls = "bg-white/15 border-white/10 text-white/40";
               } else if (picked) {
-                cls = "bg-sky-500 text-white";
+                cls = v
+                  ? "bg-blue-100 border-blue-500 text-[#2563EB] ring-2 ring-blue-400"
+                  : "bg-red-100 border-red-500 text-[#DC2626] ring-2 ring-red-400";
               }
               return (
                 <button
                   key={String(v)}
                   onClick={() => choose(v)}
                   disabled={answered && instant}
-                  className={`rounded-3xl py-6 lg:py-4 text-5xl lg:text-4xl font-black shadow-lg active:scale-95 transition-all ${cls}`}
+                  className={`rounded-2xl border py-4 sm:py-5 text-3xl sm:text-4xl font-bold active:scale-[0.98] transition-all ${cls}`}
                 >
-                  {v ? "○" : "×"}
+                  {v ? "O" : "X"}
                 </button>
               );
             })}
