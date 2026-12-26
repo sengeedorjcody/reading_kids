@@ -11,7 +11,7 @@ export const ROWS: Row[] = [
   [5, "チャイルドシートを正しく使用することは、事故時の被害を軽減するだけでなく、子どもが動いて運転の妨げになるのを防ぐ効果もある。", "Хүүхдийн суудлыг зөв хэрэглэх нь ослын үед хүүхдийн гэмтлийг бууруулахаас гадна хүүхэд хөдөлж жолоочийн жолоодлогод саад болохоос сэргийлнэ.", true],
   [6, "赤色の灯火の信号が表示されているときは、車は停止線を越えないようにその直前で停止しなければならない。", "Улаан гэрлэн дохио ассан үед тээврийн хэрэгсэл зогсох шугамыг давахгүйгээр түүний яг өмнө зогсох ёстой.", true],
   [7, "道路の曲がり角付近では、対向車がおらず見通しがよい場合であれば、徐行しなくてもよい。", "Мушгиа зам болон эргэлтийн орчимд өөдөөс ирэх машингүй, үзэгдэх орчин хязгаарлагдмал биш үед хурдаа хасахгүй байж болно.", false],
-  [8, "図の標識は、積載物を含めた幅が2.3メートルを超える車両は通行できないことを表している。", "Зурагт үзүүлсэн тэмдэг нь ачаатайгаа нийлээд өргөн нь 2.3 метрээс хэтэрсэн тээврийн хэрэгсэл нэвтрэх хориотойг заана.", true],
+  [8, "図の標識は、この先の道路の幅が2.3メートルであることを表している。", "Зурагт үзүүлсэн тэмдэг нь урд талын замын өргөн 2.3 метр болохыг зааж байна.", false],
 ];
 
 export const NOTES: Note[] = [
@@ -22,7 +22,7 @@ export const NOTES: Note[] = [
   [[5], "チャイルドシートは衝突時の保護に加え、子どもが車内で動き回ってハンドル操作などの妨げになるのを防ぐ役割もある。", "Хүүхдийн суудал нь ослоос хамгаалахын зэрэгцээ хүүхэд хөдөлж жолооны хүрд татах, жолоодлогод саад болохоос сэргийлнэ."],
   [[6], "赤信号では停止線がある場合はその直前で、停止線を越えないように確実に停止しなければならない。", "Улаан гэрэлд зогсох шугамыг давахгүйгээр түүний яг өмнө бүрэн зогсох үүрэгтэй."],
   [[7], "道路の曲がり角付近は、見通しがよく対向車がいなくても法律で徐行義務が定められている。", "Замын эргэлтийн орчимд үзэгдэх орчин сайн, өөдөөс машингүй байсан ч хуулиар заавал удаашруулах (徐行) ёстой."],
-  [[8], "左右の黒い三角と数字は「最大幅」の規制標識。積載物を含めた幅が2.3mを超える車両は通行できない。", "Улаан хүрээтэй, хоёр хажуудаа хар гурвалжин ба 2.3m бичигтэй дугуй тэмдэг нь «Хамгийн их өргөн (最大幅)» хязгаарлалт."],
+  [[8], "この標識は道路の幅ではなく、「最大幅」の規制標識であり、積載物を含めた車両の幅が2.3mを超える車は通行できないことを表している。", "Энэ тэмдэг нь замын өргөн биш, «хамгийн их өргөн (最大幅)»-ий хязгаарлалт бөгөөд ачаатайгаа нийлээд өргөн нь 2.3 метрээс хэтэрсэн тээврийн хэрэгсэл нэвтрэх хориотойг заана."],
 ];
 
 export const EN: string[] = [
@@ -33,7 +33,7 @@ export const EN: string[] = [
   "Properly using a child seat not only reduces injury in an accident, but also prevents the child from interfering with driving.",
   "When a red traffic signal is displayed, vehicles must stop right before the stop line without crossing over it.",
   "Near a curve or bend in the road, if there are no oncoming vehicles and visibility is unobstructed, you do not need to slow down.",
-  "The sign shown in the figure indicates that vehicles whose width, including cargo, exceeds 2.3 meters are prohibited from passing.",
+  "The sign shown in the figure indicates that the width of the road ahead is 2.3 meters.",
 ];
 
 export const NOTES_EN: string[] = [
@@ -44,5 +44,5 @@ export const NOTES_EN: string[] = [
   "A properly secured child seat protects the child in a crash and keeps them from distracting or interfering with the driver.",
   "At a red signal, always come to a complete stop right before the stop line without crossing it.",
   "Slowing down near road bends/corners is legally required even when visibility is clear and there is no oncoming traffic.",
-  "Inward left/right black triangles with a number denote 'Maximum Width' (2.3 m including cargo).",
+  "This sign does not show road width—it is a 'Maximum Width' regulatory sign banning vehicles wider than 2.3 m including cargo.",
 ];
