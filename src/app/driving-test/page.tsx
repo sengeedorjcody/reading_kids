@@ -14,6 +14,29 @@ const MOCK_SIZE = 50;
 const PASS_RATE = 0.9;
 const WRONG_KEY = "drivingTestWrongIds.v2"; // v2: item ids changed (stage 2 → 100+n)
 
+// Curated real-exam set ("Шалгалт 1") matching the 19 remembered exam topics in order.
+const SHALGALT_1_IDS: readonly string[] = [
+  "504-47", // 1. Зорчигч буух/хаалга нээх үед аюулгүй байдал шалгах
+  "508-48", // 2. Цаг агаар, замын нөхцөлд тохирсон хурд
+  "2-13",   // 3. Цагаан дэвсгэр дээр цэнхэр зүүн сум (左折可)
+  "401-20", // 4. Явган хүн рүү ус, шавар цацсан жолоочийн хариуцлага
+  "114-7",  // 5. Осол нөгөө тал гаргасан ч цагдаад мэдэгдэх үүрэг
+  "516-20", // 6. Хурдны зам дээр унасан ачааг өөрөө бууж авах аюултай
+  "117-22", // 7. Хурдны замд гарахаас өмнө ачаагаа шалгаж бэхлэх
+  "117-23", // 8. Эвдрэлийн үед ослын гурвалжин / гэрэл ашиглах
+  "402-81", // 9. Шөнийн цагаар хөдөлгөөн бага ч хурдаа хасах
+  "108-23", // 10. Дугуй хагарсан үед тоормосыг тасалдуулан гишгэж зогсох
+  "106-27", // 11. Ядарсан үед осол гарах эрсдэл өндөр
+  "301-27", // 12. Шар гэрэл анивчих үед анхаарч нэвтэрнэ
+  "301-5",  // 13. Хүүхдийн суудлыг зөв ашиглах
+  "503-2",  // 14. Улаан гэрлэн дохио ба зогсох шугам
+  "501-12", // 15. Улаан гэрэл + баруун ногоон сум (бүх тээврийн хэрэгсэл биш)
+  "7-13",   // 16. Эргэлтэд үзэгдэх орчин сайн ч удаашруулах ёстой
+  "7-28",   // 17. Мотоциклийн урд тоормосыг дангаар нь барихгүй
+  "503-15", // 18. Мотоциклийн тэнцвэр ба зөв суух байрлал
+  "519-13", // 19. Улаан хүрээтэй өргөн хязгаарлах дугуй тэмдэг (最大幅)
+];
+
 type Mode = "mock" | "item" | "wrong";
 type Screen = "menu" | "quiz" | "result";
 
@@ -156,6 +179,11 @@ export default function DrivingTestPage() {
     const set = new Set(wrongIds);
     start("wrong", shuffle(QUESTIONS.filter((q) => set.has(q.id))));
   }
+  function startShalgalt1() {
+    const byId = new Map(QUESTIONS.map((q) => [q.id, q]));
+    const qs = SHALGALT_1_IDS.map((id) => byId.get(id)).filter((q): q is DrivingQuestion => Boolean(q));
+    start("item", qs);
+  }
 
   function finish(finalAnswers: Record<string, boolean>) {
     stop();
@@ -294,6 +322,16 @@ export default function DrivingTestPage() {
           <div className="font-black text-lg">📝 Mock test</div>
           <div className="font-mn text-white/90 text-sm font-bold">
             {Math.min(MOCK_SIZE, QUESTIONS.length)} санамсаргүй асуулт · {Math.round(PASS_RATE * 100)}% зөв бол тэнцнэ
+          </div>
+        </button>
+
+        <button
+          onClick={startShalgalt1}
+          className="w-full text-left rounded-3xl p-5 mb-3 bg-gradient-to-r from-fuchsia-500 to-purple-600 active:scale-[0.98] transition-transform"
+        >
+          <div className="font-mn font-black text-lg">🎯 Шалгалт 1</div>
+          <div className="font-mn text-white/90 text-sm font-bold">
+            Бодит шалгалтын түүвэр · {SHALGALT_1_IDS.length} асуулт
           </div>
         </button>
 
