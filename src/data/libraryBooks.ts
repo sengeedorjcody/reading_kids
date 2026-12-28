@@ -1688,6 +1688,583 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
       },
     ],
   },
+  {
+    id: "bam-kero-nichiyoubi",
+    title: "バムとケロの にちようび",
+    titleMn: "Бам, Кэро хоёрын ням гараг",
+    author: "島田ゆか",
+    descriptionMn:
+      "Бороотой ням гарагт гэртээ цэвэрлэгээ хийж, донат хийгээд, дээврийн хөндийгөөс ном авч унших гэсэн Бам, Кэро хоёрын хөгжилтэй адал явдал.",
+    language: "ja-JP",
+    coverImage:
+      "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/bam-kero-nichiyoubi/cover.jpg",
+    accentColor: "#15803d",
+    pages: [
+      {
+        id: "cover",
+        label: "表紙",
+        image:
+          "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/bam-kero-nichiyoubi/cover.jpg",
+        isSpread: false,
+        blocks: [
+          {
+            id: "bk-cover-title",
+            text: "バムとケロのにちようび",
+            spokenText: "バムと ケロの にちようび",
+            mn: "Бам, Кэро хоёрын ням гараг",
+            side: "cover",
+            box: { x: 26, y: 6, w: 53, h: 19 },
+          },
+          {
+            id: "bk-cover-author",
+            text: "島田 ゆか",
+            spokenText: "しまだ ゆか",
+            mn: "Зохиолч, зураач: Шимада Юка",
+            side: "cover",
+            box: { x: 43, y: 88, w: 17, h: 7 },
+          },
+        ],
+      },
+      {
+        id: "spread-01",
+        label: "2–3",
+        image:
+          "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/bam-kero-nichiyoubi/spread-01.jpg",
+        isSpread: true,
+        blocks: [
+          {
+            id: "bk-s01-right",
+            text: "こんな　あめのにちようびは\nサッカーも　すなあそびも　できない",
+            spokenText:
+              "こんな あめの にちようびは、サッカーも すなあそびも できない。",
+            mn: "Ийм бороотой ням гарагт хөлбөмбөг ч, элсэн дээр ч тоглож болохгүй нь.",
+            side: "right",
+            box: { x: 70, y: 86, w: 22, h: 10 },
+          },
+        ],
+      },
+      {
+        id: "spread-02",
+        label: "4–5",
+        image:
+          "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/bam-kero-nichiyoubi/spread-02.jpg",
+        isSpread: true,
+        blocks: [
+          {
+            id: "bk-s02-left",
+            text: "きれいに　かたづいた　へやじゃなくちゃね",
+            spokenText: "きれいに かたづいた へやじゃなくちゃね。",
+            mn: "Цэвэрхэн эмх цэгцтэй өрөө байх ёстой шүү дээ.",
+            side: "left",
+            box: { x: 5, y: 5, w: 22, h: 8 },
+          },
+          {
+            id: "bk-s02-right-1",
+            text: "さて　これでよし",
+            spokenText: "さて、これで よし。",
+            mn: "За, ингээд боллоо.",
+            side: "right",
+            box: { x: 58, y: 74, w: 14, h: 8 },
+          },
+          {
+            id: "bk-s02-right-2",
+            text: "つぎは　おやつを　つくって……",
+            spokenText: "つぎは おやつを つくって。",
+            mn: "Дараа нь амттан хийгээд…",
+            side: "right",
+            box: { x: 78, y: 6, w: 18, h: 8 },
+          },
+          {
+            id: "bk-s02-right-3",
+            text: "……と　おもっていたら",
+            spokenText: "と おもっていたら。",
+            mn: "…гэж бодож байтал",
+            side: "right",
+            box: { x: 79, y: 78, w: 18, h: 10 },
+          },
+        ],
+      },
+      {
+        id: "spread-03",
+        label: "6–7",
+        image:
+          "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/bam-kero-nichiyoubi/spread-03.jpg",
+        isSpread: true,
+        blocks: [
+          {
+            id: "bk-s03-left",
+            text: "どろんこ　びちゃびちゃの\nケロちゃんが　かえってきた",
+            spokenText: "どろんこ びちゃびちゃの ケロちゃんが かえってきた。",
+            mn: "Шавар шавхайнд хутгалдаж шалба норсон Кэро буцаад ороод ирлээ.",
+            side: "left",
+            box: { x: 25, y: 76, w: 20, h: 13 },
+          },
+          {
+            id: "bk-s03-right-1",
+            text: "せっかく",
+            spokenText: "せっかく",
+            mn: "Арай гэж",
+            side: "right",
+            box: { x: 56, y: 6, w: 12, h: 8 },
+          },
+          {
+            id: "bk-s03-right-2",
+            text: "すっかり",
+            spokenText: "すっかり",
+            mn: "Бүрэн дүүрэн",
+            side: "right",
+            box: { x: 57, y: 39, w: 12, h: 8 },
+          },
+          {
+            id: "bk-s03-right-3",
+            text: "きれいに",
+            spokenText: "きれいに",
+            mn: "Цэвэрхэн",
+            side: "right",
+            box: { x: 56, y: 69, w: 12, h: 8 },
+          },
+          {
+            id: "bk-s03-right-4",
+            text: "したのに……",
+            spokenText: "したのに。",
+            mn: "болгосон байтал…",
+            side: "right",
+            box: { x: 83, y: 69, w: 13, h: 8 },
+          },
+        ],
+      },
+      {
+        id: "spread-04",
+        label: "8–9",
+        image:
+          "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/bam-kero-nichiyoubi/spread-04.jpg",
+        isSpread: true,
+        blocks: [
+          {
+            id: "bk-s04-left",
+            text: "とにかく　ケロちゃんも\nみみの　なかまで\nごしごし　きれいに　あらって",
+            spokenText:
+              "とにかく ケロちゃんも、みみの なかまで ごしごし きれいに あらって。",
+            mn: "Ямар ч байсан Кэрог чихнийх нь дотор хүртэл сайн үрж цэвэрхэн угаагаад",
+            side: "left",
+            box: { x: 24, y: 54, w: 20, h: 16 },
+          },
+        ],
+      },
+      {
+        id: "spread-05",
+        label: "10–11",
+        image:
+          "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/bam-kero-nichiyoubi/spread-05.jpg",
+        isSpread: true,
+        blocks: [
+          {
+            id: "bk-s05-left-1",
+            text: "なにもかも",
+            spokenText: "なにもかも",
+            mn: "Бүх зүйл",
+            side: "left",
+            box: { x: 8, y: 10, w: 13, h: 8 },
+          },
+          {
+            id: "bk-s05-left-2",
+            text: "すっきり",
+            spokenText: "すっきり",
+            mn: "Цэмцгэр",
+            side: "left",
+            box: { x: 32, y: 8, w: 11, h: 8 },
+          },
+          {
+            id: "bk-s05-left-3",
+            text: "さっぱり",
+            spokenText: "さっぱり",
+            mn: "Сэргэг цэвэрхэн",
+            side: "left",
+            box: { x: 18, y: 74, w: 13, h: 8 },
+          },
+          {
+            id: "bk-s05-right-1",
+            text: "つるっと",
+            spokenText: "つるっと",
+            mn: "Гялалзтал",
+            side: "right",
+            box: { x: 64, y: 38, w: 12, h: 8 },
+          },
+          {
+            id: "bk-s05-right-2",
+            text: "きれいになったら",
+            spokenText: "きれいに なったら",
+            mn: "цэвэрхэн болохоор",
+            side: "right",
+            box: { x: 63, y: 79, w: 16, h: 8 },
+          },
+          {
+            id: "bk-s05-right-3",
+            text: "こんどこそ",
+            spokenText: "こんどこそ",
+            mn: "энэ удаад л яг",
+            side: "right",
+            box: { x: 83, y: 33, w: 13, h: 8 },
+          },
+        ],
+      },
+      {
+        id: "spread-06",
+        label: "12–13",
+        image:
+          "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/bam-kero-nichiyoubi/spread-06.jpg",
+        isSpread: true,
+        blocks: [
+          {
+            id: "bk-s06-left",
+            text: "おいしい　おやつを　つくろう",
+            spokenText: "おいしい おやつを つくろう。",
+            mn: "Амттай зууш хийцгээе!",
+            side: "left",
+            box: { x: 16, y: 78, w: 17, h: 8 },
+          },
+          {
+            id: "bk-s06-right-1",
+            text: "こね　こね　こねて",
+            spokenText: "こね こね こねて",
+            mn: "Нурж нухаад л",
+            side: "right",
+            box: { x: 76, y: 16, w: 12, h: 8 },
+          },
+          {
+            id: "bk-s06-right-2",
+            text: "ぽこん　ぽこん　かたを　ぬいて",
+            spokenText: "ぽこん ぽこん、かたを ぬいて",
+            mn: "Хэвээрээ дарж гаргаад",
+            side: "right",
+            box: { x: 52, y: 67, w: 17, h: 8 },
+          },
+        ],
+      },
+      {
+        id: "spread-07",
+        label: "14–15",
+        image:
+          "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/bam-kero-nichiyoubi/spread-07.jpg",
+        isSpread: true,
+        blocks: [
+          {
+            id: "bk-s07-right-1",
+            text: "ぽい　ぽいっ　とあげれば",
+            spokenText: "ぽい ぽいっ と あげれば",
+            mn: "Тосонд шидэж шараад гаргахад",
+            side: "right",
+            box: { x: 59, y: 12, w: 16, h: 8 },
+          },
+          {
+            id: "bk-s07-right-2",
+            text: "こんがり　ドーナツの　できあがり",
+            spokenText: "こんがり ドーナツの できあがり。",
+            mn: "Шаргал донатнууд бэлэн боллоо!",
+            side: "right",
+            box: { x: 77, y: 6, w: 19, h: 8 },
+          },
+        ],
+      },
+      {
+        id: "spread-08",
+        label: "16–17",
+        image:
+          "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/bam-kero-nichiyoubi/spread-08.jpg",
+        isSpread: true,
+        blocks: [
+          {
+            id: "bk-s08-left",
+            text: "つぎは　よむほんを　えらぼう\nもってる　ほんは　みんな\nよんじゃったから　きょうは\nこのなかから　とってこよう",
+            spokenText:
+              "つぎは よむ ほんを えらぼう。もってる ほんは みんな よんじゃったから、きょうは この なかから とってこよう。",
+            mn: "Одоо унших номоо сонгоё. Байгаа бүх номоо уншчихсан болохоор өнөөдөр эндээс аваад ирье.",
+            side: "left",
+            box: { x: 24, y: 38, w: 20, h: 20 },
+          },
+          {
+            id: "bk-s08-right-1",
+            text: "この　やねうらべやには\nふるいものが　いっぱい\nしまってある",
+            spokenText:
+              "この やねうらべや には、ふるい ものが いっぱい しまってある。",
+            mn: "Энэ дээврийн хөндийд хуучин зүйлс дүүрэн хураалттай байдаг.",
+            side: "right",
+            box: { x: 71, y: 20, w: 18, h: 16 },
+          },
+          {
+            id: "bk-s08-right-2",
+            text: "たしか　おじいちゃんが\nたいせつにしていた\nひこうきの　ほんが\nあったはず",
+            spokenText:
+              "たしか おじいちゃんが たいせつに していた ひこうきの ほんが あったはず。",
+            mn: "Өвөөгийн нандигнадаг байсан онгоцны тухай ном энд байсан санагдана.",
+            side: "right",
+            box: { x: 76, y: 69, w: 18, h: 18 },
+          },
+        ],
+      },
+      {
+        id: "spread-09",
+        label: "18–19",
+        image:
+          "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/bam-kero-nichiyoubi/spread-09.jpg",
+        isSpread: true,
+        blocks: [
+          {
+            id: "bk-s09-right",
+            text: "ほんの　なまえは\n「ふしぎな　ひこうきじいさん」",
+            spokenText: "ほんの なまえは、ふしぎな ひこうき じいさん。",
+            mn: "Номын нэр нь «Гайхамшигт нисгэгч өвөө».",
+            side: "right",
+            box: { x: 54, y: 72, w: 22, h: 14 },
+          },
+        ],
+      },
+      {
+        id: "spread-10",
+        label: "20–21",
+        image:
+          "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/bam-kero-nichiyoubi/spread-10.jpg",
+        isSpread: true,
+        blocks: [
+          {
+            id: "bk-s10-left-1",
+            text: "これこれ　やっと　みつけた\nだけど　ひょうしが\nほこりで　ぜんぜん　みえない",
+            spokenText:
+              "これこれ、やっと みつけた。だけど ひょうしが ほこりで ぜんぜん みえない。",
+            mn: "Энэ байна, арай гэж оллоо! Гэхдээ хавтас нь тоосонд дарагдаад огт харагдахгүй юм.",
+            side: "left",
+            box: { x: 11, y: 21, w: 14, h: 14 },
+          },
+          {
+            id: "bk-s10-left-2",
+            text: "そのとき　きゅうに\nはなが　むずむずして\nハクション！　クショッ",
+            spokenText:
+              "そのとき きゅうに はなが むずむずして、ハクション！ クショッ。",
+            mn: "Тэр мөчид гэнэт хамар нь ирвэгнээд «Апчхи!» гээд найтаачихлаа.",
+            side: "left",
+            box: { x: 29, y: 73, w: 14, h: 16 },
+          },
+          {
+            id: "bk-s10-right-1",
+            text: "すると　ほんの　ひょうしから\nたくさんの　ガが　ばたばた\nまいあがった",
+            spokenText:
+              "すると ほんの ひょうしから、たくさんの ガが ばたばた まいあがった。",
+            mn: "Гэтэл номын хавтаснаас олон эрвээхий дэрвэн нисэж бослоо!",
+            side: "right",
+            box: { x: 79, y: 7, w: 14, h: 13 },
+          },
+          {
+            id: "bk-s10-right-2",
+            text: "ひょうしが　みえなかったのは\nほこりの　せいだけじゃ\nなかったみたい",
+            spokenText:
+              "ひょうしが みえなかったのは、ほこりの せいだけじゃ なかったみたい。",
+            mn: "Хавтас харагдахгүй байсан нь зөвхөн тоосноос болоогүй бололтой.",
+            side: "right",
+            box: { x: 65, y: 73, w: 16, h: 14 },
+          },
+        ],
+      },
+      {
+        id: "spread-11",
+        label: "22–23",
+        image:
+          "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/bam-kero-nichiyoubi/spread-11.jpg",
+        isSpread: true,
+        blocks: [
+          {
+            id: "bk-s11-left-1",
+            text: "よくみると",
+            spokenText: "よく みると",
+            mn: "Сайн харвал",
+            side: "left",
+            box: { x: 14, y: 20, w: 12, h: 8 },
+          },
+          {
+            id: "bk-s11-left-2",
+            text: "ねずみや",
+            spokenText: "ねずみや",
+            mn: "Хулгана болон",
+            side: "left",
+            box: { x: 35, y: 27, w: 11, h: 8 },
+          },
+          {
+            id: "bk-s11-left-3",
+            text: "むしなんかも",
+            spokenText: "むし なんかも",
+            mn: "шавжнууд ч бас",
+            side: "left",
+            box: { x: 20, y: 63, w: 14, h: 8 },
+          },
+          {
+            id: "bk-s11-right",
+            text: "うじゃうじゃいる",
+            spokenText: "うじゃうじゃ いる！",
+            mn: "ялаа шиг шаваад дүүрчихсэн байна!",
+            side: "right",
+            box: { x: 79, y: 38, w: 14, h: 9 },
+          },
+        ],
+      },
+      {
+        id: "spread-12",
+        label: "24–25",
+        image:
+          "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/bam-kero-nichiyoubi/spread-12.jpg",
+        isSpread: true,
+        blocks: [
+          {
+            id: "bk-s12-left-1",
+            text: "ぎゃ――っ!!",
+            spokenText: "ぎゃーーっ！",
+            mn: "Ааай!!",
+            side: "left",
+            box: { x: 25, y: 32, w: 18, h: 12 },
+          },
+          {
+            id: "bk-s12-left-2",
+            text: "はぁ……はぁ……あーびっくりした\nだけど　せっかくの　ほんを　おいてきちゃった",
+            spokenText:
+              "はぁ、はぁ、あー びっくりした。だけど せっかくの ほんを おいてきちゃった。",
+            mn: "Өө… өө… ямар их цочив оо! Гэхдээ арай гэж олсон номоо орхичихлоо шүү дээ.",
+            side: "left",
+            box: { x: 6, y: 51, w: 20, h: 13 },
+          },
+          {
+            id: "bk-s12-left-3",
+            text: "あれ……？",
+            spokenText: "あれ？",
+            mn: "Хөөе…?",
+            side: "left",
+            box: { x: 35, y: 50, w: 11, h: 8 },
+          },
+          {
+            id: "bk-s12-right-1",
+            text: "ドーナツにねずみ",
+            spokenText: "ドーナツに ねずみ。",
+            mn: "Донат дээр хулгана!",
+            side: "right",
+            box: { x: 54, y: 12, w: 15, h: 8 },
+          },
+          {
+            id: "bk-s12-right-2",
+            text: "そうだ!!　いいかんがえがある",
+            spokenText: "そうだ！ いい かんがえが ある。",
+            mn: "Тийм шүү!! Сайхан санаа төрлөө!",
+            side: "right",
+            box: { x: 75, y: 10, w: 18, h: 9 },
+          },
+          {
+            id: "bk-s12-right-3",
+            text: "もういっかい　あのほんを　とりにいこう",
+            spokenText: "もう いっかい あの ほんを とりに いこう。",
+            mn: "Дахиад нэг удаа тэр номыг авахаар явъя!",
+            side: "right",
+            box: { x: 64, y: 74, w: 24, h: 9 },
+          },
+        ],
+      },
+      {
+        id: "spread-13",
+        label: "26–27",
+        image:
+          "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/bam-kero-nichiyoubi/spread-13.jpg",
+        isSpread: true,
+        blocks: [
+          {
+            id: "bk-s13-left",
+            text: "まず　できるだけ　ほんから　はなれたところに\nドーナツを　おいて",
+            spokenText:
+              "まず できるだけ ほんから はなれた ところに、ドーナツを おいて。",
+            mn: "Эхлээд номноос аль болох хол газар донат тавиад",
+            side: "left",
+            box: { x: 8, y: 69, w: 24, h: 12 },
+          },
+          {
+            id: "bk-s13-right-1",
+            text: "ほんをとったら　いそいで　にげる",
+            spokenText: "ほんを とったら いそいで にげる。",
+            mn: "Номоо шүүрч аваад хурдан зугтана!",
+            side: "right",
+            box: { x: 57, y: 29, w: 20, h: 8 },
+          },
+          {
+            id: "bk-s13-right-2",
+            text: "ほら　はやく　はやく",
+            spokenText: "ほら、はやく はやく！",
+            mn: "За хурдлаарай, хурдлаарай!",
+            side: "right",
+            box: { x: 57, y: 76, w: 16, h: 8 },
+          },
+        ],
+      },
+      {
+        id: "spread-14",
+        label: "28–29",
+        image:
+          "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/bam-kero-nichiyoubi/spread-14.jpg",
+        isSpread: true,
+        blocks: [
+          {
+            id: "bk-s14-left-1",
+            text: "やれやれ　なんとか　ほんも\nとってきたし　あとは",
+            spokenText: "やれやれ、なんとか ほんも とってきたし、あとは",
+            mn: "Ашгүй дээ, ямар ч байсан номоо аваад ирлээ, одоо үлдсэн нь",
+            side: "left",
+            box: { x: 5, y: 75, w: 14, h: 11 },
+          },
+          {
+            id: "bk-s14-left-2",
+            text: "てを　あらって",
+            spokenText: "てを あらって",
+            mn: "Гараа угаагаад",
+            side: "left",
+            box: { x: 25, y: 10, w: 9, h: 7 },
+          },
+          {
+            id: "bk-s14-left-3",
+            text: "おちゃの　じゅんびを　したら",
+            spokenText: "おちゃの じゅんびを したら",
+            mn: "Цайгаа бэлдчихвэл",
+            side: "left",
+            box: { x: 27, y: 83, w: 16, h: 8 },
+          },
+          {
+            id: "bk-s14-right-1",
+            text: "こんどこそ　やっと",
+            spokenText: "こんどこそ やっと",
+            mn: "Энэ удаад л арай гэж",
+            side: "right",
+            box: { x: 86, y: 20, w: 10, h: 8 },
+          },
+          {
+            id: "bk-s14-right-2",
+            text: "ゆっくり　じっくり",
+            spokenText: "ゆっくり じっくり",
+            mn: "Тайван тухтай",
+            side: "right",
+            box: { x: 52, y: 65, w: 11, h: 8 },
+          },
+        ],
+      },
+      {
+        id: "page-30",
+        label: "30",
+        image:
+          "https://aktstore-cdn.s3.ap-southeast-1.amazonaws.com/library/bam-kero-nichiyoubi/page-30.jpg",
+        isSpread: false,
+        blocks: [
+          {
+            id: "bk-p30-1",
+            text: "ほんが　よめる……",
+            spokenText: "ほんが よめる。",
+            mn: "номоо уншиж чадах нь дээ… (гээд хоёулаа унтчихлаа!)",
+            side: "center",
+            box: { x: 24, y: 86, w: 25, h: 8 },
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 export function getLibraryBook(id: string): LibraryBook | undefined {
