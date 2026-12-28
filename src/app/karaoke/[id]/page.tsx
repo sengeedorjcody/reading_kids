@@ -614,7 +614,7 @@ export default function KaraokePlayerPage({
                                     }
                                   : undefined
                               }
-                              className={`font-bold rounded px-0.5 transition-all whitespace-pre ${
+                              className={`font-normal rounded px-0.5 transition-all whitespace-pre ${
                                 tok.isWord
                                   ? "cursor-pointer hover:bg-white/10"
                                   : ""
@@ -639,7 +639,7 @@ export default function KaraokePlayerPage({
                     {/* Romaji */}
                     {tracks.romaji && (
                       <p
-                        className={`text-xs sm:text-sm font-medium leading-snug ${
+                        className={`text-xs sm:text-sm font-normal leading-snug ${
                           isActive ? "text-pink-200" : "text-pink-300/60"
                         }`}
                       >

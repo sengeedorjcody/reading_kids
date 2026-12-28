@@ -538,7 +538,7 @@ export default function YoutubeStudyPage({ params }: { params: { id: string } })
                           <span
                             key={ti}
                             onClick={tok.isWord ? (e) => { e.stopPropagation(); lookupAt(i, tokens, ti); } : undefined}
-                            className={`font-bold rounded transition-all whitespace-pre ${tok.isWord ? "cursor-pointer hover:bg-white/10" : ""}`}
+                            className={`font-normal rounded transition-all whitespace-pre ${tok.isWord ? "cursor-pointer hover:bg-white/10" : ""}`}
                             style={{
                               color: isActive ? "#fff" : "rgba(255,255,255,0.75)",
                               fontSize: isActive && hasAnyTranslation ? 17 : 16,
@@ -553,7 +553,7 @@ export default function YoutubeStudyPage({ params }: { params: { id: string } })
                   )}
 
                   {hasRomaji && tracks.romaji && line.romaji && (
-                    <p className={`text-xs sm:text-sm font-medium leading-snug ${isActive ? "text-pink-200" : "text-pink-300/60"}`}>
+                    <p className={`text-xs sm:text-sm font-normal leading-snug ${isActive ? "text-pink-200" : "text-pink-300/60"}`}>
                       {line.romaji}
                     </p>
                   )}
