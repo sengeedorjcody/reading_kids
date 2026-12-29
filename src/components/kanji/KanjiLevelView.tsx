@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { KanjiItem, KanjiLevel } from "@/constants/kanjiLevels";
+import { getKanjiPrimaryReading, KanjiItem, KanjiLevel } from "@/constants/kanjiLevels";
 import { useSpeech } from "@/hooks/useSpeech";
 import { KANJI_STORAGE_KEY } from "./KanjiLevelsGrid";
 
@@ -17,8 +17,8 @@ function shuffle<T>(arr: T[]): T[] {
   return copy;
 }
 
-function cleanReadingForSpeech(kunyomi: string): string {
-  return kunyomi.split("/")[0].replace(/・/g, "").trim();
+function cleanReadingForSpeech(item: KanjiItem): string {
+  return getKanjiPrimaryReading(item);
 }
 
 // ── 1. LEARN TAB ──────────────────────────────────────────────────────────────
@@ -36,7 +36,7 @@ function LearnTab({ items, speak }: { items: KanjiItem[]; speak: (t: string) => 
             type="button"
             onClick={() => {
               setIdx(i);
-              speak(cleanReadingForSpeech(item.kunyomi));
+              speak(cleanReadingForSpeech(item));
             }}
             className={`py-2.5 rounded-2xl border-2 font-black text-2xl transition-all active:scale-95 ${
               i === idx
@@ -59,7 +59,7 @@ function LearnTab({ items, speak }: { items: KanjiItem[]; speak: (t: string) => 
           {/* Giant Kanji box */}
           <button
             type="button"
-            onClick={() => speak(cleanReadingForSpeech(current.kunyomi))}
+            onClick={() => speak(cleanReadingForSpeech(current))}
             className="relative w-44 h-44 rounded-3xl bg-white text-gray-900 flex flex-col items-center justify-center shadow-xl hover:scale-[1.02] active:scale-95 transition-transform shrink-0"
           >
             <span className="absolute top-2.5 right-3 text-[11px] font-black text-orange-500 bg-orange-50 px-2 py-0.5 rounded-lg">
@@ -100,7 +100,7 @@ function LearnTab({ items, speak }: { items: KanjiItem[]; speak: (t: string) => 
             <div className="grid grid-cols-2 gap-3">
               <button
                 type="button"
-                onClick={() => speak(cleanReadingForSpeech(current.kunyomi))}
+                onClick={() => speak(cleanReadingForSpeech(current))}
                 className="rounded-2xl bg-pink-500/20 border border-pink-400/40 p-3 text-left hover:bg-pink-500/30 transition-colors"
               >
                 <div className="text-[10px] font-black uppercase tracking-wider text-pink-300">
@@ -317,7 +317,7 @@ function SwipeExamTab({
       <div
         onClick={() => {
           setFlipped((f) => !f);
-          speak(cleanReadingForSpeech(card.kunyomi));
+          speak(cleanReadingForSpeech(card));
         }}
         className="cursor-pointer select-none rounded-3xl bg-white text-gray-900 p-8 min-h-[320px] flex flex-col items-center justify-center text-center shadow-2xl border-4 border-white/60 active:scale-[0.98] transition-transform"
       >
@@ -429,7 +429,7 @@ function QuizTab({
     const isCorrect = opt.kanji === q.target.kanji;
     if (isCorrect) {
       setScore((s) => s + 1);
-      speak(cleanReadingForSpeech(q.target.kunyomi));
+      speak(cleanReadingForSpeech(q.target));
     }
 
     setTimeout(() => {
@@ -657,7 +657,7 @@ function WriteTab({ items, speak }: { items: KanjiItem[]; speak: (t: string) => 
             type="button"
             onClick={() => {
               setIdx(i);
-              speak(cleanReadingForSpeech(item.kunyomi));
+              speak(cleanReadingForSpeech(item));
             }}
             className={`py-2 rounded-xl font-black text-xl border transition-all ${
               i === idx
@@ -683,7 +683,7 @@ function WriteTab({ items, speak }: { items: KanjiItem[]; speak: (t: string) => 
           </span>
           <button
             type="button"
-            onClick={() => speak(cleanReadingForSpeech(current.kunyomi))}
+            onClick={() => speak(cleanReadingForSpeech(current))}
             className="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-white text-base"
           >
             🔊

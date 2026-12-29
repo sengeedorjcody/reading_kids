@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { KanjiItem, KanjiLevel } from "@/constants/kanjiLevels";
+import { getKanjiPrimaryReading, KanjiItem, KanjiLevel } from "@/constants/kanjiLevels";
 import { KANJI_REVIEW_SENTENCES, KanjiReviewSentence } from "@/constants/kanjiReviewSentences";
 import { useSpeech } from "@/hooks/useSpeech";
 
@@ -288,9 +288,18 @@ function ReelsKanjiSlide({
     }
   }, [item.imageUrl]);
 
+  const primaryReading = getKanjiPrimaryReading(item);
+  const kunClean = item.kunyomi.split("/")[0].replace(/・/g, "").trim();
+  const hasCounterExample = item.kunyomi.includes("・つ");
+
   const handleSpeak = (e: React.MouseEvent) => {
     e.stopPropagation();
-    speak(speechText(item.kunyomi));
+    speak(primaryReading);
+  };
+
+  const handleSpeakExample = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    speak(hasCounterExample ? kunClean : item.example);
   };
 
   return (
@@ -312,7 +321,7 @@ function ReelsKanjiSlide({
           {/* FRONT: IMAGE ONLY + SPEAKER */}
           <div
             className="absolute inset-0 rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white/85 bg-[#fdf8f0] flex items-center justify-center"
-            style={{ backfaceVisibility: "hidden" }}
+            style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" }}
           >
             {item.imageUrl ? (
               <>
@@ -363,22 +372,25 @@ function ReelsKanjiSlide({
               </div>
             )}
 
-            {/* Speaker Button */}
+            {/* Speaker Button (hidden while flipped so iOS Safari never bleeds it through) */}
             <button
               type="button"
               onClick={handleSpeak}
               aria-label="Play pronunciation"
-              className="absolute bottom-4 right-4 w-14 h-14 rounded-full bg-white/95 hover:bg-white text-gray-900 shadow-xl border-2 border-orange-200 flex items-center justify-center text-2xl active:scale-90 transition-transform z-10"
+              className={`absolute bottom-4 right-4 w-14 h-14 rounded-full bg-white/95 hover:bg-white text-gray-900 shadow-xl border-2 border-orange-200 flex items-center justify-center text-2xl active:scale-90 transition-all z-10 ${
+                flipped ? "opacity-0 pointer-events-none" : "opacity-100"
+              }`}
             >
               🔊
             </button>
           </div>
 
-          {/* BACK: HIRAGANA + ROMAJI + ENGLISH */}
+          {/* BACK: HIRAGANA + ROMAJI + ENGLISH + EXAMPLE */}
           <div
-            className="absolute inset-0 rounded-[2rem] overflow-hidden shadow-2xl border-4 border-orange-300/85 bg-gradient-to-br from-white via-orange-50 to-rose-50 p-6 flex flex-col items-center justify-between text-center"
+            className="absolute inset-0 rounded-[2rem] overflow-hidden shadow-2xl border-4 border-orange-300/85 bg-gradient-to-br from-white via-orange-50 to-rose-50 p-5 flex flex-col items-center justify-between text-center"
             style={{
               backfaceVisibility: "hidden",
+              WebkitBackfaceVisibility: "hidden",
               transform: "rotateY(180deg)",
             }}
           >
@@ -396,7 +408,7 @@ function ReelsKanjiSlide({
               </button>
             </div>
 
-            <div className="space-y-3 my-auto">
+            <div className="space-y-2 my-auto w-full">
               <div
                 className={`font-black text-gray-900 leading-none ${
                   item.kanji.length >= 4
@@ -412,30 +424,57 @@ function ReelsKanjiSlide({
                 {item.kanji}
               </div>
 
-              <div className="pt-1">
+              <div className="pt-0.5">
                 <div className="text-[10px] font-black uppercase tracking-widest text-pink-400">
                   Hiragana
                 </div>
                 <div className="text-3xl font-black text-pink-600 leading-tight">
-                  {item.kunyomi}
+                  {primaryReading}
                 </div>
-                <div className="text-xs font-bold text-sky-600 mt-0.5">おん: {item.onyomi}</div>
+                {item.reading ? (
+                  <div className="text-xs font-bold text-sky-600 mt-0.5">
+                    くん: {item.kunyomi.split("/")[0].trim()}
+                  </div>
+                ) : (
+                  <div className="text-xs font-bold text-sky-600 mt-0.5">おん: {item.onyomi}</div>
+                )}
               </div>
 
               <div>
                 <div className="text-[10px] font-black uppercase tracking-widest text-gray-400">
                   Romaji
                 </div>
-                <div className="text-xl font-black font-mono text-gray-700">{item.romaji}</div>
+                <div className="text-lg font-black font-mono text-gray-700">{item.romaji}</div>
               </div>
 
-              <div className="bg-white/90 rounded-2xl px-5 py-2.5 border border-orange-100 shadow-sm">
+              <div className="bg-white/90 rounded-2xl px-4 py-2 border border-orange-100 shadow-sm">
                 <div className="text-[10px] font-black uppercase tracking-widest text-orange-400">
                   English
                 </div>
-                <div className="text-2xl font-black text-gray-900">{item.english}</div>
+                <div className="text-xl font-black text-gray-900 leading-tight">{item.english}</div>
                 <div className="text-xs font-bold text-gray-400 mt-0.5">{item.mongolian}</div>
               </div>
+
+              {/* Example box (shows -つ counter form for numbers, or example sentence) */}
+              <button
+                type="button"
+                onClick={handleSpeakExample}
+                className="w-full rounded-xl bg-amber-50/90 hover:bg-amber-100/80 border border-amber-200/80 px-3 py-1.5 text-left transition-colors"
+              >
+                <div className="text-[9px] font-black uppercase tracking-wider text-amber-600 flex items-center justify-between">
+                  <span>Example · 例</span>
+                  <span>🔊</span>
+                </div>
+                {hasCounterExample ? (
+                  <div className="text-xs font-bold text-gray-700 mt-0.5 truncate">
+                    {item.kanji}つ ({kunClean}) · {item.example}
+                  </div>
+                ) : (
+                  <div className="text-xs font-bold text-gray-700 mt-0.5 truncate">
+                    {item.example}
+                  </div>
+                )}
+              </button>
             </div>
 
             <div className="text-[11px] font-bold text-gray-400">👆 Tap to flip back</div>
