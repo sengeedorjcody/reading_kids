@@ -1364,77 +1364,180 @@ export default function SakuranboPractice({
               ) : (
                 /* ================= SUBTRACTION (GENKAHO) DIAGRAM ================= */
                 <>
-                  <div className="flex items-start justify-center gap-2 sm:gap-4">
-                    {/* Number A + Cherry Split Column */}
+                  <div
+                    className={`flex items-start justify-center gap-2 sm:gap-4 ${
+                      useGuidedSplit && showTenBranch ? "mb-5" : ""
+                    }`}
+                  >
+                    {/* A − B wrapper (holds the 2-branch 10 − B SVG overlay when showTenBranch is ON) */}
                     <div
-                      className={`flex flex-col items-center ${
-                        useGuidedSplit ? "w-[136px] sm:w-[164px]" : ""
+                      className={`relative flex items-start ${
+                        useGuidedSplit && showTenBranch ? "" : "gap-2 sm:gap-4"
                       }`}
                     >
-                      <div className="h-16 sm:h-20 min-w-[4.25rem] sm:min-w-[5rem] px-2.5 rounded-2xl bg-rose-50 border-[3px] border-rose-200 text-slate-800 flex items-center justify-center text-4xl sm:text-5xl font-black">
-                        {problem.a}
+                      {/* Two branches connecting (10) and B to the intermediate (10 − B) circle */}
+                      {useGuidedSplit && showTenBranch && (
+                        <svg
+                          viewBox="0 0 296 192"
+                          preserveAspectRatio="none"
+                          className="pointer-events-none absolute inset-0 w-full h-full overflow-visible"
+                          aria-hidden="true"
+                        >
+                          {/* Branch 1: bottom of B (e.g. 5) down to top of (10 − B) circle */}
+                          <path
+                            d="M 248 80 L 248 126"
+                            fill="none"
+                            stroke={
+                              intermediateSolved
+                                ? "#0ea5e9"
+                                : highlightSubTenMinusB
+                                  ? "#38bdf8"
+                                  : "#7dd3fc"
+                            }
+                            strokeWidth="3.5"
+                            strokeLinecap="round"
+                            strokeDasharray={
+                              intermediateSolved ? undefined : "6 5"
+                            }
+                          />
+                          {/* Branch 2: bottom of (10) curving cleanly under (ones) to (10 − B) circle */}
+                          <path
+                            d="M 36 192 Q 130 228 222 184"
+                            fill="none"
+                            stroke={
+                              intermediateSolved
+                                ? "#0ea5e9"
+                                : highlightSubTenMinusB
+                                  ? "#38bdf8"
+                                  : "#7dd3fc"
+                            }
+                            strokeWidth="3.5"
+                            strokeLinecap="round"
+                            strokeDasharray={
+                              intermediateSolved ? undefined : "6 5"
+                            }
+                          />
+                        </svg>
+                      )}
+
+                      {/* Number A + Cherry Split Column */}
+                      <div
+                        className={`flex flex-col items-center ${
+                          useGuidedSplit ? "w-[136px] sm:w-[164px]" : ""
+                        }`}
+                      >
+                        <div className="h-16 sm:h-20 min-w-[4.25rem] sm:min-w-[5rem] px-2.5 rounded-2xl bg-rose-50 border-[3px] border-rose-200 text-slate-800 flex items-center justify-center text-4xl sm:text-5xl font-black">
+                          {problem.a}
+                        </div>
+
+                        {/* Sakuranbo cherry stems & two circles (10 and ones) */}
+                        <AnimatePresence>
+                          {useGuidedSplit && (
+                            <motion.div
+                              initial={{ opacity: 0, height: 0 }}
+                              animate={{ opacity: 1, height: "auto" }}
+                              exit={{ opacity: 0, height: 0 }}
+                              className="w-full flex flex-col items-center overflow-visible"
+                            >
+                              <CherryStemsSVG
+                                active={
+                                  step === "splitLeft" || step === "splitRight"
+                                }
+                              />
+                              <div className="flex items-center justify-between w-full px-1">
+                                <CircleSlot
+                                  value={splitLeftValue}
+                                  active={step === "splitLeft"}
+                                  solved={splitLeftSolved}
+                                  shaking={shaking && step === "splitLeft"}
+                                  highlightColor={
+                                    highlightSubTenMinusB ? "sky" : "none"
+                                  }
+                                />
+                                <CircleSlot
+                                  value={splitRightValue}
+                                  active={step === "splitRight"}
+                                  solved={splitRightSolved}
+                                  shaking={shaking && step === "splitRight"}
+                                  highlightColor={
+                                    highlightSubAddOnes ? "amber" : "none"
+                                  }
+                                />
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
                       </div>
 
-                      {/* Sakuranbo cherry stems & two circles (10 and ones) */}
-                      <AnimatePresence>
-                        {useGuidedSplit && (
-                          <motion.div
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: "auto" }}
-                            exit={{ opacity: 0, height: 0 }}
-                            className="w-full flex flex-col items-center overflow-visible"
-                          >
-                            <CherryStemsSVG
-                              active={
-                                step === "splitLeft" || step === "splitRight"
+                      {/* Minus sign */}
+                      <div
+                        className={`h-16 sm:h-20 flex items-center justify-center text-3xl sm:text-4xl font-black text-sky-400 ${
+                          useGuidedSplit && showTenBranch
+                            ? "w-7 sm:w-9"
+                            : ""
+                        }`}
+                      >
+                        −
+                      </div>
+
+                      {/* Column B (+ bottom (10 − B) circle when showTenBranch is ON) */}
+                      <div
+                        className={`flex flex-col items-center ${
+                          useGuidedSplit && showTenBranch
+                            ? "w-[84px] sm:w-[96px]"
+                            : ""
+                        }`}
+                      >
+                        <motion.div
+                          animate={
+                            highlightSubTenMinusB
+                              ? { scale: [1, 1.08, 1] }
+                              : { scale: 1 }
+                          }
+                          transition={{ duration: 0.45 }}
+                          className={`h-16 sm:h-20 min-w-[4rem] sm:min-w-[5rem] px-2.5 flex items-center justify-center text-4xl sm:text-5xl font-black border-[3px] transition-colors ${
+                            useGuidedSplit && showTenBranch
+                              ? "rounded-full"
+                              : "rounded-2xl"
+                          } ${
+                            highlightSubTenMinusB
+                              ? "bg-sky-100 border-sky-400 text-sky-800 ring-4 ring-sky-200/70"
+                              : "bg-sky-50 border-sky-300 text-slate-800"
+                          }`}
+                        >
+                          {problem.b}
+                        </motion.div>
+
+                        {/* (10 − B) intermediate result circle aligned with the cherry row */}
+                        {useGuidedSplit && showTenBranch && (
+                          <>
+                            <div className="h-10 sm:h-12" aria-hidden="true" />
+                            <motion.div
+                              key={`sub-ten-node-${problemKey}-${intermediateSolved}`}
+                              animate={
+                                intermediateSolved
+                                  ? { scale: [0.88, 1.12, 1] }
+                                  : { scale: 1 }
                               }
-                            />
-                            <div className="flex items-center justify-between w-full px-1">
-                              <CircleSlot
-                                value={splitLeftValue}
-                                active={step === "splitLeft"}
-                                solved={splitLeftSolved}
-                                shaking={shaking && step === "splitLeft"}
-                                highlightColor={
-                                  highlightSubTenMinusB ? "sky" : "none"
-                                }
-                              />
-                              <CircleSlot
-                                value={splitRightValue}
-                                active={step === "splitRight"}
-                                solved={splitRightSolved}
-                                shaking={shaking && step === "splitRight"}
-                                highlightColor={
-                                  highlightSubAddOnes ? "amber" : "none"
-                                }
-                              />
-                            </div>
-                          </motion.div>
+                              transition={{
+                                type: "spring",
+                                stiffness: 400,
+                                damping: 18,
+                              }}
+                              className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full border-[3px] font-black text-2xl sm:text-3xl flex items-center justify-center select-none shadow-sm transition-colors ${
+                                intermediateSolved
+                                  ? "bg-sky-500 border-sky-600 text-white ring-4 ring-sky-200/80"
+                                  : step === "intermediate"
+                                    ? "bg-white border-sky-400 text-sky-600 ring-4 ring-sky-200/70"
+                                    : "bg-sky-50 border-dashed border-sky-300 text-sky-400"
+                              }`}
+                            >
+                              {intermediateValue ?? "?"}
+                            </motion.div>
+                          </>
                         )}
-                      </AnimatePresence>
+                      </div>
                     </div>
-
-                    {/* Minus sign */}
-                    <div className="h-16 sm:h-20 flex items-center text-3xl sm:text-4xl font-black text-sky-400">
-                      −
-                    </div>
-
-                    {/* Number B */}
-                    <motion.div
-                      animate={
-                        highlightSubTenMinusB
-                          ? { scale: [1, 1.08, 1] }
-                          : { scale: 1 }
-                      }
-                      transition={{ duration: 0.45 }}
-                      className={`h-16 sm:h-20 min-w-[4.25rem] sm:min-w-[5rem] px-2.5 rounded-2xl flex items-center justify-center text-4xl sm:text-5xl font-black border-[3px] transition-colors ${
-                        highlightSubTenMinusB
-                          ? "bg-sky-100 border-sky-400 text-sky-800 ring-4 ring-sky-200/70"
-                          : "bg-sky-50 border-sky-200 text-slate-800"
-                      }`}
-                    >
-                      {problem.b}
-                    </motion.div>
 
                     {/* Equals sign */}
                     <div className="h-16 sm:h-20 flex items-center text-3xl sm:text-4xl font-black text-slate-400">
