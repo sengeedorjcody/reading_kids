@@ -21,6 +21,7 @@ import {
   type TenBondProblem,
 } from "@/lib/sakuranbo";
 import TenFrameHint from "./TenFrameHint";
+import SubtractionPictures from "./SubtractionPictures";
 import KidNumpad from "./KidNumpad";
 import ConfettiBurst from "./ConfettiBurst";
 
@@ -164,6 +165,7 @@ export default function SakuranboPractice({
   const [helperOn, setHelperOn] = useState<boolean>(true);
   const [showTenBranch, setShowTenBranch] = useState<boolean>(true);
   const [showHint, setShowHint] = useState<boolean>(false);
+  const [showPictures, setShowPictures] = useState<boolean>(true);
 
   // 10-ийн сакуранбо (Make-10 bonds) mode
   const [isTenBondsMode, setIsTenBondsMode] = useState<boolean>(false);
@@ -203,6 +205,35 @@ export default function SakuranboPractice({
   const t = SAKURANBO_STRINGS[locale];
   const isEditingCustom = isCustomMode && customPhase === "editing";
 
+  // Picture-first subtraction: only while the loose ones still fit on screen
+  const canShowPictures =
+    helperOn &&
+    problem.mode === "subtraction" &&
+    problem.canSplit &&
+    problem.a <= 19;
+  const pictureMode = canShowPictures && showPictures;
+
+  // Picture mode has no "type 10" step; the diagram mode has no "take" step
+  useEffect(() => {
+    if (pictureMode && step === "splitLeft") setStep("splitRight");
+    if (!pictureMode && step === "take") setStep("intermediate");
+  }, [pictureMode, step]);
+
+  const handleTakenAll = useCallback(() => setStep("intermediate"), []);
+
+  const handleTogglePictures = () => {
+    const next = !showPictures;
+    setShowPictures(next);
+    setInputBuffer("");
+    // Diagram mode starts from its own first step
+    if (!next && step === "splitRight") setStep("splitLeft");
+    try {
+      localStorage.setItem("sakuranbo_pictures", next ? "1" : "0");
+    } catch {
+      // ignore
+    }
+  };
+
   // Hydrate saved stars and language preference safely on client
   useEffect(() => {
     try {
@@ -222,6 +253,9 @@ export default function SakuranboPractice({
       const savedTenBranch = localStorage.getItem("sakuranbo_ten_branch");
       if (savedTenBranch === "0" || savedTenBranch === "1") {
         setShowTenBranch(savedTenBranch === "1");
+      }
+      if (localStorage.getItem("sakuranbo_pictures") === "0") {
+        setShowPictures(false);
       }
     } catch {
       // ignore storage errors
@@ -467,7 +501,10 @@ export default function SakuranboPractice({
 
       // Exact match -> advance immediately!
       if (nextBuffer === expectedStr) {
-        const nextStep = getNextStep(problem, step, helperOn);
+        const nextStep =
+          pictureMode && step === "splitRight"
+            ? "take"
+            : getNextStep(problem, step, helperOn);
         setInputBuffer("");
         setStep(nextStep);
 
@@ -508,6 +545,7 @@ export default function SakuranboPractice({
       inputBuffer,
       clearShakeTimer,
       helperOn,
+      pictureMode,
       triggerGentleError,
     ]
   );
@@ -590,12 +628,16 @@ export default function SakuranboPractice({
   const splitLeftSolved =
     useGuidedSplit &&
     (step === "splitRight" ||
+      step === "take" ||
       step === "intermediate" ||
       step === "finalAnswer" ||
       step === "complete");
   const splitRightSolved =
     useGuidedSplit &&
-    (step === "intermediate" || step === "finalAnswer" || step === "complete");
+    (step === "take" ||
+      step === "intermediate" ||
+      step === "finalAnswer" ||
+      step === "complete");
   const intermediateSolved =
     useGuidedSplit &&
     problem.mode === "subtraction" &&
@@ -634,7 +676,13 @@ export default function SakuranboPractice({
     } else {
       if (step === "splitLeft") return t.steps.subSplitLeft(problem.a);
       if (step === "splitRight") return t.steps.subSplitRight(problem.a);
-      if (step === "intermediate") return t.steps.subIntermediate(problem.b);
+      if (step === "take") return t.picturesTake(problem.b);
+      if (step === "intermediate")
+        return pictureMode
+          ? t.picturesCount(problem.b)
+          : t.steps.subIntermediate(problem.b);
+      if (pictureMode)
+        return t.picturesJoin(problem.tenMinusB, problem.ones);
       return t.steps.subFinal(problem.tenMinusB, problem.ones);
     }
   };
@@ -849,7 +897,7 @@ export default function SakuranboPractice({
             )}
 
             {/* 10-Bridge (2 branches to 10 on first number) Toggle */}
-            {!isTenBondsMode && helperOn && (
+            {!isTenBondsMode && helperOn && !pictureMode && (
               <button
                 type="button"
                 onClick={handleToggleTenBranch}
@@ -873,8 +921,27 @@ export default function SakuranboPractice({
               </button>
             )}
 
+            {/* Pictures vs cherry diagram (subtraction only) */}
+            {!isEditingCustom && !isTenBondsMode && canShowPictures && (
+              <button
+                type="button"
+                onClick={handleTogglePictures}
+                aria-pressed={showPictures}
+                className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 transition-colors flex items-center gap-1.5 ${
+                  showPictures
+                    ? "bg-emerald-100 border-emerald-300 text-emerald-800"
+                    : "bg-white border-emerald-200 text-emerald-700 hover:bg-emerald-50"
+                }`}
+              >
+                <span>🖼️</span>
+                <span>
+                  {t.picturesLabel}: {showPictures ? t.helperOn : t.helperOff}
+                </span>
+              </button>
+            )}
+
             {/* 10-Frame Hint Toggle (only when problem fits within 20) */}
-            {!isEditingCustom && canShowTenFrame && (
+            {!isEditingCustom && canShowTenFrame && !pictureMode && (
               <button
                 type="button"
                 onClick={() => setShowHint((v) => !v)}
@@ -1361,6 +1428,49 @@ export default function SakuranboPractice({
                     )}
                   </AnimatePresence>
                 </>
+              ) : pictureMode && problem.mode === "subtraction" ? (
+                /* ================= SUBTRACTION WITH PICTURES ================= */
+                <SubtractionPictures
+                  problem={problem}
+                  step={step}
+                  locale={locale}
+                  t={t}
+                  onTakenAll={handleTakenAll}
+                  answerSlot={
+                    <CircleSlot
+                      size="lg"
+                      value={isComplete ? problem.answer : null}
+                      active={false}
+                      solved={isComplete}
+                      shaking={false}
+                      highlightColor={isComplete ? "emerald" : "none"}
+                    />
+                  }
+                  intermediateSlot={
+                    <CircleSlot
+                      value={intermediateValue}
+                      active={step === "intermediate"}
+                      solved={intermediateSolved}
+                      shaking={shaking && step === "intermediate"}
+                    />
+                  }
+                  onesSlot={
+                    <CircleSlot
+                      value={splitRightValue}
+                      active={step === "splitRight"}
+                      solved={false}
+                      shaking={shaking && step === "splitRight"}
+                    />
+                  }
+                  finalSlot={
+                    <CircleSlot
+                      value={finalAnswerValue}
+                      active={step === "finalAnswer"}
+                      solved={isComplete}
+                      shaking={shaking && step === "finalAnswer"}
+                    />
+                  }
+                />
               ) : (
                 /* ================= SUBTRACTION (GENKAHO) DIAGRAM ================= */
                 <>
@@ -1655,7 +1765,7 @@ export default function SakuranboPractice({
 
             {/* Visual Ten-Frame Hint (Collapsible) */}
             <AnimatePresence initial={false}>
-              {!isEditingCustom && canShowTenFrame && showHint && (
+              {!isEditingCustom && canShowTenFrame && !pictureMode && showHint && (
                 isTenBondsMode ? (
                   <motion.div
                     initial={{ opacity: 0, height: 0, y: -8 }}

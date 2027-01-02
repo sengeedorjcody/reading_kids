@@ -46,6 +46,7 @@ export type SakuranboProblem = AdditionProblem | SubtractionProblem;
  * Subtraction (A - B, Genkaho / 減加法):
  *   - "splitLeft"    : first cherry circle under A (10)
  *   - "splitRight"   : second cherry circle under A (ones = A - 10)
+ *   - "take"         : picture mode only — tap B cherries out of the ten box
  *   - "intermediate" : 10 - B = ?
  *   - "finalAnswer"  : intermediate + ones = ?
  *   - "complete"     : solved!
@@ -53,6 +54,7 @@ export type SakuranboProblem = AdditionProblem | SubtractionProblem;
 export type SakuranboStep =
   | "splitLeft"
   | "splitRight"
+  | "take"
   | "intermediate"
   | "finalAnswer"
   | "complete";
@@ -229,6 +231,11 @@ export interface SakuranboStrings {
   helperOn: string;
   helperOff: string;
   tenBranchLabel: string;
+  picturesLabel: string;
+  picturesLeft: string;
+  picturesTake: (b: number) => string;
+  picturesCount: (b: number) => string;
+  picturesJoin: (left: number, ones: number) => string;
   hintShow: string;
   hintHide: string;
   stars: string;
@@ -276,6 +283,11 @@ export const SAKURANBO_STRINGS: Record<SakuranboLocale, SakuranboStrings> = {
     helperOn: "ON",
     helperOff: "OFF",
     tenBranchLabel: "10-Bridge",
+    picturesLabel: "Pictures",
+    picturesLeft: "left",
+    picturesTake: (b) => `Tap ${b} in the box to take them away`,
+    picturesCount: (b) => `You took ${b}. How many are left in the box?`,
+    picturesJoin: (left, ones) => `Put them together: ${left} and ${ones}`,
     hintShow: "10-Frame Hint",
     hintHide: "Hide Hint",
     stars: "Stars",
@@ -330,6 +342,11 @@ export const SAKURANBO_STRINGS: Record<SakuranboLocale, SakuranboStrings> = {
     helperOn: "ON",
     helperOff: "OFF",
     tenBranchLabel: "10のせん",
+    picturesLabel: "え",
+    picturesLeft: "のこり",
+    picturesTake: (b) => `はこから ${b}こ タップして とろう`,
+    picturesCount: (b) => `${b}こ とったよ。はこに のこりは いくつ？`,
+    picturesJoin: (left, ones) => `あわせよう！ ${left} と ${ones} で いくつ？`,
     hintShow: "ブロックヒント",
     hintHide: "ヒントをとじる",
     stars: "スター",
@@ -383,6 +400,11 @@ export const SAKURANBO_STRINGS: Record<SakuranboLocale, SakuranboStrings> = {
     helperOn: "ТИЙМ",
     helperOff: "ҮГҮЙ",
     tenBranchLabel: "10-ын салаа",
+    picturesLabel: "Зурагтай",
+    picturesLeft: "үлдсэн",
+    picturesTake: (b) => `Хайрцгаас ${b}-г дарж аваарай`,
+    picturesCount: (b) => `${b}-г авлаа. Хайрцагт хэд үлдэв?`,
+    picturesJoin: (left, ones) => `Нийлүүлье: ${left} ба ${ones} хэд вэ?`,
     hintShow: "10-н хүрээ харах",
     hintHide: "Хүрээг нуух",
     stars: "Од",
