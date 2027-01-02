@@ -12,6 +12,7 @@ export const ROWS: Row[] = [
   [6, "赤色の灯火の信号が表示されているときは、車は停止線を越えないようにその直前で停止しなければならない。", "Улаан гэрлэн дохио ассан үед тээврийн хэрэгсэл зогсох шугамыг давахгүйгээр түүний яг өмнө зогсох ёстой.", true],
   [7, "道路の曲がり角付近では、対向車がおらず見通しがよい場合であれば、徐行しなくてもよい。", "Мушгиа зам болон эргэлтийн орчимд өөдөөс ирэх машингүй, үзэгдэх орчин хязгаарлагдмал биш үед хурдаа хасахгүй байж болно.", false],
   [8, "図の標識は、この先の道路の幅が2.3メートルであることを表している。", "Зурагт үзүүлсэн тэмдэг нь урд талын замын өргөн 2.3 метр болохыг зааж байна.", false],
+  [9, "大地震が発生して津波から避難場所へ避難するためやむを得ない場合は、道路の亀裂や陥没などに注意しながら自動車で避難することができる。", "Хүчтэй газар хөдөлж цунамигаас хорогдох байр руу дүрвэх зайлшгүй үед газрын хагарал, замын эвдрэл зэргийг тооцон анхаарч автомашинаар дүрвэж болно.", true],
 ];
 
 export const NOTES: Note[] = [
@@ -23,6 +24,7 @@ export const NOTES: Note[] = [
   [[6], "赤信号では停止線がある場合はその直前で、停止線を越えないように確実に停止しなければならない。", "Улаан гэрэлд зогсох шугамыг давахгүйгээр түүний яг өмнө бүрэн зогсох үүрэгтэй."],
   [[7], "道路の曲がり角付近は、見通しがよく対向車がいなくても法律で徐行義務が定められている。", "Замын эргэлтийн орчимд үзэгдэх орчин сайн, өөдөөс машингүй байсан ч хуулиар заавал удаашруулах (徐行) ёстой."],
   [[8], "この標識は道路の幅ではなく、「最大幅」の規制標識であり、積載物を含めた車両の幅が2.3mを超える車は通行できないことを表している。", "Энэ тэмдэг нь замын өргөн биш, «хамгийн их өргөн (最大幅)»-ий хязгаарлалт бөгөөд ачаатайгаа нийлээд өргөн нь 2.3 метрээс хэтэрсэн тээврийн хэрэгсэл нэвтрэх хориотойг заана."],
+  [[9], "大地震時は原則として徒歩で避難するが、津波から避難するためやむを得ない場合は、道路の損壊・亀裂や歩行者に注意して車で避難することができる。", "Хүчтэй газар хөдлөлтийн үед зарчмын хувьд явганаар дүрвэдэг боловч цунамигаас дүрвэх зайлшгүй тохиолдолд замын хагарал, эвдрэл, явган зорчигчдод анхааран автомашинаар дүрвэж болно."],
 ];
 
 export const EN: string[] = [
@@ -34,6 +36,7 @@ export const EN: string[] = [
   "When a red traffic signal is displayed, vehicles must stop right before the stop line without crossing over it.",
   "Near a curve or bend in the road, if there are no oncoming vehicles and visibility is unobstructed, you do not need to slow down.",
   "The sign shown in the figure indicates that the width of the road ahead is 2.3 meters.",
+  "When a major earthquake occurs and evacuating from a tsunami to a shelter is unavoidable, you may evacuate by car while watching out for road cracks and damage.",
 ];
 
 export const NOTES_EN: string[] = [
@@ -45,4 +48,5 @@ export const NOTES_EN: string[] = [
   "At a red signal, always come to a complete stop right before the stop line without crossing it.",
   "Slowing down near road bends/corners is legally required even when visibility is clear and there is no oncoming traffic.",
   "This sign does not show road width—it is a 'Maximum Width' regulatory sign banning vehicles wider than 2.3 m including cargo.",
+  "While evacuating on foot is the general rule during a major earthquake, driving is allowed when unavoidable to escape a tsunami, while carefully watching for ground cracks, road damage, and pedestrians.",
 ];
